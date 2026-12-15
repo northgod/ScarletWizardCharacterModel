@@ -1,0 +1,13 @@
+# Local production work and ZIP snapshots
+/tmp/
+/archive/
+
+# Build directories, including numbered runs (build_r01 to build_r999)
+build/
+build_r[0-9][0-9]/
+build_r[0-9][0-9][0-9]/
+
+# Local Python and IDE state
+__pycache__/
+*.py[cod]
+.vs/
