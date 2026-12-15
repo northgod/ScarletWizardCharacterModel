@@ -1,0 +1,25 @@
+{
+  "service": "WaveSpeed",
+  "model": "google/nano-banana-3/edit",
+  "source": "sculpt_r18",
+  "illustration": "alvina_sheet_v2.png",
+  "illustration_sha256": "71cab3c771dd9c6da3343cc0517ce616fd7dd7b2cec19d51831a10107dd48204",
+  "eye_sha256": "ec0c72593d6038bd47f3254846d1ec144565a55bcbb6675c04d54b6da082d274",
+  "request_sha256": "2da3b3f5d685c35c3c2c6cee719d43139ad20f8e03f11fc21b9be1969ce66a1a",
+  "response_sha256": "9b334f609e298ac6abd40054b395bf9c7afda7a10b3c84667381daddaae62701",
+  "response_ms": 46409,
+  "requested": {
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "background": "transparent",
+    "output_format": "png",
+    "enable_web_search": false,
+    "enable_image_search": false
+  },
+  "size": [
+    2048,
+    2048
+  ],
+  "png_sha256": "794680111a2d422ef898a304de530f23dcf97d10e62f7876470086a50f1e09d8",
+  "uv_sha256": "2ef50a5ebcbbb7f2a1f36e0846446843c6de2a1d67ec792843df9021e061f15e"
+}
