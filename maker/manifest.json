@@ -1,9 +1,8 @@
 {
   "schema": "scarlet-avatar/1",
-  "base": "mage-v008.rig-v009.face-b66e49e02ad9",
-  "sculpt": "sculpt_r25",
+  "base": "anime-v002.rig-v009.b9472ac13f1a",
   "video_sha256": "485c66a2afc3df3d188e3635e9a85c6fd1430263f07944880e24eba89082b7c8",
-  "center": 1409,
+  "center": 1396,
   "scale": 0.6,
   "views": [
     {
@@ -87,9 +86,9 @@
   ],
   "outputs": {
     "IrisSource.png": "794680111a2d422ef898a304de530f23dcf97d10e62f7876470086a50f1e09d8",
-    "IrisUV.bin": "2ef50a5ebcbbb7f2a1f36e0846446843c6de2a1d67ec792843df9021e061f15e",
-    "IrisRecord.json": "90c701a014cf7ee4824a94fee9a34d251768465148614a0f70997028fdca9640",
-    "IrisRGB.bin": "a1ab9cf23923c37de5d35141fa5392d3a372a16691e2012971f9442de28b4624",
+    "IrisUV.bin": "11b62e225b0ec6004cc8053c8671d35064400de2df02c5575df12eed2295f7b4",
+    "IrisRecord.json": "9e03bf4b6e19c053c1acffcb91fb76617a7670359a635eb996a2f4f873f6dba0",
+    "IrisRGB.bin": "74995407b6a41efc6fb796894f74d71ef3025f03d930765fd3b3e07da3703cfd",
     "frame_000.png": "6432dd012cc16dd8d03c76c0a9dbadd903b4b2db259fd6345335d9a4c90eb573",
     "frame_048.png": "fd8d54a3e910fc70a05e406f83ff38c1fad317a7b8790a966983a68034cdb168",
     "frame_190.png": "afd122eb7b40bc58f22d14d904081b1830bb063f99fd0b2a64a4e7ff28edf985",

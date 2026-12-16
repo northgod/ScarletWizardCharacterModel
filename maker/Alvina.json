@@ -1,6 +1,6 @@
 {
   "schema": "scarlet-avatar/1",
-  "base": "mage-v008.rig-v009.face-b66e49e02ad9",
+  "base": "anime-v002.rig-v009.b9472ac13f1a",
   "id": "Alvina",
   "label": "アルヴィナ",
   "body": {
@@ -31,51 +31,48 @@
     "footWidth": 0
   },
   "face": {
-    "faceWidth": -1.998,
-    "jaw": 3.361,
-    "chin": -0.327,
-    "upper": 2.228,
+    "faceWidth": 0,
+    "jaw": 0,
+    "chin": 0,
+    "upper": 0,
     "lower": 0,
-    "cheeks": 0.716,
-    "cheekDepth": 3.063,
+    "cheeks": 0,
+    "cheekDepth": 0,
     "jawArc": 0,
     "underJaw": 0,
-    "spacing": 2.157,
-    "eyeWidth": 3.613,
-    "eyeHeight": 5.879,
-    "tilt": 0.247,
+    "spacing": 0,
+    "eyeWidth": 0,
+    "eyeHeight": 0,
+    "tilt": 0,
     "brow": 0,
-    "round": 0.918,
-    "lash": 1,
-    "nose": 1.032,
-    "mouth": -0.279,
+    "round": 0,
+    "lash": 0,
+    "nose": 0,
+    "mouth": 0,
     "lipWidth": 0,
-    "soft": 0.508,
-    "opening": 21,
-    "rim": 1,
-    "earLength": -3,
-    "lobe": 0.5,
-    "root": 0.8
+    "soft": 0,
+    "opening": 0,
+    "rim": 0,
+    "earLength": 0,
+    "lobe": 0,
+    "root": 0
   },
   "parts": {
-    "hair": "none",
-    "fringe": "none",
+    "hair": "carmine",
+    "fringe": "carmine",
     "top": "none",
     "bottom": "none",
     "tie": "none",
-    "extra": "none"
+    "extra": "carmine"
   },
   "colors": {
-    "hair": "#fff1e5",
+    "hair": "#ffffff",
     "iris": "#cf214b",
-    "top": "#fbf2ee",
-    "bottom": "#eee2df",
+    "top": "#ffffff",
+    "bottom": "#ffffff",
     "accent": "#b91b38",
     "trim": "#e8be75",
     "skin": "#ffffff"
   },
-  "sculpt": {
-    "run": "sculpt_r25",
-    "iris": true
-  }
+  "iris": true
 }

@@ -1,7 +1,7 @@
 [
   {
     "schema": "scarlet-avatar/1",
-    "base": "mage-v008.rig-v009.face-b66e49e02ad9",
+    "base": "anime-v002.rig-v009.b9472ac13f1a",
     "id": "Alvina",
     "label": "アルヴィナ",
     "body": {
@@ -33,56 +33,53 @@
     },
     "face": {
       "faceWidth": 0,
-      "jaw": 2.066,
-      "chin": 0.693,
-      "upper": 0.0,
-      "lower": 0.0,
-      "cheeks": 0.716,
-      "cheekDepth": 2.708,
+      "jaw": 0,
+      "chin": 0,
+      "upper": 0,
+      "lower": 0,
+      "cheeks": 0,
+      "cheekDepth": 0,
       "jawArc": 0,
       "underJaw": 0,
-      "spacing": 1.92,
+      "spacing": 0,
       "eyeWidth": 0,
       "eyeHeight": 0,
       "tilt": 0,
       "brow": 0,
-      "round": 0.811,
-      "lash": 1.0,
-      "nose": 0.539,
-      "mouth": -0.279,
+      "round": 0,
+      "lash": 0,
+      "nose": 0,
+      "mouth": 0,
       "lipWidth": 0,
-      "soft": 0.508,
-      "opening": 21.0,
-      "rim": 1.0,
-      "earLength": -3.0,
-      "lobe": 0.5,
-      "root": 0.8
+      "soft": 0,
+      "opening": 0,
+      "rim": 0,
+      "earLength": 0,
+      "lobe": 0,
+      "root": 0
     },
     "parts": {
-      "hair": "none",
-      "fringe": "none",
+      "hair": "carmine",
+      "fringe": "carmine",
       "top": "none",
       "bottom": "none",
       "tie": "none",
-      "extra": "none"
+      "extra": "carmine"
     },
     "colors": {
-      "hair": "#fff1e5",
+      "hair": "#ffffff",
       "iris": "#cf214b",
-      "top": "#fbf2ee",
-      "bottom": "#eee2df",
+      "top": "#ffffff",
+      "bottom": "#ffffff",
       "accent": "#b91b38",
       "trim": "#e8be75",
       "skin": "#ffffff"
     },
-    "sculpt": {
-      "run": "sculpt_r25",
-      "iris": true
-    }
+    "iris": true
   },
   {
     "schema": "scarlet-avatar/1",
-    "base": "mage-v008.rig-v009.face-b66e49e02ad9",
+    "base": "anime-v002.rig-v009.b9472ac13f1a",
     "id": "Letizia",
     "label": "レティシア",
     "body": {
@@ -155,11 +152,12 @@
       "accent": "#a13343",
       "trim": "#e4b472",
       "skin": "#ffffff"
-    }
+    },
+    "iris": false
   },
   {
     "schema": "scarlet-avatar/1",
-    "base": "mage-v008.rig-v009.face-b66e49e02ad9",
+    "base": "anime-v002.rig-v009.b9472ac13f1a",
     "id": "Justina",
     "label": "ユスティナ",
     "body": {
@@ -232,11 +230,12 @@
       "accent": "#206693",
       "trim": "#c7ab72",
       "skin": "#ffffff"
-    }
+    },
+    "iris": false
   },
   {
     "schema": "scarlet-avatar/1",
-    "base": "mage-v008.rig-v009.face-b66e49e02ad9",
+    "base": "anime-v002.rig-v009.b9472ac13f1a",
     "id": "Eris",
     "label": "エリス",
     "body": {
@@ -309,11 +308,12 @@
       "accent": "#226461",
       "trim": "#a6c2c8",
       "skin": "#ffffff"
-    }
+    },
+    "iris": false
   },
   {
     "schema": "scarlet-avatar/1",
-    "base": "mage-v008.rig-v009.face-b66e49e02ad9",
+    "base": "anime-v002.rig-v009.b9472ac13f1a",
     "id": "Resident",
     "label": "街の人",
     "body": {
@@ -386,11 +386,12 @@
       "accent": "#3b6362",
       "trim": "#d9ad7c",
       "skin": "#e2b18f"
-    }
+    },
+    "iris": false
   },
   {
     "schema": "scarlet-avatar/1",
-    "base": "mage-v008.rig-v009.face-b66e49e02ad9",
+    "base": "anime-v002.rig-v009.b9472ac13f1a",
     "id": "Student01",
     "label": "通学生 01",
     "body": {
@@ -463,6 +464,7 @@
       "accent": "#a43a38",
       "trim": "#c5a46f",
       "skin": "#ffffff"
-    }
+    },
+    "iris": false
   }
 ]
