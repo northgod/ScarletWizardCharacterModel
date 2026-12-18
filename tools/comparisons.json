@@ -1,5 +1,14 @@
 {
-  "stages": {
+  "purpose": "旧ZIPの照合履歴。現在の収録対象は milestones.json と archive_sha256.json で確認する。",
+  "source_sha256": {
+    "01_face_maker": "2a3ff9f1b368d002d5f38450e8379532504aa5ae0531a7f98c52613a2f894780",
+    "02_bob_v008": "3cc25a92117ce0f5a93fe4587f1cfaf68d4ff43e2b25b78581611a9dc227b181",
+    "03_anime_v002": "b88fa7484bc391ca1a954868786db414a3a3cc41597de2b5a684cd46c54d94cb",
+    "04_wig": "43cff28409275d5ed3076724cb9790897628868b915593239ff43ffb27a2c357",
+    "05_finish": "f6dae4724be9cb4cf644283e7a60cdf985be0d2bece1fefb1a4e22878321985d",
+    "06_comparisons": "db9fa60b97ed017fabaf14f2e2324054432f922990e9563258b6f86a24d3f90a"
+  },
+  "comparison_trials": {
     "旧素体の白ボブ第7版。第8版との形状差は左横髪のみ": [
       "avatar_r69"
     ],
@@ -7,5 +16,31 @@
       "avatar_r128"
     ]
   },
-  "sha256": "db9fa60b97ed017fabaf14f2e2324054432f922990e9563258b6f86a24d3f90a"
+  "retained": {
+    "旧素体 v008 の最終形と新素体 v002 の分岐元": [
+      "avatar_r85",
+      "avatar_r92"
+    ],
+    "4分割資料を造形に適用した評価版": [
+      "avatar_r139"
+    ],
+    "絵合わせを終え、立体の美術調整に切り替える分岐元": [
+      "avatar_r200"
+    ],
+    "装着基準と、かつら四面図から再構築した35房": [
+      "avatar_r124",
+      "avatar_r127",
+      "avatar_r130"
+    ],
+    "元の4分割と手直しした4分割、右耳掛けの入力": [
+      "avatar_r135",
+      "avatar_r146",
+      "avatar_r161"
+    ]
+  },
+  "source_rounds": 143,
+  "retained_rounds": 10,
+  "retained_files": 93,
+  "source_bytes": 5471045909,
+  "retained_bytes": 688946796
 }

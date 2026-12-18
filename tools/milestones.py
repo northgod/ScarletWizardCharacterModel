@@ -5,7 +5,6 @@ import json
 import re
 import stat
 import zipfile
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 TOOLS = Path(__file__).absolute().parent
@@ -44,16 +43,14 @@ def sha256(path):
 
 
 def catalog():
-    groups = json.loads(safe(TOOLS / "milestones.json").read_bytes())
+    profile = json.loads(safe(TOOLS / "milestones.json").read_bytes())
+    check(set(profile) == {"milestones", "dependencies", "current"}, "Unknown retention role")
     seen = set()
-    for key, stages in groups.items():
-        check(re.fullmatch("[0-9]{2}_[a-z0-9_]+", key) and stages, key)
-        for names in stages.values():
-            check(isinstance(names, list) and names, key)
-            for name in names:
-                check(ROUND.fullmatch(name) and name not in seen, name)
-                seen.add(name)
-    return groups
+    for rows in profile.values():
+        for name, reason in rows.items():
+            check(ROUND.fullmatch(name) and name not in seen and reason.strip(), name)
+            seen.add(name)
+    return profile
 
 
 def sources(stages):
@@ -99,62 +96,110 @@ def verify_zip(path, paths, stages):
     return sha256(path)
 
 
-def process(group, stages, create):
-    path = ARCHIVE / (group + ".zip")
+def inventory(*, full=False, compare=False):
+    """Verify historical ZIPs. Membership is not a reason to retain the live folder."""
+    safe(ARCHIVE, True)
+    sums = json.loads(safe(TOOLS / "archive_sha256.json").read_bytes())
+    for record in TOOLS.glob("milestone_*.sha256"):
+        name = record.stem.removeprefix("milestone_")
+        check(ROUND.fullmatch(name), record)
+        sums[record.stem] = safe(record).read_text(encoding="ascii").strip()
+    archived = {}
+    for group, sha in sums.items():
+        check(re.fullmatch("(?:[0-9]{2}|milestone)_[a-z0-9_]+", group), group)
+        path = ARCHIVE / (group + ".zip")
+        check(sha256(path) == sha, path)
+        with zipfile.ZipFile(path) as z:
+            index = json.loads(z.read("INDEX.json"))
+            hashes = index["sha256"]
+            if group.startswith("milestone_"):
+                check(hashes and all(k.startswith("tmp/" + group.removeprefix("milestone_") + "/") for k in hashes), path)
+            check(sorted(z.namelist()) == sorted([*hashes, "INDEX.json"]), path)
+            for key, expected in hashes.items():
+                base, name, leaf = key.split("/")
+                check(base == "tmp" and ROUND.fullmatch(name) and leaf not in ("", ".", "..")
+                      and not any(x in leaf for x in ("\\", ":")), key)
+                entry = archived.setdefault(name, {"group": group, "hashes": {}, "compressed": 0})
+                check(group == entry["group"], name)
+                entry["hashes"][leaf] = expected
+                entry["compressed"] += z.getinfo(key).compress_size
+                if full:
+                    with z.open(key) as stream:
+                        check(digest(stream) == expected, key)
+        if full:
+            print(path.name, len(hashes), "files", path.stat().st_size, "bytes", flush=True)
+    if compare:
+        safe(TMP, True)
+        focus = catalog()
+        for name in focus["milestones"]:
+            check(name in archived, "Missing branch " + name)
+        for name, entry in archived.items():
+            folder = TMP / name
+            if not folder.exists():
+                continue
+            files = sources({"live": [name]})
+            check({p.name: sha256(p) for p in files.values()} == entry["hashes"], name)
+        for name in (*focus["current"], *focus["dependencies"]):
+            folder = safe(TMP / name, True)
+            manifest = json.loads(safe(folder / "manifest.json").read_bytes())
+            check(name == manifest["run"] and manifest["outputs"], name)
+            for leaf, expected in manifest["outputs"].items():
+                check(re.fullmatch(r"[a-zA-Z0-9_.-]+", leaf) and sha256(folder / leaf) == expected, name)
+    return archived
+
+
+def report(profile, archived, *, with_tmp=True):
+    total = sum(p.stat().st_size for p in ARCHIVE.glob("*.zip"))
+    if with_tmp and TMP.exists():
+        size = sum(p.stat().st_size for p in safe(TMP, True).rglob("*") if p.is_file())
+        print(f"tmp {size / 2**30:.3f} GiB + ZIP {total / 2**30:.3f} GiB = {(size + total) / 2**30:.3f} GiB")
+    selected = 0
+    for name, reason in profile["milestones"].items():
+        row = archived.get(name)
+        if row:
+            selected += row["compressed"]
+        print(name, row["group"] if row else "未収録", reason)
+    print("ZIP bytes", total, "selected member bytes", selected)
+    for group in sorted({row["group"] for row in archived.values()}):
+        names = [n for n, row in archived.items() if row["group"] == group]
+        print(group, len(names), "rounds", "milestones", sorted(set(names) & profile["milestones"].keys()))
+
+
+def create_one(name, profile, archived):
+    """Never package an evaluation, a dependency or a previously archived kit twice."""
+    check(name in profile["milestones"], "Only an explicit milestone can be archived")
+    if name in archived:
+        print(name, "already in", archived[name]["group"])
+        return
+    stages = {profile["milestones"][name]: [name]}
     paths = sources(stages)
-    if create and not path.exists():
+    manifest = json.loads(safe(TMP / name / "manifest.json").read_bytes())
+    check(set(manifest["outputs"]) | {"manifest.json"} == {p.name for p in paths.values()}, name)
+    for leaf, sha in manifest["outputs"].items():
+        check(sha256(TMP / name / leaf) == sha, leaf)
+    path = ARCHIVE / ("milestone_" + name + ".zip")
+    if not path.exists():
         write_zip(path, paths, stages)
     sha = verify_zip(path, paths, stages)
-    print(path.name, len(paths), "files", path.stat().st_size, "bytes", sha, flush=True)
-    return sha
-
-
-def verify_detached(path, stages, expected_sha):
-    """Check a ZIP on its own, without requiring a live tmp copy."""
-    check(sha256(path) == expected_sha, path)
-    with zipfile.ZipFile(path) as z:
-        index = json.loads(z.read("INDEX.json"))
-        check(index["stages"] == stages, path)
-        hashes = index["sha256"]
-        check(sorted(z.namelist()) == sorted([*hashes, "INDEX.json"]), path)
-        for key, expected in hashes.items():
-            with z.open(key) as stream:
-                check(digest(stream) == expected, key)
-    print(path.name, len(hashes), "files", path.stat().st_size, "bytes", expected_sha)
-
-
-def verify_comparisons():
-    record = json.loads(safe(TOOLS / "comparisons.json").read_bytes())
-    verify_detached(ARCHIVE / "06_comparisons.zip", record["stages"], record["sha256"])
+    with (TOOLS / (path.stem + ".sha256")).open("x", encoding="ascii") as out:
+        out.write(sha + "\n")
+    print(path.name, sha)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["create", "verify", "standalone"])
+    parser.add_argument("command", choices=["report", "create", "verify", "standalone"])
+    parser.add_argument("--round")
     args = parser.parse_args()
-    create = args.command == "create"
-    groups = catalog()
     safe(ROOT, True)
-    if create:
-        ARCHIVE.mkdir(exist_ok=True)
-    safe(ARCHIVE, True)
-    record = TOOLS / "archive_sha256.json"
-    if args.command == "standalone":
-        sums = json.loads(safe(record).read_bytes())
-        check(groups.keys() == sums.keys(), "Archive catalog changed")
-        for group, stages in groups.items():
-            verify_detached(ARCHIVE / (group + ".zip"), stages, sums[group])
-        verify_comparisons()
-        return
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        jobs = {g: pool.submit(process, g, s, create) for g, s in groups.items()}
-        sums = {g: job.result() for g, job in jobs.items()}
-    if create and not record.exists():
-        with record.open("xb") as out:
-            out.write(encode(sums))
-    check(json.loads(safe(record).read_bytes()) == sums, "Archive checksum mismatch")
-    verify_comparisons()
-    print("Verified", len(groups), "milestone ZIPs and 1 comparison ZIP")
+    profile = catalog()
+    archived = inventory(full=args.command in ("verify", "standalone"), compare=args.command == "verify")
+    if args.command == "create":
+        if not args.round:
+            parser.error("create needs --round and an explicit milestone")
+        create_one(args.round, profile, archived)
+    else:
+        report(profile, archived, with_tmp=args.command != 'standalone')
 
 
 if __name__ == "__main__":

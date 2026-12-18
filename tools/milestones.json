@@ -1,25 +1,29 @@
 {
-  "01_face_maker": {
-    "原型からの造形、目・頬・耳・頬骨と髪を着ける前の顔": ["face_r05", "sculpt_r03", "sculpt_r06", "sculpt_r13", "sculpt_r17", "sculpt_r18", "sculpt_r19", "sculpt_r21", "sculpt_r23", "sculpt_r25"],
-    "メーカー初版、5人版、6人版と配置・比較": ["avatar_r01", "avatar_r06", "avatar_r07", "avatar_r08", "avatar_r09", "avatar_r10", "avatar_r11", "avatar_r12", "avatar_r13", "avatar_r14", "avatar_r16", "avatar_r17", "avatar_r18", "avatar_r19"],
-    "輪郭合わせ、顔の移植、全身の共通シェーディング": ["avatar_r20", "avatar_r21", "avatar_r22", "avatar_r23", "avatar_r24", "avatar_r26", "avatar_r29", "avatar_r30", "avatar_r31", "avatar_r33", "avatar_r34", "avatar_r35", "avatar_r36"]
+  "milestones": {
+    "avatar_r85": "旧素体 v008 の最終形。素体移行前の比率・ボブ・分岐を直接比較する基準",
+    "avatar_r92": "アニメ素体 v002 移行後、現行メーカーで形状と6人の設定を検証できた分岐元",
+    "avatar_r139": "左右のもみあげ・前髪・後ろ髪の4分割資料を造形に適用した評価版",
+    "avatar_r200": "イラストからの下地を確定し、頭部に装着した立体の美術調整へ移った基準"
   },
-  "02_bob_v008": {
-    "白ボブ、非対称の分け目": ["avatar_r37", "avatar_r38", "avatar_r39", "avatar_r40", "avatar_r41", "avatar_r42", "avatar_r43", "avatar_r44", "avatar_r45", "avatar_r46", "avatar_r47", "avatar_r48", "avatar_r49", "avatar_r50", "avatar_r51"],
-    "毛流れと分岐、旧素体最終版と比較元": ["avatar_r54", "avatar_r56", "avatar_r57", "avatar_r58", "avatar_r59", "avatar_r61", "avatar_r62", "avatar_r63", "avatar_r64", "avatar_r66", "avatar_r67", "avatar_r68", "avatar_r70", "avatar_r72", "avatar_r73", "avatar_r74", "avatar_r75", "avatar_r77", "avatar_r78", "avatar_r79", "avatar_r80", "avatar_r82", "avatar_r83", "avatar_r84", "avatar_r85", "avatar_r86", "avatar_r87", "avatar_r88", "avatar_r89"]
+  "dependencies": {
+    "avatar_r112": "前後の補正マスク",
+    "avatar_r113": "補正済み輪郭の参照元",
+    "avatar_r117": "髪レイヤーの原資料",
+    "avatar_r124": "頭部への接続と花の検証",
+    "avatar_r127": "かつら四面図",
+    "avatar_r130": "分解図適用前の35房",
+    "avatar_r135": "4分割の元画像",
+    "avatar_r146": "ユーザー手直し版の4分割画像",
+    "avatar_r147": "耳掛け前の入力キット",
+    "avatar_r161": "r200の入力キット",
+    "avatar_r218": "現行r238の入力キット",
+    "avatar_r219": "現行比較画面が動的に読む旧ビュー",
+    "avatar_r90": "素体移行初版を tmp で保持。現行の形状検査には不一致。派生は r92 から開始"
   },
-  "03_anime_v002": {
-    "アニメ素体移行、配置、Seed3D比較と白ボブ第13版": ["avatar_r90", "avatar_r92", "avatar_r94", "avatar_r95", "avatar_r96", "avatar_r97", "avatar_r99", "avatar_r100", "avatar_r104", "avatar_r105", "avatar_r106"],
-    "前後の輪郭補正と髪レイヤー": ["avatar_r109", "avatar_r110", "avatar_r111", "avatar_r112", "avatar_r113", "avatar_r114", "avatar_r116", "avatar_r117", "avatar_r124", "avatar_r125", "avatar_r126"]
-  },
-  "04_wig": {
-    "かつらの補完と既存版・新造版の比較": ["avatar_r127", "avatar_r129", "avatar_r130", "avatar_r131", "avatar_r132", "avatar_r133", "avatar_r134"],
-    "房別の四面図、Seed3Dの分析と手直し版": ["avatar_r135", "avatar_r139", "avatar_r140", "avatar_r141", "avatar_r142", "avatar_r143", "avatar_r144", "avatar_r146", "avatar_r147", "avatar_r148", "avatar_r159"]
-  },
-  "05_finish": {
-    "右耳掛けと裏色の感度評価": ["avatar_r161", "avatar_r162", "avatar_r163", "avatar_r164", "avatar_r165", "avatar_r166", "avatar_r167", "avatar_r168"],
-    "白い房と赤い裏面の調整": ["avatar_r200", "avatar_r201", "avatar_r202", "avatar_r203"],
-    "分け目と頭骨に沿う流れ": ["avatar_r218", "avatar_r219", "avatar_r220", "avatar_r221"],
-    "毛先と曲率、現行キット・17視点・Blender・VRM・比較画面": ["avatar_r238", "avatar_r239", "avatar_r240", "avatar_r241"]
+  "current": {
+    "avatar_r238": "制作中キット",
+    "avatar_r239": "確認画像",
+    "avatar_r240": "Blender と VRM",
+    "avatar_r241": "比較画面"
   }
 }
