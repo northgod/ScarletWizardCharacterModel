@@ -53,153 +53,141 @@ def catalog():
     return profile
 
 
-def sources(stages):
-    safe(TMP, True)
-    paths = {}
-    for names in stages.values():
-        for name in names:
-            folder = safe(TMP / name, True)
-            files = {p.name: safe(p) for p in sorted(folder.iterdir())}
-            check(files, name)
-            if "manifest.json" in files:
-                m = json.loads(files["manifest.json"].read_bytes())
-                check(m.get("run") == name and m["outputs"].keys() <= files.keys(), name)
-            for path in files.values():
-                paths[path.relative_to(ROOT).as_posix()] = path
-    return paths
-
-
 def encode(obj):
     return (json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode()
 
 
-def write_zip(path, paths, stages):
-    hashes = {}
+def manifest_hashes(name, raw):
+    manifest = json.loads(raw)
+    outputs = manifest["outputs"]
+    check(manifest["run"] == name and outputs and isinstance(outputs, dict), name)
+    seen = {"manifest.json"}
+    for leaf, sha in outputs.items():
+        check(re.fullmatch(r"[A-Za-z0-9_-]+\.[A-Za-z0-9]+", leaf)
+              and leaf.lower() not in seen and re.fullmatch("[a-f0-9]{64}", sha), leaf)
+        seen.add(leaf.lower())
+    return {**outputs, "manifest.json": hashlib.sha256(raw).hexdigest()}
+
+
+def sources(name):
+    check(ROUND.fullmatch(name), name)
+    folder = safe(safe(TMP, True) / name, True)
+    paths = {p.name: safe(p) for p in sorted(folder.iterdir())}
+    hashes = manifest_hashes(name, paths["manifest.json"].read_bytes())
+    check(paths.keys() == hashes.keys(), "Unexpected or missing files in " + name)
+    for leaf, path in paths.items():
+        check(sha256(path) == hashes[leaf], path)
+    return paths, hashes
+
+
+def write_zip(path, name, paths, hashes):
+    """One exact version directory. No shared files at the extraction root."""
+    check(ROUND.fullmatch(name) and path.stem == name, name)
+    check(paths.keys() == hashes.keys(), name)
     with zipfile.ZipFile(path, "x", zipfile.ZIP_DEFLATED, compresslevel=1) as z:
-        for key, source in paths.items():
-            with safe(source).open("rb") as src, z.open(key, "w") as dst:
-                hashes[key] = digest(src, dst)
-        z.writestr("INDEX.json", encode({"stages": stages, "sha256": hashes}))
+        for leaf, source in sorted(paths.items()):
+            check(source.name == leaf and source.parent.name == name, leaf)
+            with safe(source).open("rb") as src, z.open(name + "/" + leaf, "w") as dst:
+                check(digest(src, dst) == hashes[leaf], source)
 
 
-def verify_zip(path, paths, stages):
+def inspect_zip(name, expected_sha, *, full):
+    check(ROUND.fullmatch(name), name)
+    path = safe(ARCHIVE, True) / (name + ".zip")
+    check(sha256(path) == expected_sha, path)
     with zipfile.ZipFile(safe(path)) as z:
-        check(sorted(z.namelist()) == sorted([*paths, "INDEX.json"]), path)
-        index = json.loads(z.read("INDEX.json"))
-        check(index["stages"] == stages and index["sha256"].keys() == paths.keys(), path)
-        for key, source in paths.items():
-            with z.open(key) as stream:
-                check(digest(stream) == index["sha256"][key] == sha256(source), key)
-            if source.name == "manifest.json":
-                for leaf, expected in json.loads(source.read_bytes())["outputs"].items():
-                    check(index["sha256"].get(key.rsplit("/", 1)[0] + "/" + leaf) == expected, key)
-    return sha256(path)
+        prefix = name + "/"
+        hashes = manifest_hashes(name, z.read(prefix + "manifest.json"))
+        check(sorted(z.namelist()) == sorted(prefix + leaf for leaf in hashes), path)
+        for entry in z.infolist():
+            check(not stat.S_ISLNK(entry.external_attr >> 16), entry.filename)
+            if full:
+                with z.open(entry) as stream:
+                    check(digest(stream) == hashes[entry.filename[len(prefix):]], entry.filename)
+    return {"hashes": hashes, "bytes": path.stat().st_size}
 
 
-def inventory(*, full=False, compare=False):
-    """Verify historical ZIPs. Membership is not a reason to retain the live folder."""
-    safe(ARCHIVE, True)
-    sums = json.loads(safe(TOOLS / "archive_sha256.json").read_bytes())
-    for record in TOOLS.glob("milestone_*.sha256"):
-        name = record.stem.removeprefix("milestone_")
-        check(ROUND.fullmatch(name), record)
-        sums[record.stem] = safe(record).read_text(encoding="ascii").strip()
+def checksums():
+    pins = json.loads(safe(TOOLS / "archive_sha256.json").read_bytes())
+    for name, sha in pins.items():
+        check(ROUND.fullmatch(name) and re.fullmatch("[a-f0-9]{64}", sha), name)
+    return pins
+
+
+def inventory(*, full=False, compare=False, only=None):
+    """An individual check never has to open a sibling archive."""
+    pins = checksums()
+    if only is not None:
+        check(only in pins, "Unknown archive " + only)
+        pins = {only: pins[only]}
     archived = {}
-    for group, sha in sums.items():
-        check(re.fullmatch("(?:[0-9]{2}|milestone)_[a-z0-9_]+", group), group)
-        path = ARCHIVE / (group + ".zip")
-        check(sha256(path) == sha, path)
-        with zipfile.ZipFile(path) as z:
-            index = json.loads(z.read("INDEX.json"))
-            hashes = index["sha256"]
-            if group.startswith("milestone_"):
-                check(hashes and all(k.startswith("tmp/" + group.removeprefix("milestone_") + "/") for k in hashes), path)
-            check(sorted(z.namelist()) == sorted([*hashes, "INDEX.json"]), path)
-            for key, expected in hashes.items():
-                base, name, leaf = key.split("/")
-                check(base == "tmp" and ROUND.fullmatch(name) and leaf not in ("", ".", "..")
-                      and not any(x in leaf for x in ("\\", ":")), key)
-                entry = archived.setdefault(name, {"group": group, "hashes": {}, "compressed": 0})
-                check(group == entry["group"], name)
-                entry["hashes"][leaf] = expected
-                entry["compressed"] += z.getinfo(key).compress_size
-                if full:
-                    with z.open(key) as stream:
-                        check(digest(stream) == expected, key)
-        if full:
-            print(path.name, len(hashes), "files", path.stat().st_size, "bytes", flush=True)
-    if compare:
-        safe(TMP, True)
-        focus = catalog()
-        for name in focus["milestones"]:
+    for name, expected in pins.items():
+        row = inspect_zip(name, expected, full=full)
+        if compare and (TMP / name).exists():
+            check(sources(name)[1] == row["hashes"], name)
+        archived[name] = row
+    if compare and only is None:
+        profile = catalog()
+        for name in profile["milestones"]:
             check(name in archived, "Missing branch " + name)
-        for name, entry in archived.items():
-            folder = TMP / name
-            if not folder.exists():
-                continue
-            files = sources({"live": [name]})
-            check({p.name: sha256(p) for p in files.values()} == entry["hashes"], name)
-        for name in (*focus["current"], *focus["dependencies"]):
-            folder = safe(TMP / name, True)
-            manifest = json.loads(safe(folder / "manifest.json").read_bytes())
-            check(name == manifest["run"] and manifest["outputs"], name)
-            for leaf, expected in manifest["outputs"].items():
-                check(re.fullmatch(r"[a-zA-Z0-9_.-]+", leaf) and sha256(folder / leaf) == expected, name)
+        for name in (*profile["current"], *profile["dependencies"]):
+            if name not in archived:
+                sources(name)
     return archived
 
 
-def report(profile, archived, *, with_tmp=True):
-    total = sum(p.stat().st_size for p in ARCHIVE.glob("*.zip"))
-    if with_tmp and TMP.exists():
-        size = sum(p.stat().st_size for p in safe(TMP, True).rglob("*") if p.is_file())
-        print(f"tmp {size / 2**30:.3f} GiB + ZIP {total / 2**30:.3f} GiB = {(size + total) / 2**30:.3f} GiB")
-    selected = 0
-    for name, reason in profile["milestones"].items():
-        row = archived.get(name)
-        if row:
-            selected += row["compressed"]
-        print(name, row["group"] if row else "未収録", reason)
-    print("ZIP bytes", total, "selected member bytes", selected)
-    for group in sorted({row["group"] for row in archived.values()}):
-        names = [n for n, row in archived.items() if row["group"] == group]
-        print(group, len(names), "rounds", "milestones", sorted(set(names) & profile["milestones"].keys()))
+def report(profile, archived, *, with_tmp=True, only=None):
+    if only is None:
+        total = sum(p.stat().st_size for p in ARCHIVE.glob("*.zip"))
+        if with_tmp and TMP.exists():
+            size = sum(p.stat().st_size for p in safe(TMP, True).rglob("*") if p.is_file())
+            print(f"tmp {size / 2**30:.3f} GiB + ZIP {total / 2**30:.3f} GiB = {(size + total) / 2**30:.3f} GiB")
+        print(len(archived), "archives,", sum(len(row["hashes"]) for row in archived.values()), "files")
+    for name, row in archived.items():
+        role = next((kind for kind, runs in profile.items() if name in runs), "archived")
+        print(name + ".zip", len(row["hashes"]), "files", f"{row['bytes'] / 2**20:.2f} MiB", role)
 
 
-def create_one(name, profile, archived):
-    """Never package an evaluation, a dependency or a previously archived kit twice."""
-    check(name in profile["milestones"], "Only an explicit milestone can be archived")
-    if name in archived:
-        print(name, "already in", archived[name]["group"])
+def create_one(name, profile):
+    """Create a new milestone or recreate a missing archive of a registered version."""
+    pins = checksums()
+    eligible = name in profile["milestones"] or (name in profile["dependencies"] and name in pins)
+    check(ROUND.fullmatch(name) and eligible, name)
+    path = safe(ARCHIVE, True) / (name + ".zip")
+    if name in pins and path.exists():
+        inventory(only=name, full=True, compare=True)
+        print("Verified existing archive", path.name)
         return
-    stages = {profile["milestones"][name]: [name]}
-    paths = sources(stages)
-    manifest = json.loads(safe(TMP / name / "manifest.json").read_bytes())
-    check(set(manifest["outputs"]) | {"manifest.json"} == {p.name for p in paths.values()}, name)
-    for leaf, sha in manifest["outputs"].items():
-        check(sha256(TMP / name / leaf) == sha, leaf)
-    path = ARCHIVE / ("milestone_" + name + ".zip")
+    paths, hashes = sources(name)
     if not path.exists():
-        write_zip(path, paths, stages)
-    sha = verify_zip(path, paths, stages)
-    with (TOOLS / (path.stem + ".sha256")).open("x", encoding="ascii") as out:
-        out.write(sha + "\n")
+        write_zip(path, name, paths, hashes)
+    sha = sha256(path)
+    check(inspect_zip(name, sha, full=True)["hashes"] == hashes, path)
+    check(sources(name)[1] == hashes, "Source changed during archiving")
+    if name in pins:
+        check(sha == pins[name], "Recreated archive differs from its registered checksum")
+    else:
+        check(checksums() == pins, "Archive catalog changed during archiving")
+        pins[name] = sha
+        safe(TOOLS / "archive_sha256.json").write_bytes(encode(pins))
     print(path.name, sha)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["report", "create", "verify", "standalone"])
-    parser.add_argument("--round")
+    parser.add_argument("--round", help="Operate on only this version folder, e.g. avatar_r200")
     args = parser.parse_args()
     safe(ROOT, True)
     profile = catalog()
-    archived = inventory(full=args.command in ("verify", "standalone"), compare=args.command == "verify")
     if args.command == "create":
         if not args.round:
-            parser.error("create needs --round and an explicit milestone")
-        create_one(args.round, profile, archived)
+            parser.error("create needs --round")
+        create_one(args.round, profile)
     else:
-        report(profile, archived, with_tmp=args.command != 'standalone')
+        archived = inventory(full=args.command in ("verify", "standalone"),
+                             compare=args.command == "verify", only=args.round)
+        report(profile, archived, with_tmp=args.command != "standalone", only=args.round)
 
 
 if __name__ == "__main__":

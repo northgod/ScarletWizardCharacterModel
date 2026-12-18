@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import zipfile
 from unittest.mock import patch
 
 import janitor_classifier as classifier
@@ -34,19 +35,20 @@ class HistoryTests(unittest.TestCase):
         }))
         (root / "pending_example.json").write_bytes(
             store.encode({"completed": {self.name: store.sha256(self.manifest)}}))
-        self.stages = {"sample": ["avatar_r01"]}
         milestone = self.tmp / "avatar_r01"
         milestone.mkdir()
         (milestone / "proof.jpg").write_bytes(b"milestone")
+        (milestone / "manifest.json").write_bytes(store.encode({
+            "run": "avatar_r01", "outputs": {"proof.jpg": store.sha256(milestone / "proof.jpg")}
+        }))
         self.profile = {"milestones": {"avatar_r01": "sample"}, "dependencies": {}, "current": {}}
         (root / "milestones.json").write_bytes(store.encode(self.profile))
-        self.extra = root / "06_comparisons.zip"
-        other_stages = {"old": [self.name]}
-        store.write_zip(self.extra, store.sources(other_stages), other_stages)
-        self.zip = root / "01_test.zip"
-        store.write_zip(self.zip, store.sources(self.stages), self.stages)
+        self.extra = root / "avatar_r02.zip"
+        self.zip = root / "avatar_r01.zip"
+        for path in (self.zip, self.extra):
+            store.write_zip(path, path.stem, *store.sources(path.stem))
         (root / "archive_sha256.json").write_bytes(store.encode({
-            "01_test": store.sha256(self.zip), "06_comparisons": store.sha256(self.extra)
+            path.stem: store.sha256(path) for path in (self.zip, self.extra)
         }))
         self.req = dict(interface=classifier.INTERFACE, mode="plan", write_policy="none",
                         project_key="ScarletWizardCharacterModel", folder=str(root), tmp=str(self.tmp),
@@ -99,9 +101,9 @@ class HistoryTests(unittest.TestCase):
         self.assertIn(self.name, archived)
         self.assertNotIn(self.name, store.catalog()["milestones"])
         with self.assertRaises(ValueError):
-            store.create_one(self.name, self.profile, archived)
+            store.create_one(self.name, self.profile)
         with patch.object(store, "write_zip") as write:
-            store.create_one("avatar_r01", self.profile, archived)
+            store.create_one("avatar_r01", self.profile)
             write.assert_not_called()
         with patch.object(classifier, "inventory", return_value={}):
             self.assertEqual(self.actions(), {"hold"})
@@ -130,26 +132,46 @@ class HistoryTests(unittest.TestCase):
         }))
         self.profile["milestones"][name] = "design transition"
         (store.TOOLS / "milestones.json").write_bytes(store.encode(self.profile))
-        store.create_one(name, self.profile, store.inventory())
+        store.create_one(name, self.profile)
         seen = store.inventory(full=True, compare=True)
-        self.assertEqual(seen[name]["group"], "milestone_avatar_r03")
+        with zipfile.ZipFile(store.ARCHIVE / (name + ".zip")) as z:
+            self.assertEqual(set(z.namelist()), {name + "/studio.html", name + "/manifest.json"})
         self.assertEqual(set(seen[name]["hashes"]), {"studio.html", "manifest.json"})
-        self.assertEqual(len(list(store.ARCHIVE.glob("milestone_*.zip"))), 1)
+        self.assertEqual(len(list(store.ARCHIVE.glob("avatar_r*.zip"))), 3)
 
     def test_checksum_and_exclusive_creation(self):
-        sources = store.sources(self.stages)
-        self.assertEqual(store.verify_zip(self.zip, sources, self.stages), store.sha256(self.zip))
         with self.assertRaises(FileExistsError):
-            store.write_zip(self.zip, sources, self.stages)
+            store.write_zip(self.zip, self.zip.stem, *store.sources(self.zip.stem))
         self.zip.write_bytes(b"corrupt")
         with self.assertRaises(ValueError):
             self.actions()
 
     def test_changed_original_fails_comparison(self):
-        sources = store.sources(self.stages)
-        next(iter(sources.values())).write_bytes(b"changed")
+        (self.tmp / "avatar_r01/proof.jpg").write_bytes(b"changed")
         with self.assertRaises(ValueError):
-            store.verify_zip(self.zip, sources, self.stages)
+            store.inventory(compare=True)
+
+    def test_independent_verification_and_recreation(self):
+        # A single kit must work with no other ZIP present.
+        new_archive = store.ROOT / "other"
+        new_archive.mkdir()
+        name = self.zip.stem
+        with patch.object(store, "ARCHIVE", new_archive):
+            store.create_one(name, self.profile)
+            row = store.inventory(only=name, full=True, compare=True)
+            self.assertEqual(list(row), [name])
+            self.assertEqual(store.sha256(new_archive / self.zip.name), store.sha256(self.zip))
+            self.assertEqual(list(new_archive.iterdir()), [new_archive / self.zip.name])
+
+    def test_another_version_or_loose_index_is_rejected(self):
+        original = self.zip.read_bytes()
+        for extra in ("avatar_r99/proof.jpg", "INDEX.json", "../hidden"):
+            with self.subTest(extra):
+                self.zip.write_bytes(original)
+                with zipfile.ZipFile(self.zip, "a") as z:
+                    z.writestr(extra, b"bad")
+                with self.assertRaises(ValueError):
+                    store.inspect_zip(self.zip.stem, store.sha256(self.zip), full=True)
 
 
 if __name__ == "__main__":
