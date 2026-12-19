@@ -1,0 +1,422 @@
+{
+  "release": "avatar_r412",
+  "source": "avatar_r406",
+  "runtime": "ScarletRenderer/avatar",
+  "units": "mm",
+  "geometry": "2823fa7bbcede8285087bee5b0bc80c3ee65fa63b8f6aaf30183cbefefecc801",
+  "studio_html": "b54a829dd91fc6597d325f1e499e144c4e0b2e9de092625c58bcff180983ada8",
+  "media": {
+    "Coat.mp4": "5f4f44512d19f26ed701dc052472fc77c7e1216cbd8dfafaf0fed6b53d27893b",
+    "CoatComparison.jpg": "411bd421cd8806fa74f80ee73ab9575afc038f446fbb1225cf29d9b5a9819817",
+    "WaistSection.jpg": "a5193b0627b48bf117e797c492b9139f0083acbaff6978b35173ea7d7cffebd0"
+  },
+  "comparison": "r406 / r412. Identical natural stance, 1 second calm. CoatComparison uses local GL, vertex pigments, r412 coat weave and stitching on the right. Hair, iris and uniform texture atlases omitted from these review renders.",
+  "waist": {
+    "height": 820,
+    "section": "Widths measured between minimum and maximum X at the cut. Same r412 pattern with waistLoad off/on for skirt only.",
+    "coatWidths406_412": [
+      392.830644,
+      357.677229
+    ],
+    "skirtWidthsOffOn": [
+      332.500429,
+      319.54719
+    ],
+    "levels": "height, max abs x, rear -min z, front max z; mm",
+    "coat406": [
+      [
+        895.0,
+        181.568,
+        116.548,
+        147.331
+      ],
+      [
+        845.0,
+        192.657,
+        142.872,
+        146.239
+      ],
+      [
+        820.0,
+        196.432,
+        152.321,
+        146.486
+      ],
+      [
+        795.0,
+        199.309,
+        158.731,
+        146.339
+      ],
+      [
+        745.0,
+        206.27,
+        168.373,
+        146.316
+      ],
+      [
+        665.0,
+        222.709,
+        183.602,
+        145.787
+      ],
+      [
+        575.0,
+        256.914,
+        211.321,
+        143.683
+      ]
+    ],
+    "coat412": [
+      [
+        895.0,
+        168.047,
+        102.288,
+        143.647
+      ],
+      [
+        845.0,
+        175.397,
+        118.917,
+        143.508
+      ],
+      [
+        820.0,
+        178.843,
+        125.328,
+        143.593
+      ],
+      [
+        795.0,
+        182.026,
+        130.408,
+        143.073
+      ],
+      [
+        745.0,
+        189.375,
+        138.77,
+        141.434
+      ],
+      [
+        665.0,
+        207.492,
+        154.81,
+        139.413
+      ],
+      [
+        575.0,
+        245.405,
+        183.387,
+        139.396
+      ]
+    ],
+    "pleats406": [
+      [
+        895.0,
+        149.405,
+        79.058,
+        145.588
+      ],
+      [
+        845.0,
+        163.071,
+        97.2,
+        145.851
+      ],
+      [
+        820.0,
+        166.277,
+        101.539,
+        147.394
+      ],
+      [
+        795.0,
+        169.391,
+        105.295,
+        149.225
+      ],
+      [
+        745.0,
+        175.638,
+        111.628,
+        152.951
+      ],
+      [
+        665.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        575.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "pleats412": [
+      [
+        895.0,
+        147.961,
+        78.283,
+        145.669
+      ],
+      [
+        845.0,
+        157.326,
+        94.646,
+        146.107
+      ],
+      [
+        820.0,
+        159.776,
+        99.359,
+        147.726
+      ],
+      [
+        795.0,
+        163.08,
+        104.324,
+        149.617
+      ],
+      [
+        745.0,
+        170.5,
+        111.34,
+        153.398
+      ],
+      [
+        665.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        575.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "pleats412_no_load": [
+      [
+        895.0,
+        149.405,
+        79.058,
+        145.588
+      ],
+      [
+        845.0,
+        163.071,
+        97.2,
+        145.851
+      ],
+      [
+        820.0,
+        166.277,
+        101.539,
+        147.394
+      ],
+      [
+        795.0,
+        169.391,
+        105.295,
+        149.225
+      ],
+      [
+        745.0,
+        175.638,
+        111.628,
+        152.951
+      ],
+      [
+        665.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        575.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "loadShiftMax": 6.541476854050763,
+    "loadAtBelt": 0.0
+  },
+  "preview": {
+    "width": 1000,
+    "height": 1104,
+    "fps": 24,
+    "frames": 241,
+    "decoded": 241,
+    "pose": "Natural standing, still for 4 s then gust × 0.52 at 23 degrees",
+    "render": "Embedded r412 kit, viewer frame and geometry in Node. Local GL with viewer shaders. No external generation.",
+    "sampledMantlePleatCrossingsByFrame": [
+      [
+        0,
+        0
+      ],
+      [
+        110,
+        0
+      ],
+      [
+        122,
+        0
+      ],
+      [
+        132,
+        0
+      ],
+      [
+        140,
+        0
+      ],
+      [
+        150,
+        0
+      ],
+      [
+        161,
+        0
+      ],
+      [
+        170,
+        0
+      ],
+      [
+        182,
+        0
+      ],
+      [
+        194,
+        0
+      ],
+      [
+        203,
+        0
+      ],
+      [
+        212,
+        0
+      ],
+      [
+        220,
+        0
+      ],
+      [
+        240,
+        0
+      ]
+    ]
+  },
+  "staticWind": {
+    "speed": 12,
+    "seconds": 1,
+    "modes": {
+      "1": "standing",
+      "3": "raised knee"
+    },
+    "columns": [
+      "pose mode",
+      "degrees",
+      "nonzero transverse crossings"
+    ],
+    "pairs": [
+      "mantle / pleats",
+      "mantle / legs",
+      "pleats / legs",
+      "pleats / inner shorts"
+    ],
+    "results": [
+      [
+        1,
+        0,
+        {}
+      ],
+      [
+        1,
+        45,
+        {}
+      ],
+      [
+        1,
+        90,
+        {}
+      ],
+      [
+        1,
+        135,
+        {}
+      ],
+      [
+        1,
+        180,
+        {}
+      ],
+      [
+        1,
+        225,
+        {}
+      ],
+      [
+        1,
+        270,
+        {}
+      ],
+      [
+        1,
+        315,
+        {}
+      ],
+      [
+        3,
+        0,
+        {}
+      ],
+      [
+        3,
+        45,
+        {}
+      ],
+      [
+        3,
+        90,
+        {}
+      ],
+      [
+        3,
+        135,
+        {}
+      ],
+      [
+        3,
+        180,
+        {}
+      ],
+      [
+        3,
+        225,
+        {}
+      ],
+      [
+        3,
+        270,
+        {}
+      ],
+      [
+        3,
+        315,
+        {}
+      ]
+    ]
+  },
+  "notes": "Hood follows the chest. Hood-to-mantle and hood-to-shoulder seam overlaps are intentional. Surface checks count transverse edge/triangle crossings, not coplanar contacts.",
+  "commands": [
+    "python -B test_avatar.py avatar_r412 -v KitTests.test_hood_and_waist KitTests.test_coat_layers KitTests.test_academic_coat KitTests.test_sleeve_load KitTests.test_cuff_drape KitTests.test_physics KitTests.test_seat_fit KitTests.test_uniform_surface KitTests.test_drape KitTests.test_joined_sleeves KitTests.test_crosswind",
+    "node --test test_physics.js"
+  ]
+}
