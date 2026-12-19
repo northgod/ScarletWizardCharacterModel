@@ -1,0 +1,437 @@
+{
+  "kit": "avatar_r396",
+  "geometry": "929eed0a46da0e91a06a936d12b7d1cb3ae6dce316106d054af410e63ec1c282",
+  "mesh": "Alvina",
+  "sleeve": "coat",
+  "hem": "coatHem",
+  "fps": 24,
+  "frames": 289,
+  "step_hz": 120,
+  "frame_coordinates": "actor space, mm, Y up",
+  "cuff_min_y_mm": {
+    "rig": 768.939,
+    "gravity": 587.49
+  },
+  "sequence": [
+    "T to natural",
+    "gust +12 to -12 m/s",
+    "elbow bend",
+    "natural"
+  ],
+  "sampled_frames": [
+    [
+      0,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      14,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      26,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      36,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      42,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      48,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      60,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      76,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      88,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      104,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      119,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      144,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      158,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      172,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      190,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      203,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      210,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      217,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      224,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      232,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      246,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      256,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      264,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      276,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ],
+    [
+      288,
+      {
+        "cuffL": 0,
+        "liningL": 0,
+        "hemL": 0,
+        "handL": 0,
+        "cuffR": 0,
+        "liningR": 0,
+        "hemR": 0,
+        "handR": 0
+      }
+    ]
+  ],
+  "regions": {
+    "cuff": "sleeve triangles with |rest X| > 320 vs both mantle faces",
+    "hem": "sleeve |rest X| > 252 vs mantle below 956 mm",
+    "lining": "both sleeve faces vs blouse sleeve",
+    "hand": "both sleeve faces vs skin distal to 525 mm at rest"
+  },
+  "comparison_fields": [
+    "pose (1 standing, 2 bent, 3 knee raised)",
+    "wind (0 calm, 1 +12, 2 -12 m/s)",
+    "max sleeve displacement mm",
+    "max hem displacement mm",
+    "crossings uncoupled",
+    "crossings coupled"
+  ],
+  "tested_side": "R for +12 m/s, L otherwise",
+  "comparison": [
+    [
+      1,
+      0,
+      45.05,
+      18.54,
+      488,
+      0
+    ],
+    [
+      1,
+      1,
+      40.07,
+      64.19,
+      77,
+      0
+    ],
+    [
+      1,
+      2,
+      39.83,
+      63.74,
+      107,
+      0
+    ],
+    [
+      2,
+      0,
+      29.72,
+      21.25,
+      656,
+      0
+    ],
+    [
+      2,
+      1,
+      21.46,
+      91.13,
+      253,
+      0
+    ],
+    [
+      2,
+      2,
+      20.6,
+      91.06,
+      254,
+      0
+    ],
+    [
+      3,
+      0,
+      46.75,
+      35.51,
+      699,
+      0
+    ],
+    [
+      3,
+      1,
+      20.79,
+      95.66,
+      0,
+      0
+    ],
+    [
+      3,
+      2,
+      40.66,
+      35.19,
+      0,
+      0
+    ]
+  ]
+}
