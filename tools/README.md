@@ -21,7 +21,7 @@
 
 制作中の [r279 の制服試着](../tmp/avatar_r279/studio.html)、[r280 の出力](../tmp/avatar_r280/)、[r281 の袖付け比較](../tmp/avatar_r281/Seams.jpg) と [左右の斜め後ろ](../tmp/avatar_r281/Back.jpg)、[r282 の Blender 確認画像](../tmp/avatar_r282/) は `tmp/` で使う。r238 → r244 → r249 → r256 の順で白ボブを整え、r254 の原画を r256 に適用した r258 から制服へ進んだ。r261 は髪の比較用の3版の画像を収録している。以前の r241 の比較画面は r219 と r239 を参照する。現行の制作正本、初期の原画や動画、制作環境は ZIP の対象外。過去の資料にある番号は実験当時の記録で、一部の出力や比較画面は整理済み。
 
-現在の試着には [r382 のメーカー](../tmp/avatar_r382/studio.html) を使う。アルヴィナの「上着」を着脱して「自然立ち」「肘の深曲げ」「膝上げ再生」「強風の往復」を試せる。[全身](../tmp/avatar_r384/Overview.jpg)・[広袖の折り畳みと強風、膝上げの動画](../tmp/avatar_r381/Motion.mp4)・[深曲げ](../tmp/avatar_r384/Elbow.jpg)・[Blender](../tmp/avatar_r383/avatar.blend)・[VRM](../tmp/avatar_r383/avatar.vrm)。書き出しは T ポーズで、風と接触のシミュレーションはメーカーで行う。
+現在の試着には [r390 のメーカー](../tmp/avatar_r390/studio.html) を使う。「上着」でアカデミックコートを着脱するとブラウスの肩の膨らみも連動する。[肩の比較](../tmp/avatar_r393/Compare.jpg)・[着用時の内側](../tmp/avatar_r393/Inside.jpg)・[全身](../tmp/avatar_r393/Overview.jpg)・[腕を下ろして深く曲げる動画](../tmp/avatar_r392/Shoulder.mp4)。[Blender](../tmp/avatar_r391/avatar.blend) では `Figure.Alvina` のカスタムプロパティ `AcademicCoat` で切り替える。[VRM](../tmp/avatar_r391/avatar.vrm) は着用時の形で出力した。
 
 [r365](../tmp/avatar_r365/studio.html) は奥行きを詰める前の比較元。[全身](../tmp/avatar_r364/Overview.jpg)・[r360との比較](../tmp/avatar_r364/Compare.jpg)・[膝上げ](../tmp/avatar_r364/Knee.jpg)・[強風の往復](../tmp/avatar_r364/Wind.mp4)・[腰幅を広げた比較](../tmp/avatar_r366/Sleeves.jpg)。標準体型の形状は [r362](../tmp/avatar_r362/studio.html) と共通。[Blender](../tmp/avatar_r363/avatar.blend)・[VRM](../tmp/avatar_r363/avatar.vrm) はこの型紙の T ポーズ。
 
@@ -225,6 +225,16 @@ r370 では腰と縫い目も左右の脚と同じ色で染めた。白い境界
 - r374 は制作環境と Blender の間で肘軸の丸めが異なり、r375 の書き出しを中断した。軸の長さの計算を統一して r376 で解消。r378 の横風試験で、腕や手が抜けなくても広袖の先に裾が入ることを確認した。
 - r379 で袖口を裾の接触先に加え、自然立ちと片膝上げで腕の開きを分けた。[Tポーズ](../tmp/avatar_r381/Spread.jpg)・[袖の途中形](../tmp/avatar_r381/Sleeves.jpg)・[横風](../tmp/avatar_r381/Wind.jpg)・[片膝上げ](../tmp/avatar_r381/Lift.jpg)。正負12 m/sの両ピーク間で、裾の縁は最大約326 mm、袖口は最大約9 mm変位した。r381 の動画と r382 を同じ手順で再生し、13時点でレンダラーに渡す頂点位置の一致を確認。[測定](../tmp/avatar_r381/measurements.json)
 - r382 では肘を130度曲げるときに上腕を回し、袖口を胸元から外へ逃がす。脇の付け根には布の余裕を追加。[途中形](../tmp/avatar_r384/Stages.jpg)・[姿勢別](../tmp/avatar_r384/Poses.jpg)・[測定](../tmp/avatar_r384/measurements.json)。深曲げの5時点ではブラウスと広袖の表、袖先と身頃、前腕・手と身頃の交差は0。18フレーム目の右袖と24フレーム目の両袖で裏地とブラウスに交差が残る。衣装用の腕位置と既定の体型での試験で、全体型や全フレームの非交差を保証しない。
+
+コート初版の比較には [r382 のメーカー](../tmp/avatar_r382/studio.html) を使う。アルヴィナの「上着」を着脱して「自然立ち」「肘の深曲げ」「膝上げ再生」「強風の往復」を試せる。[全身](../tmp/avatar_r384/Overview.jpg)・[広袖の折り畳みと強風、膝上げの動画](../tmp/avatar_r381/Motion.mp4)・[深曲げ](../tmp/avatar_r384/Elbow.jpg)・[Blender](../tmp/avatar_r383/avatar.blend)・[VRM](../tmp/avatar_r383/avatar.vrm)。書き出しは T ポーズで、風と接触のシミュレーションはメーカーで行う。
+
+### r385〜r393　重ね着で袖山の膨らみを抑える
+
+Tポーズで中心から150 mmの[断面](../tmp/avatar_r393/Section.jpg)を切った。素体からブラウスの上端まで17.2 mm、そこからコートの上端までさらに23.5 mmあった。袖山には両方の余裕が積み重なっていた。r390 では順に8.8 mmと15.5 mmで、コート表面は約16.4 mm低くなった。これは床からの高さの差で、面間の最短距離とは異なる。[6断面の測定値](../tmp/avatar_r393/shoulder.json)
+
+- 押さえる範囲は制服ブラウスの袖山の上半分に絞る。縫い目に接する2列を固定し、袖の11〜19列で最大8.4 mm下げ、38列までに元へ戻す。脇と手首、素体、ウェイトは維持する。コートは表、裏、折り返しを同じだけ動かし、肩の後ろは腕を回すための余裕を残す。
+- r385 の圧縮領域を左右11姿勢で調べた。素体との最小距離は約5.7 mm、面反転は0。r386 は縁取りの追加面も含めて頂点を照合して検査を中断。縁取りの検証後に衣服の面だけで比べ、r387 の再読込で着脱を確認した。
+- r388 の往復で肘の曲げ途中に右の裏地がブラウスに触れた。r390 では肩とブラウスの補正をそのまま残し、前腕が横切る位置だけ、曲げに応じて袖を前に逃がした。[深曲げの外形](../tmp/avatar_r393/Flex.jpg)・[往復の接触検査](../tmp/avatar_r392/contacts.json)。r391 の Blender を開き直して着脱し、メーカーとの袖の頂点誤差は最大0.00021 mm未満だった。
 
 ### r100 の立体観察を次の衣装と髪に使う
 
