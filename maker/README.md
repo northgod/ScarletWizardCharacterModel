@@ -1,5 +1,11 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+[通常版 r520](build_r520/studio.html) ／ [歩走試験版 r521・非商用](build_r521/studio.html) ／ [再生速度と表示の検証](reviews/r520/Review.md)
+
+制服ブラウスの内側に隠れる面と、動作中に変形させる頂点を着用状態に合わせて切り替えます。見える部分の精細度と衣装の接触判定を保ちます。服を脱ぐか「素体で確認」を選ぶと、その服の下の面を再び描画します。
+
+### 従来の保存版
+
 [通常版 r515](build_r515/studio.html) ／ [歩走試験版 r516](build_r516/studio.html) ／ [4人の立ち姿を前版と比較](reviews/r515/Form.html) ／ [原作の描写と造形の根拠](reviews/r515/Review.md)
 
 アルヴィナの[制作正本](../alvina/Alvina.blend)と[再編集用の人物設定](../alvina/Alvina.json)は、通常版 r515 から書き出した r518。身長152 cm、腕・腰・脚の丸みは36、脇腹の厚みは6。Blender では `Figure.Alvina` の `AcademicCoat` でコートを着脱できます。歩走試験用のモーションは含みません。正本の Blender ファイルは Git LFS で管理します。
