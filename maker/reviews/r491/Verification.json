@@ -1,0 +1,82 @@
+{
+  "kit": "avatar_r491",
+  "character": "avatar_r492",
+  "prior": "avatar_r483",
+  "reference": "maker/references/Alvina/expressions_v01/Expressions.png",
+  "controls": [
+    "Face_joy",
+    "Face_anger",
+    "Face_sorrow",
+    "Face_laugh"
+  ],
+  "correctives": [
+    "Face_squint",
+    "Face_seal",
+    "Face_bite"
+  ],
+  "order": [
+    "joy",
+    "anger",
+    "sorrow",
+    "laugh"
+  ],
+  "speaking": [
+    {
+      "joy": 1,
+      "ee": 1
+    },
+    {
+      "anger": 1,
+      "aa": 0.81
+    },
+    {
+      "sorrow": 1,
+      "ou": 1
+    },
+    {
+      "laugh": 1,
+      "mbp": 1
+    }
+  ],
+  "blender_render": {
+    "sorrow": 0.95,
+    "oh": 0.54
+  },
+  "speech_cases": 47,
+  "speech_error_mm": 0.00039643444214356995,
+  "bones": 52,
+  "recipes": [
+    "Alvina",
+    "Letizia",
+    "Justina",
+    "Eris",
+    "Resident",
+    "Student01"
+  ],
+  "unchanged_inputs": [
+    "template.bin",
+    "characters.json",
+    "HairSource.png",
+    "UniformSource.png",
+    "IrisSource.png",
+    "IrisUV.bin",
+    "IrisRecord.json",
+    "IrisRGB.bin",
+    "wig.json"
+  ],
+  "checks": {
+    "preset_mouth_joins": 168,
+    "studio_poses": 16,
+    "studio_max_abs_error_mm": 6.103515625e-05,
+    "controls": "Node, DOM test double and saved page scripts",
+    "renderer": "Offline maker shaders and geometry, Blender EEVEE",
+    "tests": "python -B test_avatar.py avatar_r491 -v KitTests.test_expressions KitTests.test_speech KitTests.test_anime KitTests.test_iris_highlights KitTests.test_eye_extremes KitTests.test_physics KitTests.test_turned_collar KitTests.test_ornaments KitTests.test_joined_sleeves KitTests.test_base_shading KitTests.test_coat_layers KitTests.test_crosswind and ArtifactTests.test_outputs (avatar_r492)",
+    "crosswind": "Retested separately after fixing the test import",
+    "status": "passed"
+  },
+  "preview": {
+    "fps": 24,
+    "frames": 144,
+    "audio": false
+  }
+}
