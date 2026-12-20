@@ -1,0 +1,62 @@
+{
+  "kit": "avatar_r434",
+  "character": "avatar_r436",
+  "finish": "brushed_wool_2",
+  "base": "avatar_r430",
+  "geometry": "2823fa7bbcede8285087bee5b0bc80c3ee65fa63b8f6aaf30183cbefefecc801",
+  "outputs": {
+    "Compare.png": "1ae28fcf42d8dc7695f459ad72d3678d9acb567f6d3bec832ef420bc4faa21d2",
+    "Sleeves.png": "d4bf1ab8294eda4ed506471f307eba4fbf94aa6bf9ddf7cedaf76ae96203e3c2",
+    "Bend.mp4": "a788645dece749340694fc4c9ed694297415db50124f065a35cf229770c5d408"
+  },
+  "studio": "f3464f32836e9841e72204f2af8ffe09dc651ff65a4ff9989d8f63fde0c34dd9",
+  "blend": "336b57a5d427c91021bba2df1951e3d845fbb2e500b8508961467b47b1268403",
+  "nap": {
+    "sha256": "9df3e84dc8b5fd09067ba27ac1fe5b80aa87196388de0eca2fdb2c6463250c47",
+    "tilePixels": 1024,
+    "repeatMillimetres": 192,
+    "blenderPacked": true
+  },
+  "matchingOtherMeshes": 114,
+  "sleevePigment": {
+    "columns": "Mean of per-ring max minus min and 95th percentile, mean RGB in 8-bit sRGB. Outer face rows 12-51, cos(theta) > 0.30. These measure painted contrast, not reflected light.",
+    "parts": {
+      "outer.coat.Bell.L": {
+        "r430": {
+          "meanRange": 26.892,
+          "p95": 58.35
+        },
+        "r434": {
+          "meanRange": 6.517,
+          "p95": 49.333
+        }
+      },
+      "outer.coat.Bell.R": {
+        "r430": {
+          "meanRange": 26.892,
+          "p95": 58.35
+        },
+        "r434": {
+          "meanRange": 6.517,
+          "p95": 49.333
+        }
+      }
+    }
+  },
+  "comparison": {
+    "size": [
+      1440,
+      824
+    ],
+    "frames": 168,
+    "fps": 30,
+    "angles": [
+      -82,
+      116
+    ],
+    "framesPerAngle": 84,
+    "left": "r430",
+    "right": "r434",
+    "renderer": "Maker GLSL via OpenGL, baked uniform, no outline pass. Both sides use the same simulated positions and normals. Pose 1 to 2 to 1, no wind."
+  }
+}
