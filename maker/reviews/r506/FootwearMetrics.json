@@ -1,0 +1,627 @@
+{
+  "kit": "avatar_r506",
+  "units": "mm",
+  "floorBand": 0.5,
+  "bones": 52,
+  "poses": 5664,
+  "parents": 283200,
+  "maxBoneDrift": 0,
+  "maxParentGap": 0,
+  "maxSeparation": 0,
+  "presets": {},
+  "clips": {},
+  "footwear": [
+    {
+      "id": "Alvina",
+      "option": "none",
+      "profile": "bare",
+      "probe": 8,
+      "poses": 896,
+      "minimum": 0,
+      "peak": 0.0403,
+      "toe22": [
+        25.0347,
+        25.0347
+      ],
+      "pitch22": [
+        32.8108,
+        32.8108
+      ]
+    },
+    {
+      "id": "Alvina",
+      "option": "academy",
+      "profile": "loafer",
+      "probe": 8,
+      "poses": 896,
+      "minimum": 0,
+      "peak": 0.0519,
+      "toe22": [
+        16.6665,
+        16.6665
+      ],
+      "pitch22": [
+        29.7616,
+        29.7616
+      ]
+    },
+    {
+      "id": "Alvina",
+      "option": "academy",
+      "profile": "boot",
+      "probe": 8,
+      "poses": 896,
+      "minimum": 0,
+      "peak": 0.0296,
+      "toe22": [
+        5.9215,
+        5.9215
+      ],
+      "pitch22": [
+        18.5046,
+        18.5046
+      ]
+    },
+    {
+      "id": "Alvina",
+      "option": "academy",
+      "profile": "platform",
+      "probe": 8,
+      "poses": 896,
+      "minimum": 0,
+      "peak": 0.0251,
+      "toe22": [
+        3.2572,
+        3.2572
+      ],
+      "pitch22": [
+        21.7149,
+        21.7149
+      ]
+    },
+    {
+      "id": "Alvina",
+      "option": "academy",
+      "profile": "highHeel",
+      "probe": 8,
+      "poses": 896,
+      "minimum": 0,
+      "peak": 0.0247,
+      "toe22": [
+        4.4588,
+        4.4588
+      ],
+      "pitch22": [
+        20.2671,
+        20.2671
+      ]
+    },
+    {
+      "id": "Alvina",
+      "option": "academy",
+      "profile": "rigid",
+      "probe": 8,
+      "poses": 896,
+      "minimum": 0,
+      "peak": 0.0248,
+      "toe22": [
+        0,
+        0
+      ],
+      "pitch22": [
+        22,
+        22
+      ]
+    },
+    {
+      "id": "Letizia",
+      "option": "none",
+      "profile": "bare",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        25.0347,
+        25.0347
+      ],
+      "pitch22": [
+        32.8108,
+        32.8108
+      ]
+    },
+    {
+      "id": "Letizia",
+      "option": "academy",
+      "profile": "loafer",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        16.6665,
+        16.6665
+      ],
+      "pitch22": [
+        29.7616,
+        29.7616
+      ]
+    },
+    {
+      "id": "Letizia",
+      "option": "academy",
+      "profile": "boot",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        5.9215,
+        5.9215
+      ],
+      "pitch22": [
+        18.5046,
+        18.5046
+      ]
+    },
+    {
+      "id": "Letizia",
+      "option": "academy",
+      "profile": "platform",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        3.2572,
+        3.2572
+      ],
+      "pitch22": [
+        21.7149,
+        21.7149
+      ]
+    },
+    {
+      "id": "Letizia",
+      "option": "academy",
+      "profile": "highHeel",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        4.4588,
+        4.4588
+      ],
+      "pitch22": [
+        20.2671,
+        20.2671
+      ]
+    },
+    {
+      "id": "Letizia",
+      "option": "academy",
+      "profile": "rigid",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        0,
+        0
+      ],
+      "pitch22": [
+        22,
+        22
+      ]
+    },
+    {
+      "id": "Justina",
+      "option": "none",
+      "profile": "bare",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        25.0347,
+        25.0347
+      ],
+      "pitch22": [
+        32.8108,
+        32.8108
+      ]
+    },
+    {
+      "id": "Justina",
+      "option": "academy",
+      "profile": "loafer",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        16.6665,
+        16.6665
+      ],
+      "pitch22": [
+        29.7616,
+        29.7616
+      ]
+    },
+    {
+      "id": "Justina",
+      "option": "academy",
+      "profile": "boot",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        5.9215,
+        5.9215
+      ],
+      "pitch22": [
+        18.5046,
+        18.5046
+      ]
+    },
+    {
+      "id": "Justina",
+      "option": "academy",
+      "profile": "platform",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        3.2572,
+        3.2572
+      ],
+      "pitch22": [
+        21.7149,
+        21.7149
+      ]
+    },
+    {
+      "id": "Justina",
+      "option": "academy",
+      "profile": "highHeel",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        4.4588,
+        4.4588
+      ],
+      "pitch22": [
+        20.2671,
+        20.2671
+      ]
+    },
+    {
+      "id": "Justina",
+      "option": "academy",
+      "profile": "rigid",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        0,
+        0
+      ],
+      "pitch22": [
+        22,
+        22
+      ]
+    },
+    {
+      "id": "Eris",
+      "option": "none",
+      "profile": "bare",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        25.0347,
+        25.0347
+      ],
+      "pitch22": [
+        32.8108,
+        32.8108
+      ]
+    },
+    {
+      "id": "Eris",
+      "option": "academy",
+      "profile": "loafer",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        16.6665,
+        16.6665
+      ],
+      "pitch22": [
+        29.7616,
+        29.7616
+      ]
+    },
+    {
+      "id": "Eris",
+      "option": "academy",
+      "profile": "boot",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        5.9215,
+        5.9215
+      ],
+      "pitch22": [
+        18.5046,
+        18.5046
+      ]
+    },
+    {
+      "id": "Eris",
+      "option": "academy",
+      "profile": "platform",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        3.2572,
+        3.2572
+      ],
+      "pitch22": [
+        21.7149,
+        21.7149
+      ]
+    },
+    {
+      "id": "Eris",
+      "option": "academy",
+      "profile": "highHeel",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        4.4588,
+        4.4588
+      ],
+      "pitch22": [
+        20.2671,
+        20.2671
+      ]
+    },
+    {
+      "id": "Eris",
+      "option": "academy",
+      "profile": "rigid",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        0,
+        0
+      ],
+      "pitch22": [
+        22,
+        22
+      ]
+    },
+    {
+      "id": "Resident",
+      "option": "none",
+      "profile": "bare",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        25.0347,
+        25.0347
+      ],
+      "pitch22": [
+        32.8108,
+        32.8108
+      ]
+    },
+    {
+      "id": "Resident",
+      "option": "academy",
+      "profile": "loafer",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        16.6665,
+        16.6665
+      ],
+      "pitch22": [
+        29.7616,
+        29.7616
+      ]
+    },
+    {
+      "id": "Resident",
+      "option": "academy",
+      "profile": "boot",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        5.9215,
+        5.9215
+      ],
+      "pitch22": [
+        18.5046,
+        18.5046
+      ]
+    },
+    {
+      "id": "Resident",
+      "option": "academy",
+      "profile": "platform",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        3.2572,
+        3.2572
+      ],
+      "pitch22": [
+        21.7149,
+        21.7149
+      ]
+    },
+    {
+      "id": "Resident",
+      "option": "academy",
+      "profile": "highHeel",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        4.4588,
+        4.4588
+      ],
+      "pitch22": [
+        20.2671,
+        20.2671
+      ]
+    },
+    {
+      "id": "Resident",
+      "option": "academy",
+      "profile": "rigid",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        0,
+        0
+      ],
+      "pitch22": [
+        22,
+        22
+      ]
+    },
+    {
+      "id": "Student01",
+      "option": "none",
+      "profile": "bare",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        25.0347,
+        25.0347
+      ],
+      "pitch22": [
+        32.8108,
+        32.8108
+      ]
+    },
+    {
+      "id": "Student01",
+      "option": "academy",
+      "profile": "loafer",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        16.6665,
+        16.6665
+      ],
+      "pitch22": [
+        29.7616,
+        29.7616
+      ]
+    },
+    {
+      "id": "Student01",
+      "option": "academy",
+      "profile": "boot",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        5.9215,
+        5.9215
+      ],
+      "pitch22": [
+        18.5046,
+        18.5046
+      ]
+    },
+    {
+      "id": "Student01",
+      "option": "academy",
+      "profile": "platform",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        3.2572,
+        3.2572
+      ],
+      "pitch22": [
+        21.7149,
+        21.7149
+      ]
+    },
+    {
+      "id": "Student01",
+      "option": "academy",
+      "profile": "highHeel",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        4.4588,
+        4.4588
+      ],
+      "pitch22": [
+        20.2671,
+        20.2671
+      ]
+    },
+    {
+      "id": "Student01",
+      "option": "academy",
+      "profile": "rigid",
+      "probe": 8,
+      "poses": 0,
+      "minimum": 0,
+      "peak": 0,
+      "toe22": [
+        0,
+        0
+      ],
+      "pitch22": [
+        22,
+        22
+      ]
+    }
+  ]
+}
