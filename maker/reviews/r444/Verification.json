@@ -1,0 +1,553 @@
+{
+  "kit": "avatar_r444",
+  "trial": "avatar_r445",
+  "character": "avatar_r446",
+  "finish": "brushed_wool_3",
+  "prior": "avatar_r440",
+  "geometry": "aca5496cdd1fd6c86ee99f54e20a84b4d9e741d798fba669fa170ba2d5856174",
+  "outputs": {
+    "Compare.png": "e4dd2ad9cd108688ab21b40c8e353f6f55ec6061c3347b90150dc0d88d3a5f57",
+    "DeepBend.png": "356437f8bc92f997aad198690b908e27c5db7cfeb1cd27b659401ffffc2b3417",
+    "Gait.mp4": "749c36e81ff8622f214139555779881b6dd73ee661d1700474acaa87f544242d"
+  },
+  "studio": "b4ff6c8f1a1b2cbff0fd8d716566b9a9695afde1ebcd6c839b593176433c280d",
+  "blend": "a0b5580f6d9beb0076fb4a131148d48d52977123d7f536e7a196a269f2953ee4",
+  "nap": {
+    "sha256": "9df3e84dc8b5fd09067ba27ac1fe5b80aa87196388de0eca2fdb2c6463250c47",
+    "blenderPacked": true
+  },
+  "liveSleeves": 5,
+  "test": {
+    "method": "11 independent orthographic projections, 556 x 276, span 276 mm, camera Y 1160 mm. Selected avatar including hair and body in depth buffer. Count interpolated red minus green > 40 (8-bit) on hood underside and sleeve lining rows 0–19. All prior lining vertices exceed 40. Excludes intentional outer hood red, front opening, cuff, hair and ribbon. Raw material IDs without lighting or ink. Pixel count does not imply geometric intersection.",
+    "angles": [
+      -82,
+      -95,
+      -112,
+      -135,
+      -155,
+      82,
+      95,
+      112,
+      135,
+      155,
+      180
+    ],
+    "old": {
+      "walk": {
+        "frames": 33,
+        "hood": 5057,
+        "sleeve": 7082,
+        "peak": 162,
+        "pixels": 12139,
+        "byAngle": [
+          3983,
+          0,
+          6,
+          491,
+          1520,
+          2085,
+          0,
+          14,
+          923,
+          3113,
+          4
+        ]
+      },
+      "run": {
+        "frames": 23,
+        "hood": 3192,
+        "sleeve": 3278,
+        "peak": 300,
+        "pixels": 6470,
+        "byAngle": [
+          3542,
+          431,
+          1,
+          15,
+          88,
+          1747,
+          419,
+          1,
+          39,
+          157,
+          30
+        ]
+      },
+      "walk_feminine": {
+        "frames": 33,
+        "hood": 4449,
+        "sleeve": 7939,
+        "peak": 198,
+        "pixels": 12388,
+        "byAngle": [
+          3494,
+          52,
+          53,
+          375,
+          1731,
+          1723,
+          0,
+          32,
+          1446,
+          3456,
+          26
+        ]
+      },
+      "run_feminine": {
+        "frames": 23,
+        "hood": 3399,
+        "sleeve": 4080,
+        "peak": 339,
+        "pixels": 7479,
+        "byAngle": [
+          3194,
+          1147,
+          0,
+          32,
+          65,
+          1993,
+          836,
+          2,
+          57,
+          80,
+          73
+        ]
+      },
+      "walk_youthful": {
+        "frames": 33,
+        "hood": 4609,
+        "sleeve": 7469,
+        "peak": 197,
+        "pixels": 12078,
+        "byAngle": [
+          3504,
+          426,
+          92,
+          302,
+          1665,
+          1558,
+          1,
+          18,
+          1466,
+          2987,
+          59
+        ]
+      },
+      "run_youthful": {
+        "frames": 23,
+        "hood": 3578,
+        "sleeve": 4236,
+        "peak": 320,
+        "pixels": 7814,
+        "byAngle": [
+          3934,
+          1575,
+          0,
+          8,
+          0,
+          2023,
+          226,
+          0,
+          38,
+          1,
+          9
+        ]
+      },
+      "walk_masculine": {
+        "frames": 33,
+        "hood": 6274,
+        "sleeve": 4506,
+        "peak": 297,
+        "pixels": 10780,
+        "byAngle": [
+          7508,
+          402,
+          0,
+          123,
+          80,
+          1640,
+          0,
+          0,
+          846,
+          160,
+          21
+        ]
+      },
+      "run_masculine": {
+        "frames": 23,
+        "hood": 3235,
+        "sleeve": 1598,
+        "peak": 191,
+        "pixels": 4833,
+        "byAngle": [
+          2325,
+          0,
+          0,
+          111,
+          31,
+          2137,
+          127,
+          3,
+          66,
+          33,
+          0
+        ]
+      },
+      "neutral": {
+        "frames": 1,
+        "hood": 121,
+        "sleeve": 227,
+        "peak": 119,
+        "pixels": 348,
+        "byAngle": [
+          83,
+          0,
+          0,
+          10,
+          47,
+          65,
+          0,
+          0,
+          22,
+          119,
+          2
+        ]
+      },
+      "bend85": {
+        "frames": 1,
+        "hood": 72,
+        "sleeve": 467,
+        "peak": 178,
+        "pixels": 539,
+        "byAngle": [
+          50,
+          0,
+          1,
+          55,
+          112,
+          178,
+          0,
+          1,
+          52,
+          90,
+          0
+        ]
+      },
+      "bend92": {
+        "frames": 1,
+        "hood": 72,
+        "sleeve": 456,
+        "peak": 188,
+        "pixels": 528,
+        "byAngle": [
+          60,
+          0,
+          1,
+          63,
+          96,
+          188,
+          0,
+          1,
+          43,
+          76,
+          0
+        ]
+      },
+      "deep": {
+        "frames": 1,
+        "hood": 75,
+        "sleeve": 533,
+        "peak": 210,
+        "pixels": 608,
+        "byAngle": [
+          105,
+          8,
+          7,
+          81,
+          75,
+          210,
+          8,
+          7,
+          41,
+          66,
+          0
+        ]
+      }
+    },
+    "new": {
+      "walk": {
+        "frames": 33,
+        "hood": 0,
+        "sleeve": 10,
+        "peak": 2,
+        "pixels": 10,
+        "byAngle": [
+          0,
+          0,
+          0,
+          4,
+          1,
+          0,
+          0,
+          0,
+          1,
+          3,
+          1
+        ]
+      },
+      "run": {
+        "frames": 23,
+        "hood": 11,
+        "sleeve": 0,
+        "peak": 3,
+        "pixels": 11,
+        "byAngle": [
+          11,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walk_feminine": {
+        "frames": 33,
+        "hood": 0,
+        "sleeve": 1,
+        "peak": 1,
+        "pixels": 1,
+        "byAngle": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "run_feminine": {
+        "frames": 23,
+        "hood": 1,
+        "sleeve": 0,
+        "peak": 1,
+        "pixels": 1,
+        "byAngle": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "walk_youthful": {
+        "frames": 33,
+        "hood": 4,
+        "sleeve": 4,
+        "peak": 2,
+        "pixels": 8,
+        "byAngle": [
+          1,
+          3,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "run_youthful": {
+        "frames": 23,
+        "hood": 0,
+        "sleeve": 1,
+        "peak": 1,
+        "pixels": 1,
+        "byAngle": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "walk_masculine": {
+        "frames": 33,
+        "hood": 3,
+        "sleeve": 1,
+        "peak": 2,
+        "pixels": 4,
+        "byAngle": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "run_masculine": {
+        "frames": 23,
+        "hood": 1,
+        "sleeve": 0,
+        "peak": 1,
+        "pixels": 1,
+        "byAngle": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "neutral": {
+        "frames": 1,
+        "hood": 0,
+        "sleeve": 4,
+        "peak": 2,
+        "pixels": 4,
+        "byAngle": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      "bend85": {
+        "frames": 1,
+        "hood": 0,
+        "sleeve": 0,
+        "peak": 0,
+        "pixels": 0,
+        "byAngle": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "bend92": {
+        "frames": 1,
+        "hood": 0,
+        "sleeve": 0,
+        "peak": 0,
+        "pixels": 0,
+        "byAngle": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "deep": {
+        "frames": 1,
+        "hood": 0,
+        "sleeve": 0,
+        "peak": 0,
+        "pixels": 0,
+        "byAngle": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "frameRate": 30,
+    "warmupCycles": 1,
+    "wind": 0,
+    "minimumLocalDepthMm": 1.22927167422614,
+    "maxSeamErrorMm": 0.0,
+    "dynamics": "Saved viewer pose and cloth simulation. Per-stitch wool return is in material coordinates. The rear cap filter only affects deep flexion in the Maker."
+  },
+  "movie": {
+    "size": [
+      1440,
+      668
+    ],
+    "frames": 336,
+    "fps": 30,
+    "shots": [
+      "walk_feminine",
+      "run_feminine",
+      "walk_masculine",
+      "run_masculine"
+    ],
+    "speeds": [
+      1,
+      0.5
+    ],
+    "left": "r440",
+    "right": "r445",
+    "renderer": "Saved Maker JS, GLSL with OpenGL, no ink. Same camera and clip on both sides. Noncommercial motion preview.",
+    "attribution": {
+      "credit": "© 2022 Bandai Namco Research Inc. · Motiondataset-2 · CC BY-NC 4.0",
+      "source": "https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset",
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "changes": "Stride selection, joint retargeting, planted shoes and wide-sleeve clearance."
+    }
+  }
+}
