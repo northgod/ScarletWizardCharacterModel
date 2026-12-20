@@ -1,0 +1,77 @@
+{
+  "kit": "avatar_r475",
+  "trial": "avatar_r476",
+  "character": "avatar_r477",
+  "prior": "avatar_r461",
+  "outputs": {
+    "Alvina.png": "950127d0ac83fc97dba47253f78362629c395bd52fa6952afba29853c2938130",
+    "Compare.png": "0f9d1f808b67d5661b1df808cd7c7972e7b5d04deb8ae98e09a6b50ef738eb0c",
+    "Blender.png": "c396704c1cbe5334f2a47d82661ed786532a7dde1ca1afc89fab74d1a49ce136"
+  },
+  "studio": "f7bfe0f3fe3ed04816dd21d5862dd5efe7eff4d0e763ab447a8b16e6d18757bb",
+  "blend": "46ae2692ead02127af7e6618ce3dfda2486f23458bf07e4779f75076b3be8af3",
+  "geometry": "a12821ed602bb339a37f2ea76bac53f144f6bca69f77355a1d2ce18cad49b50f",
+  "changed": [
+    "top.academy.Bodice",
+    "top.academy.Collar",
+    "tie.academy.Bow"
+  ],
+  "protectedVertices": 1524726,
+  "unchanged": "Compared to r461: recipes, source art, all other meshes, physics settings, skeleton and corrective keys. Blender reopened, verified and rendered with EEVEE.",
+  "neckline": {
+    "sharedStitches": 168,
+    "rollEdges": 168,
+    "sleeveStitchesPerSide": 104,
+    "collarRoll": "Single continuous surface from stand to fall. The bodice and stand share the same seam positions, morphs and skin weights.",
+    "tone": "Unprinted cotton on the fall. The contact shadow is baked into the shirt vertex colours by projecting the hem onto the sewn shirt grid in the bind pose.",
+    "bow": "Backing depth from 44 mm to 19 mm. Re-seat the knot, loops and tails in depth. The frontal cut is unchanged.",
+    "poses": [
+      4,
+      2,
+      1,
+      3,
+      5
+    ],
+    "maxSeamGapMm": 0,
+    "intersections": {
+      "freeCollarWithBodice": 0,
+      "collarWithSkinUpper": 0,
+      "collarWithHair": 0,
+      "collarWithHood": 0,
+      "collarWithBow": 0,
+      "bowExceptMountWithBodice": 0
+    }
+  },
+  "preview": {
+    "Alvina": "Saved r475 viewer geometry and GLSL, coat on, 0 and 46 degrees.",
+    "Compare": "r461 above, r475 below. Hair, bow and coat hidden to inspect the shirt at 0, 44 and 83 degrees.",
+    "Blender": "Saved r477 file opened and rendered in Blender 4.5.8 LTS."
+  },
+  "rig": {
+    "objects": 64,
+    "bones": 52,
+    "heightMm": 1520.0001080859984,
+    "wool": "9df3e84dc8b5fd09067ba27ac1fe5b80aa87196388de0eca2fdb2c6463250c47",
+    "coatSwitchErrorMm": 0.0002002048908389791
+  },
+  "trialOnly": {
+    "neckline": {
+      "frames": 224,
+      "stitches": 168,
+      "maxGapMm": 0,
+      "clips": [
+        "walk",
+        "run",
+        "walk_feminine",
+        "run_feminine",
+        "walk_youthful",
+        "run_youthful",
+        "walk_masculine",
+        "run_masculine"
+      ]
+    },
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset",
+    "credit": "© 2022 Bandai Namco Research Inc. · Motiondataset-2 · CC BY-NC 4.0"
+  }
+}
