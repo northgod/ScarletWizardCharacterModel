@@ -1,0 +1,75 @@
+{
+  "kit": "avatar_r461",
+  "trial": "avatar_r462",
+  "character": "avatar_r463",
+  "prior": "avatar_r450",
+  "outputs": {
+    "Alvina.png": "250b225b321d0c8d71b37ebf391270cf65b3a5c2d7d6a382306a9bbd2ca9644a",
+    "Compare.png": "a3069cc38afca28709bd57bb533460bcae659d4eedc2e83c50d395145213ae06",
+    "Blender.png": "ef1ff0cdb9a97a28b36c9b796ef9c6488a3fc75f7f70dd09705a31b8c8b35e1e"
+  },
+  "studio": "0fba5cca49f337f79d54e6550a1b5a852bb645ff1271f63c2375f4f8b97dd973",
+  "blend": "c3fbb6c1609fd238ff0e797505bf72cb76b2f681843de612b6943e3d2dee960e",
+  "geometry": "1034f48a9e344767e8956c37a223dad91dc5bf6e60b823a9a6340f62f5bf338f",
+  "changed": [
+    "tie.academy.Bow",
+    "extra.carmine.flower"
+  ],
+  "protectedVertices": 1553940,
+  "unchanged": "Compared to r450: recipes, source art, triangle indices, physics, skeleton and all vertex fields outside the two ornaments. Reopened Blender file and matched packed iris, UV, hair and wool.",
+  "bow": {
+    "seams": 12,
+    "diameterMm": 0.64,
+    "previousDiametersMm": [
+      2.24,
+      2.0
+    ],
+    "ink": "Inverted shell on cloth only; one cord along each cut.",
+    "panelIntersectionsAtRest": {
+      "collar": 0,
+      "bodice": 0
+    }
+  },
+  "flower": {
+    "petals": 5,
+    "petalIntersectionsAtRest": {
+      "adjacent": 0,
+      "leftLock": 0
+    },
+    "mount": "The central boss sits in the left lock."
+  },
+  "preview": {
+    "Alvina": "Saved r461 viewer geometry and GLSL in OpenGL at 0 and 28 degrees.",
+    "Compare": "r450 above, r461 below. Bow in front view, flower in front view and at 44 degrees.",
+    "Blender": "Saved r463 file rendered with EEVEE in Blender 4.5.8 LTS."
+  },
+  "rig": {
+    "objects": 64,
+    "bones": 52,
+    "heightMm": 1520.0001080859984,
+    "wool": "9df3e84dc8b5fd09067ba27ac1fe5b80aa87196388de0eca2fdb2c6463250c47",
+    "coatSwitchErrorMm": 0.0002002048908389791
+  },
+  "trialOnly": {
+    "ribbonTipStretch": {
+      "frames": 224,
+      "heightMaxMm": 1125,
+      "measure": "Maximum increase of any triangle edge length at the cut ends over the rest mesh, across all eight clips",
+      "trialBeforeMm": 12.065029122150813,
+      "finalMm": 0.44640256157666736
+    },
+    "clips": [
+      "walk",
+      "run",
+      "walk_feminine",
+      "run_feminine",
+      "walk_youthful",
+      "run_youthful",
+      "walk_masculine",
+      "run_masculine"
+    ],
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset",
+    "credit": "© 2022 Bandai Namco Research Inc. · Motiondataset-2 · CC BY-NC 4.0"
+  }
+}
