@@ -1,0 +1,45 @@
+{
+  "source": "seed3d/alvina/alvina_tpose_front_4k.png",
+  "source_size": [
+    4096,
+    4096
+  ],
+  "crop_origin_xy": [
+    1568,
+    83
+  ],
+  "crop_size": [
+    1024,
+    1024
+  ],
+  "input": "Neutral.png",
+  "input_layout": "2x2",
+  "mask": "FaceMask.png",
+  "service": "WaveSpeed",
+  "request": {
+    "model": "google/nano-banana-3/edit",
+    "resolution": "2k",
+    "background": "opaque",
+    "output_format": "png",
+    "enable_web_search": false,
+    "enable_image_search": false,
+    "prompt": "Expressions.png.prompt.txt"
+  },
+  "response": {
+    "model": "google/nano-banana-3/edit",
+    "outputs": 1,
+    "elapsed_ms": 71052
+  },
+  "sheet": "Expressions.png",
+  "actual_size": [
+    2048,
+    2048
+  ],
+  "tiles_in_reading_order": [
+    "01_Joy.png",
+    "02_Anger.png",
+    "03_Sorrow.png",
+    "04_Laughter.png"
+  ],
+  "inspection": "The eyes, brows, cheeks and mouth change. All pixels outside the mask plus its 12 px feather margin match the reference."
+}
