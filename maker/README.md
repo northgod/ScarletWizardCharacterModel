@@ -2,6 +2,10 @@
 
 [通常版 r515](build_r515/studio.html) ／ [歩走試験版 r516](build_r516/studio.html) ／ [4人の立ち姿を前版と比較](reviews/r515/Form.html) ／ [原作の描写と造形の根拠](reviews/r515/Review.md)
 
+アルヴィナの[制作正本](../alvina/Alvina.blend)と[再編集用の人物設定](../alvina/Alvina.json)は、通常版 r515 から書き出した r518。身長152 cm、腕・腰・脚の丸みは36、脇腹の厚みは6。Blender では `Figure.Alvina` の `AcademicCoat` でコートを着脱できます。歩走試験用のモーションは含みません。正本の Blender ファイルは Git LFS で管理します。
+
+正本を開き直し、[コート着用](reviews/r518/Alvina.png)と[制服のみ](reviews/r518/AlvinaUniform.png)を同じ画角でレンダリングしました。保存時はコート着用のTポーズです。
+
 「素体で確認」を選び、「体型」の「筋肉と皮下の丸み」を開きます。「丸みだけ原型に戻す」は筋肉の張りを維持し、腕・腰・脚の丸みと脇腹の厚みを0に戻します。「肉付きを原型に戻す」は筋肉も含む6項目を0に、「人物の初期値に戻す」は選択中の人物の初期値に戻します。[操作画面](reviews/r515/Maker.png) ／ [4人の初期値の差分](softness/r515.json)
 
 読み込んだJSONの値は0を含めて保持されます。6項目のない古いJSONはすべて0で読み込みます。
@@ -19,7 +23,7 @@ python -B tools/ScarletRenderer/avatar/studio.py create --project
 ```
 
 - [characters.json](characters.json) の6人全員が共通のアニメ素体 `turntable_v002` を使います。服で覆われた部分の肌が省略されているため、基本のタンクトップとショートパンツは残ります。
-- [Alvina.json](Alvina.json) は身長152 cm、顔と体型が素体の基準値のアルヴィナです。白いボブと赤いインナーカラー、髪飾りを一組にしています。「髪を隠す」で素体の顔を確認できます。
+- このフォルダの [Alvina.json](Alvina.json) はアニメ素体への移行当時の初期値です。現在の制作正本と同じ体型や装備で再開するときは、通常版 r515 で [alvina/Alvina.json](../alvina/Alvina.json) を読み込みます。
 - `IrisSource.png` は既存の2K虹彩です。`IrisUV.bin` と `IrisRGB.bin` は v002 の両眼用に再計算し、画像の出所とハッシュを `IrisRecord.json` に記録しています。`frame_*.png` はコートOFF動画の6方向です。[manifest.json](manifest.json) でカメラ情報と素材を照合します。
 - 移行前のアルヴィナと設定はこのリポジトリの Git コミット `b4a9ab3` で凍結しています。旧素体の造形値は旧版のキットで開いてください。
 
