@@ -1,0 +1,9 @@
+{
+  "source": "avatar_r511",
+  "values": {
+    "Alvina":  {"softLayer": 36, "flankPad": 6},
+    "Letizia": {"softLayer": -10, "flankPad": -26},
+    "Justina": {"softLayer": 10, "flankPad": 28},
+    "Eris":    {"softLayer": -26, "flankPad": 8}
+  }
+}
