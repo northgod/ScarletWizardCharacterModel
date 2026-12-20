@@ -1,0 +1,85 @@
+{
+  "kit": "avatar_r483",
+  "character": "avatar_r484",
+  "prior": "avatar_r475",
+  "outputs": {
+    "Alvina.png": "8d52148fbc31191b8872e8bb071c785051299d1505b3050cdbc2fc08ebd83b28",
+    "Mouth.png": "d060db2eb6e13aef9e430bec6a9d6c2b0fdbf0ee103c27a307bf35c3e1ba2992",
+    "Blender.png": "c692b068b54b24a1f4ef8387bdebe159a842499512bd9e64c789ffee0702e947",
+    "Visemes.mp4": "c11a01b99b5bd209af15c409252e3f269902225b456068756aa737f29d3320fa"
+  },
+  "studio": "1199991156eec8460b987aa3ae8ccf8fcfda6d344ae478bbef95d1d7d5126812",
+  "blend": "d526056df7a5b5777bf5ebb9445b0f11ef46dd848cfd922203f89c74527a1e30",
+  "geometry": "9faf59a351d6e6e80a8abd5822b0ed52401009fa2baf2c187cdb8adb7632bd6a",
+  "speech_cases": 11,
+  "speech_error_mm": 0.0002740792574244525,
+  "bones": 52,
+  "changed": [
+    "Head",
+    "mouth_line_L",
+    "mouth_line_R",
+    "lip_lower_hint",
+    "Oral.Cavity",
+    "Oral.UpperTeeth",
+    "Oral.LowerTeeth",
+    "Oral.Tongue"
+  ],
+  "rest_unchanged": {
+    "parts_per_recipe": 116,
+    "attributes": [
+      "positions",
+      "colors"
+    ],
+    "recipes": [
+      "Alvina",
+      "Letizia",
+      "Justina",
+      "Eris",
+      "Resident",
+      "Student01"
+    ]
+  },
+  "unchanged_inputs": [
+    "template.bin",
+    "characters.json",
+    "HairSource.png",
+    "UniformSource.png",
+    "IrisSource.png",
+    "IrisUV.bin",
+    "IrisRecord.json",
+    "IrisRGB.bin",
+    "wig.json"
+  ],
+  "head_split": 35,
+  "cavity_rim": 72,
+  "controls": [
+    "aa",
+    "ih",
+    "ou",
+    "ee",
+    "oh",
+    "mbp",
+    "fv",
+    "mood"
+  ],
+  "checks": {
+    "poses_on_base": 24,
+    "preset_articulations": 42,
+    "studio_poses": 13,
+    "studio_max_abs_error_mm": 6.103515625e-05,
+    "controls": "Node, DOM test double and saved page scripts",
+    "renderer": "Offline maker shaders and geometry, Blender EEVEE",
+    "tests": "undefined",
+    "status": "passed"
+  },
+  "preview": {
+    "positions": "studio.html",
+    "angles": [
+      0,
+      32
+    ],
+    "fps": 24,
+    "frames": 180,
+    "audio": false
+  }
+}
