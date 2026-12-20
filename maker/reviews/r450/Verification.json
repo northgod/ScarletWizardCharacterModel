@@ -1,0 +1,83 @@
+{
+  "kit": "avatar_r450",
+  "trial": "avatar_r451",
+  "character": "avatar_r452",
+  "prior": "avatar_r444",
+  "outputs": {
+    "Full.png": "8862ab355bf204c92baba1a6682a4bd5d4b8791693caa2896452154207fdde0f",
+    "EyeCompare.png": "8f27497cf0282bada01bc3b9e1d4d2e1bd6828b368f361d98f6c66d4a668a88b",
+    "EEVEE.png": "390b29187f5df1cd0492784e7c2a23fbbe3af094519de4c93d95550ebfc5566a"
+  },
+  "studio": "233cc346a118062877d9b6dd90b5c94a86cfe7668d305500a8ba7879bafc9277",
+  "blend": "a98be2f339f87a569580810f6b3eaa8604aac8982f15c95d74d216a3c1d0508a",
+  "geometry": "a60322936140589cd8852be0b822f876a0f9607f0b2302a4a9f4193da6afaca3",
+  "iris": {
+    "sha256": "794680111a2d422ef898a304de530f23dcf97d10e62f7876470086a50f1e09d8",
+    "uv": "11b62e225b0ec6004cc8053c8671d35064400de2df02c5575df12eed2295f7b4",
+    "preserved": true,
+    "reflections": [
+      "eye_L_highlight_main",
+      "eye_L_highlight_small",
+      "eye_R_highlight_main",
+      "eye_R_highlight_small"
+    ],
+    "scale": 0.78,
+    "shiftZmm": -0.87,
+    "frontChangedPixels": 718,
+    "componentsXYWH": [
+      [
+        162,
+        128,
+        20,
+        19
+      ],
+      [
+        447,
+        128,
+        19,
+        19
+      ],
+      [
+        186,
+        137,
+        8,
+        8
+      ],
+      [
+        470,
+        137,
+        8,
+        8
+      ]
+    ]
+  },
+  "unchanged": "Matched r444 after excluding the four reflection visibility flags and twelve XYZ offset fields. Original character recipes, iris source and UVs, hair, uniform, coat, skeleton and dynamics are unchanged.",
+  "preview": {
+    "Full": "r450 full length and 13 degree portrait, saved viewer geometry and GLSL in OpenGL with outlines.",
+    "EyeCompare": "Top left matches a separate render of r444 pixel for pixel. Right and both lower views at -28 and 36 degrees show r450.",
+    "EEVEE": "Reopened r452 in Blender 4.5.8 LTS and rendered both eyes with EEVEE. Ink requires backface culling. Cycles does not hide the backfaces with this material."
+  },
+  "rig": {
+    "objects": 64,
+    "bones": 52,
+    "heightMm": 1520.0001080859984,
+    "wool": "9df3e84dc8b5fd09067ba27ac1fe5b80aa87196388de0eca2fdb2c6463250c47",
+    "coatSwitchErrorMm": 0.0002002048908389791
+  },
+  "trialOnly": {
+    "clips": [
+      "walk",
+      "run",
+      "walk_feminine",
+      "run_feminine",
+      "walk_youthful",
+      "run_youthful",
+      "walk_masculine",
+      "run_masculine"
+    ],
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "source": "https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset",
+    "credit": "© 2022 Bandai Namco Research Inc. · Motiondataset-2 · CC BY-NC 4.0",
+    "verification": "Switched iris, character and gait in the saved viewer code. Sampled phase 0.36 on all 8 clips. Production kit and Blender output contain no trial clips."
+  }
+}
