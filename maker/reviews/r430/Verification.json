@@ -1,0 +1,105 @@
+{
+  "kit": "avatar_r430",
+  "character": "avatar_r432",
+  "finish": "brushed_wool_1",
+  "base": "avatar_r427",
+  "geometry": "2823fa7bbcede8285087bee5b0bc80c3ee65fa63b8f6aaf30183cbefefecc801",
+  "outputs": {
+    "Full.png": "cb0eb6faa9e0ac73e6d484c645a143c026e8fbbe6a30afb6c42421e85d0d5265",
+    "Wool.png": "73f01cf2eef2a030c6296b35d60d40dfd801dfa5906ccf18930d5467f1850890",
+    "Detail.png": "ebaa551b14c7e1dfbe52a7a167f0392575aebff6acc22d56ff2d34588f8e283f",
+    "Compare.png": "53d1539a9baedb9f71182a1a5e495afba05664a9342cb6be3723b886fbdc1b74",
+    "Motion.mp4": "3cef19e251ef87d9fa87fd93667d3cbc9b96f5dc5549b803685dca6e2c8469f6"
+  },
+  "studio": "eeccd58d0974b2b48eceb1845b66c915eeb10393429c9347dfa159481acda030",
+  "blend": "52c6576de4ffdeba4bd83d5bbd6dd48b347ea2895cb693145b1779fee8ac34a4",
+  "nap": {
+    "sha256": "9df3e84dc8b5fd09067ba27ac1fe5b80aa87196388de0eca2fdb2c6463250c47",
+    "tilePixels": 1024,
+    "repeatMillimetres": 192,
+    "blenderPacked": true
+  },
+  "matchingNonCoatMeshes": 112,
+  "outerPigment": {
+    "columns": "P5, median, P95 of mean sRGB, 8-bit. Before and after. Dark fabric vertices only.",
+    "parts": {
+      "outer.coat.Mantle": [
+        [
+          27.67,
+          49.0,
+          75.0
+        ],
+        [
+          27.67,
+          48.67,
+          57.67
+        ]
+      ],
+      "outer.coat.Hood": [
+        [
+          27.67,
+          51.0,
+          65.33
+        ],
+        [
+          27.67,
+          50.0,
+          55.67
+        ]
+      ],
+      "outer.coat.Bell.L": [
+        [
+          23.0,
+          46.33,
+          73.67
+        ],
+        [
+          27.67,
+          46.67,
+          57.67
+        ]
+      ],
+      "outer.coat.Bell.R": [
+        [
+          23.0,
+          46.33,
+          73.67
+        ],
+        [
+          27.67,
+          46.67,
+          57.67
+        ]
+      ]
+    }
+  },
+  "comparison": {
+    "size": [
+      1440,
+      912
+    ],
+    "frames": 270,
+    "fps": 30,
+    "shots": [
+      "walk_feminine",
+      "run_youthful"
+    ],
+    "left": "r427",
+    "right": "r430",
+    "renderer": "Maker GLSL via OpenGL. Baked uniform, no outline pass. Matches positions and normals for both columns, simulation at 120 Hz, no wind.",
+    "buffers": {
+      "Walk": {
+        "sha256": "ce82c48f3fa161e8f1a1d4e34137a0bb4e085a5bdf26aa7b1269a1dd5c783675"
+      },
+      "Run": {
+        "sha256": "4b77a7ae641df3908a002ac50923f1c5b95b004e122c75decc8eec417f0ea5a7"
+      }
+    },
+    "attribution": {
+      "credit": "© 2022 Bandai Namco Research Inc. · Motiondataset-2 · CC BY-NC 4.0",
+      "source": "https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset",
+      "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "changes": "Stride selection, joint retargeting, planted shoes and wide-sleeve clearance."
+    }
+  }
+}
