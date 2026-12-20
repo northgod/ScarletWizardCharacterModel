@@ -1,0 +1,454 @@
+{
+  "release": "avatar_r421",
+  "source": "avatar_r412",
+  "geometry": "2823fa7bbcede8285087bee5b0bc80c3ee65fa63b8f6aaf30183cbefefecc801",
+  "studio": "7780a105c7d5ff88cd9fa7ac1f73b166ec1a5848112e297c69ae7734dea1f90b",
+  "attribution": {
+    "credit": "© 2022 Bandai Namco Research Inc. · Motiondataset-2 · CC BY-NC 4.0",
+    "source": "https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "changes": "Stride selection, joint retargeting, planted shoes and wide-sleeve clearance."
+  },
+  "reference": "Kobayashi et al., Motion Capture Dataset for Practical Use of AI-based Motion Editing and Stylization (2023), https://arxiv.org/abs/2306.08861",
+  "review": "30 fps, 1920 × 864. Left to right: normal, masculine, feminine, youthful. Three tracking cameras, no wind. Node viewer simulation and GL shaders, baked uniform, no outline pass. The same settled cycle repeats. The side-view floor marks advance by stride distance.",
+  "groundColumns": "Each row in Ground.json contains left and right [lowest sole Y, flat sole centroid X, flat sole centroid Z including forward progress], millimetres.",
+  "collisions": {
+    "sample": "Each frame of the second stride at 30 fps. Bidirectional transverse edge / triangle intersections after dynamics.",
+    "pairs": [
+      "mantle vs skirt",
+      "mantle vs legs",
+      "skirt vs legs and shorts",
+      "distal sleeve past 320 mm vs mantle and skirt"
+    ],
+    "frames": 224,
+    "nonzero": []
+  },
+  "checks": [
+    "KitTests.test_locomotion",
+    "KitTests.test_physics",
+    "KitTests.test_hood_and_waist",
+    "node --test test_physics.js",
+    "Normal clips, body mesh and physics compared to r416"
+  ],
+  "outputs": {
+    "Ground.json": "effe906faa45ff4a628651c2c9fc8c9a3a94e24ce84972e73aa4d43e6f2c4a14",
+    "Walk.mp4": "324d425893f207a076ccca39c397eb9b869cbc90ec503f8c803e0110fb0a4e02",
+    "Run.mp4": "3d419c8c50c49375c2b9af2c6defdaa082f0848f16b83aaa3ab0606ccd2f2b68"
+  },
+  "actions": {
+    "walk": {
+      "file": "dataset-2_walk_normal_001.bvh",
+      "sha256": "30aa8c9251ffdaa9c3ed416953d4e4154ad4132e607987231ea02ad2fde9672d",
+      "first": 112,
+      "stop": 145,
+      "fps": 30,
+      "travel": 33.84892,
+      "stance": {
+        "L": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "R": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ]
+      },
+      "periodFrames": 33,
+      "travelUnits": "mm per frame",
+      "airborneFramesOver1mm": [],
+      "flatContactRangeXYZ": {
+        "L": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "R": [
+          0.0,
+          0.0,
+          0.0009999999999763531
+        ]
+      },
+      "cadence": 109.09,
+      "metresPerSecond": 1.015,
+      "decodedFrames": 198
+    },
+    "run": {
+      "file": "dataset-2_run_normal_047.bvh",
+      "sha256": "840bb0d0582c008e5e546bafd4e18d693e813f0adcebdc9c30c79e8b46de4c48",
+      "first": 46,
+      "stop": 69,
+      "fps": 30,
+      "travel": 70.50473,
+      "stance": {
+        "L": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "R": [
+          14,
+          15,
+          16
+        ]
+      },
+      "periodFrames": 23,
+      "travelUnits": "mm per frame",
+      "airborneFramesOver1mm": [
+        0,
+        8,
+        9,
+        10,
+        11,
+        12,
+        19,
+        20,
+        21,
+        22
+      ],
+      "flatContactRangeXYZ": {
+        "L": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "R": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cadence": 156.52,
+      "metresPerSecond": 2.115,
+      "decodedFrames": 207
+    },
+    "walk_feminine": {
+      "file": "dataset-2_walk_feminine_024.bvh",
+      "sha256": "ac5cfc8f1d6f385bdf8527f1995e5e4e00d359a113c32c712d6f4056dac4e6d4",
+      "first": 168,
+      "stop": 201,
+      "fps": 30,
+      "travel": 34.39025,
+      "stance": {
+        "L": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "R": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      },
+      "periodFrames": 33,
+      "travelUnits": "mm per frame",
+      "airborneFramesOver1mm": [],
+      "flatContactRangeXYZ": {
+        "L": [
+          0.0,
+          0.0,
+          0.0009999999999763531
+        ],
+        "R": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cadence": 109.09,
+      "metresPerSecond": 1.032,
+      "decodedFrames": 198
+    },
+    "run_feminine": {
+      "file": "dataset-2_run_feminine_002.bvh",
+      "sha256": "72884845ccc029bacec4a4e0676fef2600806d7f7a1d9e64e5fb73be9074621c",
+      "first": 37,
+      "stop": 60,
+      "fps": 30,
+      "travel": 74.82125,
+      "stance": {
+        "L": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "R": [
+          15,
+          16,
+          17
+        ]
+      },
+      "periodFrames": 23,
+      "travelUnits": "mm per frame",
+      "airborneFramesOver1mm": [
+        0,
+        1,
+        8,
+        9,
+        10,
+        11,
+        12,
+        19,
+        20,
+        21,
+        22
+      ],
+      "flatContactRangeXYZ": {
+        "L": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "R": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cadence": 156.52,
+      "metresPerSecond": 2.245,
+      "decodedFrames": 207
+    },
+    "walk_youthful": {
+      "file": "dataset-2_walk_youthful_009.bvh",
+      "sha256": "7c40fe4818a4496beeba4db691d26a98dcef264eda95a691cd497c92b2644ca1",
+      "first": 86,
+      "stop": 119,
+      "fps": 30,
+      "travel": 37.03395,
+      "stance": {
+        "L": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "R": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ]
+      },
+      "periodFrames": 33,
+      "travelUnits": "mm per frame",
+      "airborneFramesOver1mm": [],
+      "flatContactRangeXYZ": {
+        "L": [
+          0.0,
+          0.0,
+          0.0009999999999763531
+        ],
+        "R": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cadence": 109.09,
+      "metresPerSecond": 1.111,
+      "decodedFrames": 198
+    },
+    "run_youthful": {
+      "file": "dataset-2_run_youthful_006.bvh",
+      "sha256": "1c01c06f8135d02220a3d9a6add5fb71769b1424b2d7fb77a1c3788d3cf3b24f",
+      "first": 30,
+      "stop": 53,
+      "fps": 30,
+      "travel": 80.35514,
+      "stance": {
+        "L": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "R": [
+          15,
+          16,
+          17
+        ]
+      },
+      "periodFrames": 23,
+      "travelUnits": "mm per frame",
+      "airborneFramesOver1mm": [
+        0,
+        1,
+        8,
+        9,
+        10,
+        11,
+        12,
+        19,
+        20,
+        21,
+        22
+      ],
+      "flatContactRangeXYZ": {
+        "L": [
+          0.0,
+          0.0,
+          0.0009999999999763531
+        ],
+        "R": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cadence": 156.52,
+      "metresPerSecond": 2.411,
+      "decodedFrames": 207
+    },
+    "walk_masculine": {
+      "file": "dataset-2_walk_masculine_007.bvh",
+      "sha256": "3899795109a47e67c99d96560b517c916c389226d050836d651dc62b1638ab59",
+      "first": 45,
+      "stop": 78,
+      "fps": 30,
+      "travel": 40.83375,
+      "stance": {
+        "L": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "R": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ]
+      },
+      "periodFrames": 33,
+      "travelUnits": "mm per frame",
+      "airborneFramesOver1mm": [],
+      "flatContactRangeXYZ": {
+        "L": [
+          0.0,
+          0.0,
+          0.0010000000000331966
+        ],
+        "R": [
+          0.0,
+          0.0010000000000047748,
+          0.0
+        ]
+      },
+      "cadence": 109.09,
+      "metresPerSecond": 1.225,
+      "decodedFrames": 198
+    },
+    "run_masculine": {
+      "file": "dataset-2_run_masculine_029.bvh",
+      "sha256": "b716f630b4cedc099ba05a9eb9037e8b56a6c23455b9ca5826156f95d9c7f636",
+      "first": 53,
+      "stop": 76,
+      "fps": 30,
+      "travel": 75.21305,
+      "stance": {
+        "L": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "R": [
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "periodFrames": 23,
+      "travelUnits": "mm per frame",
+      "airborneFramesOver1mm": [
+        0,
+        7,
+        8,
+        9,
+        10,
+        11,
+        19,
+        20,
+        21,
+        22
+      ],
+      "flatContactRangeXYZ": {
+        "L": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "R": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cadence": 156.52,
+      "metresPerSecond": 2.256,
+      "decodedFrames": 207
+    }
+  }
+}
