@@ -1,5 +1,9 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+**レティシアの腰の巻き髪と毛先**　[造形版 r587](build_r587/studio.html) ／ [初版と16方向で比較](reviews/r587/Review.html) ／ [Blender r588](../letizia/face_hair_r588/avatar.blend) ／ [造形の記録](reviews/r587/Review.md)
+
+左右の斜め後ろから、内側の短い房と手前の長い巻き髪の重なりを調整しました。「毛先の拡大」で先端の返りを、「映像と比較」で回転映像の8方向を確認できます。
+
 **レティシアの顔とロングカール**　[造形版 r582](build_r582/studio.html) ／ [映像と8方向で比較](reviews/r582/Review.html) ／ [Blender r583](../letizia/face_hair_r583/avatar.blend) ／ [造形の記録](reviews/r582/Review.md)
 
 比較画面で「重ねる」を選ぶと、前髪から腰の巻き髪までを映像に重ねられます。主房と枝の中心線や、髪を外した顔、喜怒哀楽も確認できます。長い髪のなびきは未設定です。
