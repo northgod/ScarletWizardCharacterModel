@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>制服の正面・背面 ｜ 緋色の魔法遣い</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#2c2730;background:#f5f3ef;font:15px/1.65 "Yu Gothic UI","Meiryo",sans-serif;--ink:#892c3d}
+body{margin:0}
+main{width:min(1260px,96%);margin:0 auto;padding:22px 16px}
+header,.toolbar,nav,.actions,footer,.control,figcaption,.readout,.dials{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:600 clamp(24px,3vw,34px)/1.4 "Yu Mincho",serif;letter-spacing:.04em;margin:0}
+.eyebrow{color:#862c42;font-size:11px;letter-spacing:.13em;font-weight:700}
+nav{gap:6px}
+button,a,input{font:inherit}
+button{cursor:pointer;border:1px solid #cbc3bc;color:#3d3741;border-radius:6px;background:transparent;padding:6px 12px;font-weight:600;font-size:14px}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+a{color:var(--ink);text-underline-offset:4px}
+.toolbar{margin-top:16px;padding:13px 0;border-top:1px solid #cec9c3}
+.title{font-size:19px;font-weight:650}
+sub{font-size:13px;vertical-align:baseline;color:#655d60;margin-left:11px;font-weight:400}
+.control,.dials{justify-content:flex-start}
+.dials{gap:6px}
+label{display:flex;align-items:center;gap:4px;font-size:13px;cursor:pointer}
+input{accent-color:var(--ink)}
+.frame{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{margin:0;background:white;border:1px solid #dedbd6;border-radius:9px;overflow:hidden}
+figcaption{padding:10px 18px;border-bottom:1px solid #f0ede9;font-size:14px}
+figcaption a{font-size:13px;white-space:nowrap}
+.stage{width:100%;aspect-ratio:1;overflow:hidden;position:relative}
+.stage img{width:100%;height:100%;position:absolute;object-fit:contain;display:block;inset:0}
+.head .stage{aspect-ratio:1.14}
+.head .stage img{width:300%;height:auto;left:-100%;top:0}
+.guide .stage:after{position:absolute;content:"";pointer-events:none;inset:0;background:linear-gradient(90deg,transparent calc(50% - .6px),#168984ba 50%,transparent calc(50% + .6px)),linear-gradient(0deg,#1689849e,#1689849e) 0 var(--hand) / 100% 1px no-repeat}
+.guide .head .stage:after{background-position:0 0,0 var(--zoomHand)}
+#mirror{transform:scaleX(-1);display:none}
+.layer #mirror{display:block}
+.layer #back{transform:scaleX(-1)}
+#blend{padding:10px 14px;background:#fff;border:1px solid #dedbd6;margin-top:8px;border-radius:6px;gap:14px;display:none}
+.layer #blend{display:flex}
+#fraction{flex:1;max-width:440px}
+.readout{background:#ece8e3;padding:12px 18px;margin:14px 0 0;border-radius:7px;font-size:13px}
+.readout strong{font:600 19px/1.4 Georgia,serif;margin-left:6px;color:var(--ink)}
+#hint{margin:13px 0;font-size:14px}
+footer{border-top:1px solid #cec9c3;padding:12px 0;color:#5c555a;font-size:13px}
+.actions{gap:18px}
+[hidden]{display:none!important}
+@media(max-width:740px){main{padding:14px 6px}.frame{grid-template-columns:1fr}.toolbar{gap:7px}.control{gap:4px 12px}button{padding:6px 10px}header{gap:14px}.readout{display:grid;gap:4px}.readout div{display:flex;justify-content:space-between;align-items:center}.head .stage{aspect-ratio:1.14}footer{gap:10px}}
+</style>
+<main>
+<header>
+<div><div class="eyebrow">緋色の魔法遣い　／　3D 制作資料　01</div><h1>制服の正面と背面</h1></div>
+<nav aria-label="人物"><button>レティシア</button><button>ユスティナ</button><button>エリス</button></nav>
+</header>
+<div class="toolbar">
+<div class="title"><span id="who"></span><sub id="height"></sub></div>
+<div class="control">
+<div class="dials"><button id="body">全身</button><button id="head">頭と首</button></div>
+<label><input type="checkbox" id="guides">中心線と手の高さ</label>
+<label><input type="checkbox" id="overlay">背面を反転して重ねる</label>
+</div></div>
+<section id="art" class="frame">
+<figure><figcaption><b id="markA">正面</b><a id="viewA">正面のPNGを開く ↗</a></figcaption>
+<div class="stage"><img id="front" alt=""><img id="mirror" alt=""></div></figure>
+<figure><figcaption><b id="markB">背面</b><a id="viewB">背面のPNGを開く ↗</a></figcaption>
+<div class="stage"><img id="back" alt=""></div></figure>
+</section>
+<label id="blend">正面<input id="fraction" type="range" min="0" max="100" value="50">背面（反転表示）<span id="percent"></span></label>
+<div class="readout">
+<div>正面の首の中心と画像中心のずれ<strong id="axis"></strong></div>
+<div>両手の高さの差（前後の最大）<strong id="hands"></strong></div>
+<div>前後の靴底の高さの差<strong id="heels"></strong></div>
+</div>
+<p id="hint" aria-live="polite"></p>
+<footer><span>動画用の正面・背面は各 3,060 × 3,060 px。反転と補助線は画面上の表示だけです。</span>
+<div class="actions"><a id="sheet">元の二面図</a><a id="guide">姿勢ガイド</a><a href="README.md">計測方法</a></div></footer>
+</main>
+<script>
+const people=[
+ ["Letizia","レティシア",1580,845.1,0.5,0.5,3,"顎先と首をリボンの中心に合わせました。前後で頭頂の巻き毛が逆向きに見えます。左右の瞳の下端には約3 pxの高低差があります。"],
+ ["Justina","ユスティナ",1600,846.1,1,0.25,1,"三つ編みは本人の右肩から前に垂らしています。正面では画面左、背面では画面右です。首と眼鏡の水平を確認できます。"],
+ ["Eris","エリス",1430,876.25,0.5,0.25,6,"本人の左目は前髪の下です。顎先と首、襟の位置で正面を確認しました。背中の長い髪に隠れる部分と、靴のかかとの形には作画上の推定が含まれます。"]
+];
+const $=id=>document.getElementById(id),nav=[...document.querySelectorAll("nav button")];
+function view(i){
+ const [key,name,h,y,c,a,b,note]=people[i];
+ nav.forEach((el,k)=>el.setAttribute("aria-pressed",k===i));
+ $("who").textContent=name;$("height").textContent=(h/10)+" cm　／　コートなし・Tポーズ";
+ $("viewA").href=$("front").src=key+"_Front.png";$("viewB").href=$("back").src=$("mirror").src=key+"_Back.png";
+ $("front").alt=name+"の正面";$("back").alt=name+"の背面";
+ $("sheet").href="sheets/"+key+".png";$("guide").href="guides/"+key+".png";
+ $("hint").textContent=note;
+ $("axis").textContent=c+" px";$("hands").textContent=a+" px";$("heels").textContent=b+" px";
+ $("art").style.setProperty("--hand",y/3060*100+"%");
+ $("art").style.setProperty("--zoomHand",y/3060*342+"%");
+}
+function zoom(on){
+ $("head").setAttribute("aria-pressed",on);$("body").setAttribute("aria-pressed",!on);
+ $("art").classList.toggle("head",on);
+}
+function display(){
+ const active=$("overlay").checked;
+ document.body.classList.toggle("guide",$("guides").checked);
+ document.body.classList.toggle("layer",active);
+ $("markA").textContent=active?"正面と反転した背面":"正面";
+ $("markB").textContent=active?"背面（反転表示）":"背面";
+ $("mirror").style.opacity=$("fraction").value/100;
+ $("percent").textContent=$("fraction").value+"%";
+}
+nav.forEach((el,i)=>el.onclick=()=>view(i));
+$("head").onclick=()=>zoom(true);$("body").onclick=()=>zoom(false);
+$("guides").onchange=$("overlay").onchange=$("fraction").oninput=display;
+view(0);zoom(false);display();
+</script></html>

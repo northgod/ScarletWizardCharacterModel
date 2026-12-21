@@ -1,0 +1,412 @@
+{
+  "source_kit": "maker/build_r576",
+  "sheet_px": [
+    5440,
+    3060
+  ],
+  "frame_px": [
+    3060,
+    3060
+  ],
+  "frame_center_x": 1529.5,
+  "extraction": "Left half for front, right half for back. White padding 170 px on both sides; no rotation, flipping, resampling or vertical translation. Each RGB pixel checked against its original.",
+  "coordinates": "0-based px in video inputs. Visible neck edges above collar, lowest chin outline, outside of dark shoe pair, median y midpoint of each hand in 50-column bands. Pupil bottom is an approximate dark-edge measure; obscured eye unmeasured.",
+  "characters": {
+    "Letizia": {
+      "design": "02_Anime/references/character.v3/letizia_sheet.png",
+      "design_sha256": "adba1ad9d731ab6835014726651f65e8a37ce08ae41f43728f1af864e101d0d4",
+      "guide": {
+        "id": "Letizia",
+        "height": 1580,
+        "kit": "avatar_r576",
+        "scale": 1.020698209256053,
+        "joints": {
+          "hips": [
+            0,
+            867.5934778676451,
+            19.393265975865006
+          ],
+          "spine": [
+            0,
+            1033.9672859763816,
+            46.95211762577844
+          ],
+          "neck": [
+            0,
+            1312.7415158495894,
+            2.041396418512106
+          ],
+          "head": [
+            0,
+            1377.9425824956716,
+            2.041396418512106
+          ],
+          "upper_arm.L": [
+            116.86994495981807,
+            1250.355306338665,
+            0
+          ],
+          "forearm.L": [
+            333.26037261580814,
+            1250.355306338665,
+            -3.5724437323961857
+          ],
+          "hand.L": [
+            525.3817315777003,
+            1250.355306338665,
+            -7.1448874647923715
+          ],
+          "upper_arm.R": [
+            -116.86994495981807,
+            1250.355306338665,
+            0
+          ],
+          "forearm.R": [
+            -333.26037261580814,
+            1250.355306338665,
+            -3.5724437323961857
+          ],
+          "hand.R": [
+            -525.3817315777003,
+            1250.355306338665,
+            -7.1448874647923715
+          ],
+          "shin.L": [
+            63.28328897387529,
+            494.01793327992965,
+            22.455360603633167
+          ],
+          "foot.L": [
+            48.99351404429055,
+            110.23540659965373,
+            0
+          ],
+          "shin.R": [
+            -63.28328897387529,
+            494.01793327992965,
+            22.455360603633167
+          ],
+          "foot.R": [
+            -48.99351404429055,
+            110.23540659965373,
+            0
+          ]
+        }
+      },
+      "guide_sha256": "d5af967bf9da664687ef37d6dbdcb5793c14cc1995e2410b1ac6c3384891bb99",
+      "service": "WaveSpeed",
+      "model": "google/nano-banana-3/edit",
+      "settings": {
+        "aspect_ratio": "16:9",
+        "resolution": "4k",
+        "background": "opaque",
+        "output_format": "png",
+        "enable_web_search": false,
+        "enable_image_search": false
+      },
+      "sent_prompt_sha256": "5053d92949189a1147dc019825bb9b640a62ff9e8447a409be34085d45c72299",
+      "request_sha256": "9955365e72d89b10829186e0fcd772da3eb49608b2ae7254018cc58f09609149",
+      "response_sha256": "0d350e7626ec6bb6ffc788b33fc9458222962e05f5dfaa31783878068044db6e",
+      "elapsed_ms": 38082,
+      "sheet_sha256": "d35772888f441aad3eddff17c6bf58a0ca61edbf819929c6308caf0f5839a930",
+      "Front": {
+        "sha256": "edaecdcc89fc379f7d6a5ed3d0ca26e6094b6d71f77020554fae64a8d87dc006",
+        "extents_in_square_xyxy": [
+          412,
+          187,
+          2647,
+          2893
+        ],
+        "shoe_pair_center_x": 1529.0,
+        "hand_center_y": [
+          845.25,
+          845.0
+        ],
+        "neck_center_x": 1530.0,
+        "chin_tip_xy": [
+          1529.5,
+          707
+        ],
+        "pupil_bottom_difference_px": 3
+      },
+      "Back": {
+        "sha256": "57dcd7454205408da307ea8ef845f872cad278708378d3334a1fc40ef0869772",
+        "extents_in_square_xyxy": [
+          412,
+          184,
+          2647,
+          2896
+        ],
+        "shoe_pair_center_x": 1529.0,
+        "hand_center_y": [
+          845.25,
+          844.75
+        ]
+      }
+    },
+    "Justina": {
+      "design": "02_Anime/references/character.v3/justina_sheet.png",
+      "design_sha256": "c9b21f646e6dbb7d1751b033d0e75ad1939cfd08cb30695c73b82002af6bf9f5",
+      "guide": {
+        "id": "Justina",
+        "height": 1600,
+        "kit": "avatar_r576",
+        "scale": 1.0250233833459328,
+        "joints": {
+          "hips": [
+            0,
+            876.3998955185373,
+            19.475444283572724
+          ],
+          "spine": [
+            0,
+            1048.6951125535406,
+            47.15107563391291
+          ],
+          "neck": [
+            0,
+            1331.6915888311999,
+            2.0500467666918656
+          ],
+          "head": [
+            0,
+            1399.1569182671983,
+            2.0500467666918656
+          ],
+          "upper_arm.L": [
+            119.92773585147417,
+            1268.9789485822646,
+            0
+          ],
+          "forearm.L": [
+            346.2931906110683,
+            1268.9789485822646,
+            -3.5875818417107648
+          ],
+          "hand.L": [
+            547.3358230115413,
+            1268.9789485822646,
+            -7.1751636834215295
+          ],
+          "upper_arm.R": [
+            -119.92773585147417,
+            1268.9789485822646,
+            0
+          ],
+          "forearm.R": [
+            -346.2931906110683,
+            1268.9789485822646,
+            -3.5875818417107648
+          ],
+          "hand.R": [
+            -547.3358230115413,
+            1268.9789485822646,
+            -7.1751636834215295
+          ],
+          "shin.L": [
+            63.551449767447835,
+            503.286481222853,
+            22.550514433610523
+          ],
+          "foot.L": [
+            49.201122400604774,
+            110.70252540136075,
+            0
+          ],
+          "shin.R": [
+            -63.551449767447835,
+            503.286481222853,
+            22.550514433610523
+          ],
+          "foot.R": [
+            -49.201122400604774,
+            110.70252540136075,
+            0
+          ]
+        }
+      },
+      "guide_sha256": "b6eab5bc789c2722562acfa41fe173f939cb26b89323ab138ebbfb1f5df9be1f",
+      "service": "WaveSpeed",
+      "model": "google/nano-banana-3/edit",
+      "settings": {
+        "aspect_ratio": "16:9",
+        "resolution": "4k",
+        "background": "opaque",
+        "output_format": "png",
+        "enable_web_search": false,
+        "enable_image_search": false
+      },
+      "sent_prompt_sha256": "b00f5fbc343dd4c8d31cb09cddfa463af7d09415457a13771d38c136bd4dde3d",
+      "request_sha256": "286cdd81f67127689fbf49f3db4dd0a9845e5c70a57d62112057888c8307c56d",
+      "response_sha256": "e12f88db3a5acce61b68d6f4fc2f162052a4428ec15a87d254a09a190d5fc02c",
+      "elapsed_ms": 48493,
+      "sheet_sha256": "1f4539c5bdc784ae26cfe9dcffa184754ac34b344401703bb32cb2520ea1a07a",
+      "Front": {
+        "sha256": "039e3b26f72463c48f3f4ab4ebd0f72eefcff17f778b9712cd12087ac97166cf",
+        "extents_in_square_xyxy": [
+          389,
+          259,
+          2669,
+          2893
+        ],
+        "shoe_pair_center_x": 1529.5,
+        "hand_center_y": [
+          846.25,
+          846.5
+        ],
+        "neck_center_x": 1528.5,
+        "chin_tip_xy": [
+          1529.6,
+          701
+        ],
+        "pupil_bottom_difference_px": 0
+      },
+      "Back": {
+        "sha256": "66ff48a678f0c98da113aa9d1388fc8c02df3b2bfd69497abd074bcac31899f3",
+        "extents_in_square_xyxy": [
+          389,
+          260,
+          2669,
+          2892
+        ],
+        "shoe_pair_center_x": 1529.0,
+        "hand_center_y": [
+          846.0,
+          845.75
+        ]
+      }
+    },
+    "Eris": {
+      "design": "02_Anime/references/character.v3/eris_sheet.png",
+      "design_sha256": "6b7c84f278ef39a8bbbc6643dec01814d178380dc278d25d54ff5d4fc4830ac3",
+      "guide": {
+        "id": "Eris",
+        "height": 1430,
+        "kit": "avatar_r576",
+        "scale": 0.9596928982725527,
+        "joints": {
+          "hips": [
+            0,
+            766.7888878728517,
+            18.234165067178502
+          ],
+          "spine": [
+            0,
+            917.1139118062293,
+            44.145873320537426
+          ],
+          "neck": [
+            0,
+            1175.5165108998326,
+            1.9193857965451053
+          ],
+          "head": [
+            0,
+            1230.3262955854125,
+            1.9193857965451053
+          ],
+          "upper_arm.L": [
+            102.68714011516316,
+            1117.0825335892512,
+            0
+          ],
+          "forearm.L": [
+            306.14429796300107,
+            1117.0825335892514,
+            -3.3589251439539343
+          ],
+          "hand.L": [
+            486.78341884250904,
+            1117.0825335892514,
+            -6.7178502879078685
+          ],
+          "upper_arm.R": [
+            -102.68714011516316,
+            1117.0825335892512,
+            0
+          ],
+          "forearm.R": [
+            -306.14429796300107,
+            1117.0825335892514,
+            -3.3589251439539343
+          ],
+          "hand.R": [
+            -486.78341884250904,
+            1117.0825335892514,
+            -6.7178502879078685
+          ],
+          "shin.L": [
+            59.50095969289826,
+            443.37811900191934,
+            21.11324376199616
+          ],
+          "foot.L": [
+            46.065259117082526,
+            103.64683301343568,
+            0
+          ],
+          "shin.R": [
+            -59.50095969289826,
+            443.37811900191934,
+            21.11324376199616
+          ],
+          "foot.R": [
+            -46.065259117082526,
+            103.64683301343568,
+            0
+          ]
+        }
+      },
+      "guide_sha256": "3e285ff86d546f474e63b3f569f20baa51a196c079abed7bf45cd288b9027146",
+      "service": "WaveSpeed",
+      "model": "google/nano-banana-3/edit",
+      "settings": {
+        "aspect_ratio": "16:9",
+        "resolution": "4k",
+        "background": "opaque",
+        "output_format": "png",
+        "enable_web_search": false,
+        "enable_image_search": false
+      },
+      "sent_prompt_sha256": "7b71de29641fd2dcb2a548dcd4ec8a35eb040ebb0653fc49b39f0e0c574581ca",
+      "request_sha256": "2ee98e5596d2500667830d2393660adb43667b531b6cf31ebb0a72ca2c1c12af",
+      "response_sha256": "9124762370505183f8e325a46bcc704605fad101a95a7395650deff27078b7f4",
+      "elapsed_ms": 43318,
+      "sheet_sha256": "2f22614207e5ba7cc3eafa7d8e90d1ea1b9c8c5ca8000a4b9ffb49956e090101",
+      "Front": {
+        "sha256": "79a9488ee1a694d6ae19378b5ee7e3d37740e7b5903f716333493ee5c4cbb20a",
+        "extents_in_square_xyxy": [
+          397,
+          160,
+          2661,
+          2893
+        ],
+        "shoe_pair_center_x": 1529.0,
+        "hand_center_y": [
+          876.0,
+          876.25
+        ],
+        "neck_center_x": 1530.0,
+        "chin_tip_xy": [
+          1532.0,
+          735
+        ],
+        "pupil_bottom_difference_px": null
+      },
+      "Back": {
+        "sha256": "5802b8c84e0972ace42a94602c03811f0d5e04cc09d78e5996b821923005ff00",
+        "extents_in_square_xyxy": [
+          398,
+          173,
+          2661,
+          2899
+        ],
+        "shoe_pair_center_x": 1529.5,
+        "hand_center_y": [
+          876.25,
+          876.5
+        ]
+      }
+    }
+  }
+}
