@@ -1,5 +1,9 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+**レティシアの前髪とアホ毛**　[造形版 r592](build_r592/studio.html) ／ [前版と18方向で比較](reviews/r592/Review.html) ／ [Blender r593](../letizia/face_hair_r593/avatar.blend) ／ [造形の記録](reviews/r592/Review.md)
+
+中央の前髪が分かれる高さと毛先の向きを整え、頭頂の輪に半回転のひねりを加えました。「前髪」「アホ毛」で拡大し、「中心線」で主房と枝の流れを確認できます。
+
 **レティシアの腰の巻き髪と毛先**　[造形版 r587](build_r587/studio.html) ／ [初版と16方向で比較](reviews/r587/Review.html) ／ [Blender r588](../letizia/face_hair_r588/avatar.blend) ／ [造形の記録](reviews/r587/Review.md)
 
 左右の斜め後ろから、内側の短い房と手前の長い巻き髪の重なりを調整しました。「毛先の拡大」で先端の返りを、「映像と比較」で回転映像の8方向を確認できます。

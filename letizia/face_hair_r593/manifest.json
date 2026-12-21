@@ -1,0 +1,14 @@
+{
+  "run": "avatar_r593",
+  "schema": "scarlet-avatar/1",
+  "outputs": {
+    "recipe.json": "03ee057eb124055dba8d108f889fe3d5cfc2fc2323c079d78805a51641cfd477",
+    "avatar.blend": "d8d36602610ed16929a1821ee7a2c8fce9b21769eddd5c7f330286af2414af83",
+    "verified.json": "591c9fa2b64139e96b51f3ca2ea93efecf0d71ba629f87a5c7eb839d32c9f40d"
+  },
+  "kind": "character",
+  "kit": "avatar_r592",
+  "character": "Letizia",
+  "iris_from": null,
+  "template": "anime-v002.rig-v009.b9472ac13f1a"
+}
