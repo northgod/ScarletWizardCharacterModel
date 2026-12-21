@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>レティシア　巻き髪の歩行・走行テスト</title>
+<style>
+:root{color-scheme:light;--paper:#faf8f4;--bg:#edeae4;--ink:#342831;--red:#84253e;--line:#d9d1c7;--muted:#675e5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 'Yu Gothic UI',Meiryo,sans-serif}
+main{width:min(1200px,calc(100% - 48px),150vh);margin:22px auto 40px}
+header,nav,.bar,.options,.stats,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,.bar,footer{justify-content:space-between}header{margin-bottom:14px}
+h1{margin:0;font:600 clamp(20px,2.4vw,31px)/1.4 'Yu Mincho',serif;letter-spacing:.04em}
+small{color:var(--red);font:bold 12px/1.8 Georgia;letter-spacing:.17em}
+a{color:var(--red);text-underline-offset:4px;text-decoration-thickness:1px}nav a{padding:4px 6px;font-weight:600;font-size:14px}
+figure{margin:0;background:var(--paper);box-shadow:0 2px 12px #39261c0b;border:1px solid var(--line)}
+video{width:100%;aspect-ratio:16/9;display:block;background:#f2f0ea}
+.bar{border-top:1px solid var(--line);padding:9px 14px;gap:10px}
+.options{gap:4px}button,select{background:none;font:600 14px/1.5 'Yu Gothic UI',Meiryo,sans-serif;padding:6px 10px;color:inherit;border:1px solid transparent;border-radius:5px;cursor:pointer}
+button:hover,select:hover{background:#ebe2db}button[aria-pressed=true]{background:var(--red);color:white}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #a05600;outline-offset:1px}
+#toggle,select{border-color:var(--line)}#toggle{min-width:6em}
+output{font-variant-numeric:tabular-nums;min-width:5em;text-align:center;color:var(--muted)}
+.jump{padding:0 2px;border-bottom:1px solid var(--red);border-radius:0;color:var(--red);font-size:inherit}
+.stats{align-items:flex-start;margin:19px 0;gap:28px}
+.stats p{margin:0;flex:1 1 270px}strong{display:block;color:var(--red);font-size:16px;line-height:1.9}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:730px){main{width:calc(100% - 20px);margin-top:10px}.bar{padding:8px}.stats{gap:12px}button,select{font-size:13px;padding:6px}nav a{padding:1px 3px}}
+</style>
+<main>
+<header><div><small>SCARLET ECHOES　 /　 LETIZIA　 ·　 598 – 599</small><h1>レティシア　巻き髪の動き</h1></div>
+<nav><a href="../../build_r598/studio.html">通常版</a><a href="../../build_r599/studio.html">歩き・走りを試す</a><a href="Letizia.mp4">動画を開く</a></nav></header>
+<figure>
+<div class="bar">
+ <div class="options" id="view" role="group" aria-label="本人から見たカメラの方向"><button>左斜め後ろ</button><button>左側面</button><button>正面</button><button>右斜め後ろ</button></div>
+ <div class="options" id="motion" role="group" aria-label="動作"><button>歩き</button><button>走り</button></div>
+</div>
+<video id="movie" src="Letizia.mp4" poster="Letizia.jpg" autoplay muted loop playsinline controls preload="auto">動画を再生できない場合は「動画を開く」をお使いください。</video>
+<div class="bar">
+ <div class="options"><button id="toggle">一時停止</button><select id="rate" aria-label="再生速度"><option value="1">等速</option><option value=".5">0.5 倍</option><option value=".25">0.25 倍</option></select><button id="repeat" aria-pressed="false">この動作を反復</button></div>
+ <div class="options"><button id="prev">‹ 前のコマ</button><output id="frame">01 / 33</output><button id="next">次のコマ ›</button></div>
+</div></figure>
+<div class="stats">
+<p><strong>左斜め後ろで、巻きの返りを見る</strong>左は髪を頭に固定した状態、右は物理演算を加えた状態です。中央の長い房が固定時より<button class="jump" id="low">沈む瞬間</button>と<button class="jump" id="high">浮く瞬間</button>を走りの映像で見比べられます。</p>
+<p><strong>左側面で、後ろへの流れを見る</strong>中央の最長の毛先が固定時より後ろに流れた距離は、歩きで平均約8 mm、走りで約38 mmです。外から風を加えず、前進に伴う風と慣性を使いました。</p>
+<p><strong>正面で、胸元の房を見る</strong>腕が前に振られると、巻き髪が袖やリボンの手前に浮きます。今回の制服で検査した歩き33コマ、走り23コマでは、長い髪と制服の交差はありませんでした。</p>
+</div>
+<footer><div>非商用の動作検証用　© 2022 Bandai Namco Research Inc.　<a href="https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset">Motiondataset-2</a> の歩行・走行をリターゲット　<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div><a href="Review.md">測定条件と制作記録</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),v=el("movie"),views=[...el("view").children],motions=[...el("motion").children];
+const fps=30,block=191,split=99,total=4*block;
+let angle=0,move=0,local=0,lock=false;
+function update(){
+ const k=Math.min(total-1,Math.floor(v.currentTime*fps+.0001)),a=Math.floor(k/block),b=+(k%block>=split);
+ if(lock&&!v.paused&&(a!==angle||b!==move)){if(!v.seeking)seek(angle,move,0);return}
+ angle=a;move=b;const n=b?23:33;
+ local=(k%block-split*b)%n;
+ views.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===a));
+ motions.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===b));
+ el("frame").textContent=String(local+1).padStart(2,"0")+" / "+n;
+ el("toggle").textContent=v.paused?"再生":"一時停止";
+}
+function seek(a,b,f){
+ const n=b?23:33;angle=a;move=b;
+ v.currentTime=(block*a+split*b+(f+n)%n+.05)/fps;update();
+}
+function step(d){v.pause();update();seek(angle,move,local+d)}
+views.forEach((btn,i)=>btn.onclick=()=>seek(i,move,local));
+motions.forEach((btn,i)=>btn.onclick=()=>seek(angle,i,0));
+el("prev").onclick=()=>step(-1);el("next").onclick=()=>step(1);
+for(const [id,f] of [["low",8],["high",15]])el(id).onclick=()=>{v.pause();seek(0,1,f)};
+el("toggle").onclick=()=>v.paused?v.play():v.pause();
+el("rate").onchange=e=>v.playbackRate=Number(e.target.value);
+el("repeat").onclick=e=>{lock=!lock;v.loop=!lock;e.target.setAttribute("aria-pressed",lock)};
+v.addEventListener("ended",()=>{if(lock){seek(angle,move,0);v.play()}});
+for(const event of ["pause","play","seeked","loadedmetadata"])v.addEventListener(event,update);
+function tick(){if(!v.paused)update();requestAnimationFrame(tick)}update();tick();
+</script>
+</html>
