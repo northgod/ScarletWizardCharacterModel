@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アルヴィナの口元　喜怒哀楽と発声</title>
+<style>
+:root{color-scheme:light;--ink:#332630;--red:#9f2439;--line:#ded2c8;background:#fcfaf6;color:var(--ink);font:15px/1.6 "Yu Gothic",Meiryo,sans-serif}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1580px;padding:16px clamp(13px,3vw,46px) 26px}a{color:var(--red);text-underline-offset:.25em}header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:9px 18px}
+header{justify-content:space-between;font-weight:bold;padding:2px 0 14px;border-bottom:1px solid var(--line)}
+h1{font:600 clamp(18px,2vw,24px) "Yu Mincho",serif;margin:0}header a{font-size:14px}header div{display:flex;gap:18px}nav{margin:16px 0 10px;gap:6px}
+button{padding:7px 16px;font:inherit;font-size:14px;font-weight:600;background:transparent;color:var(--ink);border:1px solid transparent;border-radius:5px;cursor:pointer}
+button:hover{border-color:var(--red);color:var(--red)}button:focus-visible{outline:2px solid var(--red);outline-offset:2px}button[aria-pressed=true]{color:#fff;background:var(--red)}
+figure{margin:0}img,video{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{margin:9px 0 18px;text-align:center;color:#543c3b;font-size:14px}
+footer{justify-content:space-between;align-items:flex-start;border-top:1px solid var(--line);padding:14px 0 0;font-size:14px}footer p{margin:0}strong{color:var(--red)}
+[hidden]{display:none}@media(max-width:580px){nav{gap:3px}button{padding:7px 9px}figcaption{text-align:left}}
+</style>
+<header><h1>アルヴィナ　表情と口の開き</h1><div>
+<a href="../../references/Alvina/mouth_v01/Contours.html">設計原画</a>
+<a href="../../build_r542/studio.html">メーカーで動かす</a>
+<a href="../../build_r543/avatar.blend">Blender 版</a>
+</div></header>
+<nav aria-label="比較する資料">
+<button type="button" aria-pressed="true" aria-controls="motion">動きを見る</button>
+<button type="button" aria-pressed="false" aria-controls="shape">設計図と比較</button>
+<button type="button" aria-pressed="false" aria-controls="portraits">顔全体を見る</button>
+</nav>
+<main>
+<figure id="motion">
+<video controls muted playsinline loop autoplay preload="auto" src="Motion.mp4" aria-label="表情を保ったまま口を開いて閉じる様子を正面と斜めから見る"></video>
+<figcaption>前半は正面、後半は斜め38°。上段の顔と下段の口元は、同じ3Dモデルを同じ開き具合で表示しています。</figcaption>
+</figure>
+<figure id="shape" hidden>
+<img src="Contours.png" alt="喜怒哀楽のそれぞれについて閉口と全開の設計図を立体と同じ縮尺で比較">
+<figcaption>「喜」と「楽」は口角の高さと横幅、「怒」と「哀」は上歯の見え方と下唇の曲線に注目してください。</figcaption>
+</figure>
+<figure id="portraits" hidden>
+<img src="Expressions.png" alt="Blenderでレンダリングした4表情。閉口、全開、斜めから見た半開の順に並ぶ">
+<figcaption>リグの表情を固定して撮影しました。上の2段は正面、下段は左右から見た半開です。</figcaption>
+</figure>
+</main>
+<footer><p><strong>メーカーで試す</strong>　アルヴィナの「顔」で「表情・口パクの試着」を開き、感情を選んで「口の開き（あ）」を動かします。</p><a href="Review.md">操作方法と検証記録</a></footer>
+<script>
+const video=document.querySelector("video"), buttons=document.querySelectorAll("nav button");
+let playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!playing){video.autoplay=false;video.pause()}
+for(const b of buttons)b.addEventListener("click",()=>{
+ const next=b.getAttribute("aria-controls");
+ if(!document.getElementById("motion").hidden){playing=!video.paused;video.pause()}
+ for(const btn of buttons)btn.setAttribute("aria-pressed",String(b===btn));
+ for(const f of document.querySelectorAll("figure"))f.hidden=f.id!==next;
+ if(next==="motion"&&playing)video.play().catch(()=>{});
+});
+</script>
+</html>

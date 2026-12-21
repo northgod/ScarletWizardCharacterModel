@@ -1,5 +1,9 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+**アルヴィナの口元の試作**　[開閉動画と設計図の比較](reviews/r543/Review.html) ／ [メーカー r542](build_r542/studio.html) ／ [Blender r543](build_r543/avatar.blend) ／ [操作と検証](reviews/r543/Review.md)
+
+アルヴィナの「顔」で「表情・口パクの試着」を開き、喜怒哀楽のどれかを選んで「口の開き（あ）」を調整します。「設計図の口」を押すと従来の造形に切り替わります。
+
 [通常版 r533](build_r533/studio.html) ／ [歩走試験版 r534・非商用](build_r534/studio.html) ／ [目尻の調整前後](reviews/r535/Lashes.png) ／ [視線と表情](reviews/r535/Expressions.png) ／ [操作方法と検証](reviews/r535/Review.md)
 
 アルヴィナの[制作正本](../alvina/Alvina.blend)は、通常版 r533 から書き出した r535 です。[再編集用の人物設定](../alvina/Alvina.json)は従来と同じです。Blender のマテリアルプレビューかレンダーで、オブジェクト `rig` のカスタムプロパティを使います。`Gaze_X` と `Gaze_Y` で視線、`Gaze_Near` で目の寄り、`Gaze_Blink` でまぶたの開閉を調整できます。`Gaze_Camera` をオンにすると撮影方向を追います。
