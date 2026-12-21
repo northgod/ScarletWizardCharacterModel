@@ -1,5 +1,9 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+**移動と布**　[通常版 r556](build_r556/studio.html) ／ [歩走試験版 r557・非商用](build_r557/studio.html) ／ [発進と急停止の比較](reviews/r556/Review.html) ／ [操作と検証](reviews/r556/Review.md)
+
+通常版は「発進と急停止」で、姿勢を固定したまま髪と布のなびきを確認できます。試験版は「走る」を押してから「急停止」や「左旋回」を試してください。相対風と慣性は別々に切り替えられます。制作正本の体型と顔、衣装を引き継いでいます。
+
 **アルヴィナの制作正本 r552**　[Blender を開く](../alvina/Alvina.blend) ／ [メーカー r551](build_r551/studio.html) ／ [左右55°で口角と開閉を比較](reviews/r552/Review.html) ／ [操作と検証](reviews/r552/Review.md)
 
 喜怒哀楽の口元、舌と下唇の補正、斜めから見た口角の調整を反映しています。Blender の `rig` で `Mouth_design` をオンにしたまま `Face_anger` や `Face_sorrow` を選び、`Mouth_aa` を 0 から 1 へ動かします。
@@ -56,14 +60,14 @@ r518 を開き直し、[コート着用](reviews/r518/Alvina.png)と[制服の�
 
 右の「履物と接地」を開き、「接地を試す」でかかとからつま先までの動きを確認できます。靴を替えると履物ごとに設定を呼び戻します。試験版は非商用の歩走確認用です。各版の HTML はローカルの保存ビルドを参照します。
 
-下記のコマンドは初期設定から原型を再生成する場合に使います。肉付き、屈曲補正、目尻の形状と視線制御を引き継ぐ場合は、通常版 r533 のキットを使います。
+下記のコマンドは初期設定から原型を再生成する場合に使います。肉付き、屈曲補正、目尻の形状、視線と口元の制御、移動と布の物理を引き継ぐ場合は、通常版 r556 のキットを使います。
 
 ```powershell
 python -B tools/ScarletRenderer/avatar/studio.py create --project
 ```
 
 - [characters.json](characters.json) の6人全員が共通のアニメ素体 `turntable_v002` を使います。服で覆われた部分の肌が省略されているため、基本のタンクトップとショートパンツは残ります。
-- このフォルダの [Alvina.json](Alvina.json) はアニメ素体への移行当時の初期値です。現在の制作正本と同じ体型や装備で再開するときは、通常版 r533 で [alvina/Alvina.json](../alvina/Alvina.json) を読み込みます。
+- このフォルダの [Alvina.json](Alvina.json) はアニメ素体への移行当時の初期値です。現在の制作正本と同じ体型や装備で再開するときは、通常版 r556 で [alvina/Alvina.json](../alvina/Alvina.json) を読み込みます。
 - `IrisSource.png` は既存の2K虹彩です。`IrisUV.bin` と `IrisRGB.bin` は v002 の両眼用に再計算し、画像の出所とハッシュを `IrisRecord.json` に記録しています。`frame_*.png` はコートOFF動画の6方向です。[manifest.json](manifest.json) でカメラ情報と素材を照合します。
 - 移行前のアルヴィナと設定はこのリポジトリの Git コミット `b4a9ab3` で凍結しています。旧素体の造形値は旧版のキットで開いてください。
 

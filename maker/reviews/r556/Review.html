@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アルヴィナ　発進と急停止の比較 ｜ Scarlet Renderer</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#31272d;background:#f9f6f1;font-family:"Yu Gothic UI","Meiryo",sans-serif;--red:#912846;--rule:#d9cec5}
+body{max-width:1100px;margin:auto;padding:clamp(14px,3vw,34px)}
+header,nav,footer,.controls,.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.controls{justify-content:space-between}
+header{padding-bottom:18px;border-bottom:1px solid var(--rule)}
+small{color:var(--red);font:bold 12px Georgia,serif;letter-spacing:.17em}
+h1{font:600 clamp(21px,3vw,29px) "Yu Mincho",serif;letter-spacing:.06em;margin:6px 0 0}
+a{color:var(--red);font-size:14px;text-underline-offset:.35em}
+p{font-size:14px;line-height:1.85;margin:10px 0 17px}
+.controls{margin-top:20px}
+.switch{gap:0;border:1px solid var(--rule);overflow:hidden;border-radius:8px}
+button{font:inherit;font-weight:600;font-size:14px;padding:.7em 1.2em;cursor:pointer;background:#fffaf6;color:inherit;border:0}
+button:focus-visible{outline:2px solid #ac7a48;outline-offset:-4px}
+button[aria-pressed="true"]{color:white;background:var(--red)}
+output,footer{font-size:13px;color:#6f6261;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.5vw,16px)}
+figure{margin:0;position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--rule)}
+img{display:block;width:100%;height:auto}
+figcaption{position:absolute;top:3%;left:4%;background:#fffcf7;color:#655557;font-size:clamp(11px,1.5vw,14px);padding:.35em .75em;border-radius:5px;font-weight:bold}
+figure+figure figcaption{color:white;background:var(--red)}
+footer{margin-top:14px;line-height:1.8}
+@media(max-width:650px){body{padding:12px}nav{gap:18px}figcaption{padding:.2em .4em}p{font-size:13px}}
+</style>
+<header>
+  <div><small>SCARLET RENDERER　／　R556</small>
+    <h1>アルヴィナ　移動で揺れる髪と衣装</h1></div>
+  <nav><a href="../../build_r556/studio.html">通常版を開く</a><a href="../../build_r557/studio.html">歩走試験版・非商用</a></nav>
+</header>
+<div class="controls">
+  <div class="switch" role="group" aria-label="観察する瞬間">
+    <button type="button" aria-pressed="true">発進中</button>
+    <button type="button" aria-pressed="false">急停止直後</button>
+  </div>
+  <output id="reading"></output>
+</div>
+<p id="note" aria-live="polite"></p>
+<main>
+  <figure><img width="568" height="702" alt="相対風と慣性を切った同時刻の横姿"><figcaption>OFF</figcaption></figure>
+  <figure><img width="568" height="702" alt="相対風と慣性を入れた同時刻の横姿"><figcaption>ON</figcaption></figure>
+</main>
+<footer><span>左向きに前進　／　自然立ち・環境風 0 m/s</span><span>相対風と慣性だけを切り替え、重力と布の接触補正は共通</span></footer>
+<script>
+const controls=[...document.querySelectorAll("button")];
+function show(stop){
+  controls.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===stop)));
+  document.querySelectorAll("img").forEach((img,i)=>img.src=(stop?"Brake":"Start")+(i?"On":"Off")+".png");
+  document.getElementById("reading").textContent=stop?"1.40 秒　前進 0.00 m/s":"0.40 秒　前進 2.45 m/s";
+  document.getElementById("note").textContent=stop?
+    "足元の速度がゼロになった直後です。後ろへ流れていたコートの裾が身体を追い越し、赤い裏地が前へ出ます。":
+    "右の絵では、頬にかかる髪が後ろに流れて目元が見えます。コートの先端と白いプリーツの位置も比べてください。";
+}
+controls.forEach((b,i)=>b.onclick=()=>show(i));
+show(0);
+</script>
+</html>
