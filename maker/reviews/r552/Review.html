@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アルヴィナの口元　口角の仕上げ</title>
+<style>
+:root{color-scheme:light;--ink:#332630;--red:#9f2439;--line:#ded2c8;background:#fcfaf6;color:var(--ink);font:15px/1.6 "Yu Gothic",Meiryo,sans-serif}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1580px;padding:16px clamp(13px,3vw,46px) 26px}a{color:var(--red);text-underline-offset:.25em}header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:9px 18px}
+header{justify-content:space-between;font-weight:bold;padding:2px 0 14px;border-bottom:1px solid var(--line)}
+h1{font:600 clamp(18px,2vw,24px) "Yu Mincho",serif;margin:0}header a{font-size:14px}header div{display:flex;flex-wrap:wrap;gap:4px 14px}nav{margin:16px 0 10px;gap:6px}
+button{padding:7px 16px;font:inherit;font-size:14px;font-weight:600;background:transparent;color:var(--ink);border:1px solid transparent;border-radius:5px;cursor:pointer}
+button:hover{border-color:var(--red);color:var(--red)}button:focus-visible{outline:2px solid var(--red);outline-offset:2px}button[aria-pressed=true]{color:#fff;background:var(--red)}
+figure{margin:0}img,video{display:block;width:100%;height:auto;margin:0 auto}
+figcaption{margin:9px 0 18px;text-align:center;color:#543c3b;font-size:14px}
+footer{justify-content:space-between;align-items:flex-start;border-top:1px solid var(--line);padding:14px 0 0;font-size:14px}footer p{margin:0}strong{color:var(--red)}
+[hidden]{display:none}@media(max-width:580px){nav{gap:3px}button{padding:7px 9px}figcaption{text-align:left}}
+.seek{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;margin:14px 0 4px;justify-content:center}
+.seek button{background:#fffdf9;border:1px solid var(--line);border-radius:4px;color:var(--red);font:600 14px "Yu Gothic",sans-serif;padding:6px 11px}
+.seek button:hover,.seek button[aria-pressed=true]{background:var(--red);color:white}
+.seek label{font-size:14px;font-weight:600;margin-right:10px}
+</style>
+<header><h1>アルヴィナ　口角の仕上げ</h1><div>
+<a href="../../../alvina/Alvina.blend">Blender 正本 r552</a>
+<a href="../../build_r551/studio.html">メーカー r551</a>
+<a href="Review.md">操作と検証</a>
+</div></header>
+<nav aria-label="比較する資料">
+<button type="button" aria-pressed="true" aria-controls="shape">Blender の新旧</button>
+<button type="button" aria-pressed="false" aria-controls="motion">開閉を比べる</button>
+<button type="button" aria-pressed="false" aria-controls="portraits">顔全体を見る</button>
+</nav>
+<main>
+<figure id="shape">
+<img src="Blender.png" alt="左右55度から見た怒りと哀しみの全開。上段には奥の口角に沿う細い線と、頬に浮く黒い線があり、下段では口角がひと続きに見える">
+<figcaption>上段が前回の試作、下段が制作正本です。口の両端と、頬から顎につながる輪郭を見比べられます。</figcaption>
+</figure>
+<figure id="motion" hidden>
+<video controls muted playsinline loop preload="auto" poster="Compare.png" src="Motion.mp4" aria-label="メーカーで口を開閉した比較動画。上段は前版、下段は調整後"></video>
+<div class="seek">
+<button data-frame="0">閉口</button><button data-frame="10">25％</button><button data-frame="15">半開</button><button data-frame="20">75％</button><button data-frame="30">全開</button>
+<button id="slow" aria-pressed="false">半速再生</button>
+</div>
+<figcaption>上段はメーカー r547、下段は r551 です。開き具合を選ぶと動画が止まります。左右の口角の線が離れやすいのは、半開を過ぎたところから全開までです。</figcaption>
+</figure>
+<figure id="portraits" hidden>
+<img src="Faces.png" alt="正本の喜怒哀楽を正面の半開と斜めの全開で描画した8枚">
+<figcaption>制作正本を Blender で開き直し、喜怒哀楽を半開と全開で確認しました。</figcaption>
+</figure>
+</main>
+<footer><p><strong>口を動かす</strong>　Blender の <code>rig</code> で <code>Face_anger</code> か <code>Face_sorrow</code> を 1 にし、<code>Mouth_aa</code> を 0 から 1 へ動かします。</p><a href="../../references/Alvina/mouth_v01/Contours.html">口元の設計図</a></footer>
+<script>
+const video=document.querySelector("video"), buttons=document.querySelectorAll("nav button");
+let playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+const slow=document.querySelector("#slow"), poses=document.querySelectorAll("[data-frame]");
+const mark=p=>poses.forEach(q=>q.setAttribute("aria-pressed",String(p===Number(q.dataset.frame))));
+for(const q of poses)q.onclick=()=>{
+ const p=Number(q.dataset.frame);
+ video.pause();
+ video.currentTime=(10+p+.25)/30;
+ mark(p);
+};
+video.onplay=()=>mark(-1);
+slow.onclick=()=>{
+ video.playbackRate=video.playbackRate===1 ? .5 : 1;
+ slow.setAttribute("aria-pressed",String(video.playbackRate===.5));
+ if(video.paused)video.play().catch(()=>{});
+};
+for(const b of buttons)b.addEventListener("click",()=>{
+ const next=b.getAttribute("aria-controls");
+ if(!document.getElementById("motion").hidden){playing=!video.paused;video.pause()}
+ for(const btn of buttons)btn.setAttribute("aria-pressed",String(b===btn));
+ for(const f of document.querySelectorAll("figure"))f.hidden=f.id!==next;
+ if(next==="motion"&&playing)video.play().catch(()=>{});
+});
+</script>
+</html>

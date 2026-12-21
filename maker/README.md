@@ -1,5 +1,9 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+**アルヴィナの制作正本 r552**　[Blender を開く](../alvina/Alvina.blend) ／ [メーカー r551](build_r551/studio.html) ／ [左右55°で口角と開閉を比較](reviews/r552/Review.html) ／ [操作と検証](reviews/r552/Review.md)
+
+喜怒哀楽の口元、舌と下唇の補正、斜めから見た口角の調整を反映しています。Blender の `rig` で `Mouth_design` をオンにしたまま `Face_anger` や `Face_sorrow` を選び、`Mouth_aa` を 0 から 1 へ動かします。
+
 **舌と下唇の調整**　[口の開閉を新旧で比較](reviews/r548/Review.html) ／ [メーカー r547](build_r547/studio.html) ／ [Blender r548](build_r548/avatar.blend) ／ [検証結果](reviews/r548/Review.md)
 
 比較画面では斜めの左右と正面を選べます。「半開」や「全開」で静止し、「半速再生」で舌が見え始める瞬間と下唇の縁を確認できます。
@@ -8,9 +12,9 @@
 
 アルヴィナの「顔」で「表情・口パクの試着」を開き、喜怒哀楽のどれかを選んで「口の開き（あ）」を調整します。「設計図の口」を押すと従来の造形に切り替わります。
 
-[通常版 r533](build_r533/studio.html) ／ [歩走試験版 r534・非商用](build_r534/studio.html) ／ [目尻の調整前後](reviews/r535/Lashes.png) ／ [視線と表情](reviews/r535/Expressions.png) ／ [操作方法と検証](reviews/r535/Review.md)
+[視線制御の初版 r533](build_r533/studio.html) ／ [歩走試験版 r534・非商用](build_r534/studio.html) ／ [目尻の調整前後](reviews/r535/Lashes.png) ／ [視線と表情](reviews/r535/Expressions.png) ／ [操作方法と検証](reviews/r535/Review.md)
 
-アルヴィナの[制作正本](../alvina/Alvina.blend)は、通常版 r533 から書き出した r535 です。[再編集用の人物設定](../alvina/Alvina.json)は従来と同じです。Blender のマテリアルプレビューかレンダーで、オブジェクト `rig` のカスタムプロパティを使います。`Gaze_X` と `Gaze_Y` で視線、`Gaze_Near` で目の寄り、`Gaze_Blink` でまぶたの開閉を調整できます。`Gaze_Camera` をオンにすると撮影方向を追います。
+[再編集用の人物設定](../alvina/Alvina.json)は従来と同じです。Blender のマテリアルプレビューかレンダーで、オブジェクト `rig` のカスタムプロパティを使います。`Gaze_X` と `Gaze_Y` で視線、`Gaze_Near` で目の寄り、`Gaze_Blink` でまぶたの開閉を調整できます。`Gaze_Camera` をオンにすると撮影方向を追います。
 
 メーカーでは右の「顔」で「視線・まばたきの試着」を開き、枠内をドラッグすると両目が動きます。「カメラ目線」を選んで顔を回すと、可動範囲で目がカメラを追います。「遠く ↔ 近く」で目の寄りを調整し、「まぶたを閉じる」で表情や口パクと重ねて開閉を確認できます。「元の目に戻す」で試着を解除します。試着中の値は人物設定や Blender・VRM に保存されません。目尻の形は試着のオン・オフにかかわらず共通です。
 
