@@ -1,5 +1,9 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+**舌と下唇の調整**　[口の開閉を新旧で比較](reviews/r548/Review.html) ／ [メーカー r547](build_r547/studio.html) ／ [Blender r548](build_r548/avatar.blend) ／ [検証結果](reviews/r548/Review.md)
+
+比較画面では斜めの左右と正面を選べます。「半開」や「全開」で静止し、「半速再生」で舌が見え始める瞬間と下唇の縁を確認できます。
+
 **アルヴィナの口元の試作**　[開閉動画と設計図の比較](reviews/r543/Review.html) ／ [メーカー r542](build_r542/studio.html) ／ [Blender r543](build_r543/avatar.blend) ／ [操作と検証](reviews/r543/Review.md)
 
 アルヴィナの「顔」で「表情・口パクの試着」を開き、喜怒哀楽のどれかを選んで「口の開き（あ）」を調整します。「設計図の口」を押すと従来の造形に切り替わります。
