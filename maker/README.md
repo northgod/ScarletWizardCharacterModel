@@ -2,6 +2,8 @@
 
 初めて検証する方は [AGENT.md](../AGENT.md) から、資料の場所、比較手順、テストと報告例を確認できます。
 
+**ユスティナとエリスの顔と髪　試作 r653**　[二人の各方向と四人の市街カット](reviews/r653/Review.html) ／ [メーカーで見る](build_r653/studio.html) ／ [制作と検査の記録](reviews/r653/Review.md)。通常版 r632 の体型を継承。新しい二人の髪は頭に固定した段階です。
+
 **アストラフォラへの登場試験 r650**　[パン屋の前を歩く二人と昼夕の静止画](reviews/r650/Review.html) ／ [検証結果と撮影設定](reviews/r650/Review.md) ／ [人物レンダラーの使い方](../../../../../tools/ScarletRenderer/character/README.md)。通常版 r632 を元にした非商用の動作検証用です。
 
 **歩き・走りの全身重心と接地**　[骨格と波形を動かす](reviews/r636/Review.html) ／ [試験版 r636](build_r636/studio.html) ／ [96条件の結果と限界](reviews/r636/Review.md)

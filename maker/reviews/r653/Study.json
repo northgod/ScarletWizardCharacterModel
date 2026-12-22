@@ -1,0 +1,375 @@
+{
+  "maker": "avatar_r653",
+  "base": "avatar_r632",
+  "template": "anime-v002.rig-v009.b9472ac13f1a",
+  "geometry": "197c03e640d998c7e7106e8f13ec6f693ebfffb97f8fa2322cbc5ddd76525859",
+  "outputs": {
+    "actors.json": "a5b97f932db1bb7103fa2d9e145ec6aca35c892a0aecddb69275925282011a51",
+    "characters.json": "f56f38b82393a33af65b999bcb6ae5f860e5c123dd0d76f8623581dcd6a210fc",
+    "Portraits.json": "dff10cf5a93ae11de1a3d0e5229546c17862d960dc26e020cc35552238d1e881"
+  },
+  "subjects": {
+    "Justina": {
+      "sources": {
+        "Justina_Front.png": "039e3b26f72463c48f3f4ab4ebd0f72eefcff17f778b9712cd12087ac97166cf",
+        "Justina_Back.png": "66ff48a678f0c98da113aa9d1388fc8c02df3b2bfd69497abd074bcac31899f3",
+        "ユスティナ_Tポーズ姿勢_10080p_v1.mp4": "bf057df3fd603cbbcabd32cd85ced737932e5dd713c8c5756406e9cd6bcb95a2"
+      },
+      "recipe": {
+        "schema": "scarlet-avatar/1",
+        "base": "anime-v002.rig-v009.b9472ac13f1a",
+        "id": "Justina",
+        "label": "ユスティナ",
+        "body": {
+          "armTone": 0,
+          "foreTone": 0,
+          "quadTone": 0,
+          "calfTone": 0,
+          "softLayer": 10,
+          "flankPad": 28,
+          "height": 1600,
+          "head": -3,
+          "torso": 8,
+          "thigh": 14,
+          "shin": 19,
+          "neck": 6,
+          "neckWidth": 0,
+          "shoulders": 10,
+          "slope": 0,
+          "ribWidth": 0,
+          "ribDepth": 0,
+          "waist": 0,
+          "waistDepth": 0,
+          "hips": 0,
+          "hipDepth": 0,
+          "upperArm": 9,
+          "forearm": 8,
+          "upperGirth": 0,
+          "foreGirth": 0,
+          "hand": 0,
+          "thighGirth": 0,
+          "calf": 0,
+          "ankle": 0,
+          "foot": 0,
+          "footWidth": 0
+        },
+        "face": {
+          "faceWidth": -1.9,
+          "jaw": -1.85,
+          "chin": -0.9,
+          "upper": 1.0,
+          "lower": 1.8,
+          "cheeks": 0.85,
+          "cheekDepth": 0.5,
+          "spacing": -0.6,
+          "eyeWidth": 3.5,
+          "eyeHeight": -7.0,
+          "tilt": 0.45,
+          "brow": 1.25,
+          "round": 0.52,
+          "lash": 0.82,
+          "nose": 1.25,
+          "mouth": 0.65,
+          "lipWidth": 14,
+          "soft": 0.51,
+          "opening": 14,
+          "rim": 0.78,
+          "earLength": -3.0,
+          "lobe": 0.6,
+          "root": 0.79,
+          "jawArc": 1.9,
+          "underJaw": 0.85
+        },
+        "parts": {
+          "hair": "indigo",
+          "fringe": "indigo",
+          "top": "academy",
+          "bottom": "academy",
+          "tie": "academy",
+          "extra": "wire",
+          "shoes": "academy",
+          "outer": "none"
+        },
+        "colors": {
+          "hair": "#a3b8db",
+          "iris": "#e7f6c8",
+          "top": "#ffffff",
+          "bottom": "#ffffff",
+          "accent": "#254c9c",
+          "trim": "#655148",
+          "skin": "#ffffff"
+        },
+        "iris": false,
+        "tights": true,
+        "portrait": "justina_v1"
+      },
+      "guides": 45,
+      "branches": 8
+    },
+    "Eris": {
+      "sources": {
+        "Eris_Front.png": "79a9488ee1a694d6ae19378b5ee7e3d37740e7b5903f716333493ee5c4cbb20a",
+        "Eris_Back.png": "5802b8c84e0972ace42a94602c03811f0d5e04cc09d78e5996b821923005ff00",
+        "エリス_Tポーズ姿勢_10080p_v1.mp4": "2a91fa3092ad5895bb0f4eb0cf4ce269bb2ffc6b5a10017ef8983ace15c8ac2c"
+      },
+      "recipe": {
+        "schema": "scarlet-avatar/1",
+        "base": "anime-v002.rig-v009.b9472ac13f1a",
+        "id": "Eris",
+        "label": "エリス",
+        "body": {
+          "armTone": -28,
+          "foreTone": -22,
+          "quadTone": -35,
+          "calfTone": -30,
+          "softLayer": -26,
+          "flankPad": 8,
+          "height": 1430,
+          "head": 3,
+          "torso": -10,
+          "thigh": -13,
+          "shin": -10,
+          "neck": -3,
+          "neckWidth": 0,
+          "shoulders": -10,
+          "slope": 0,
+          "ribWidth": 0,
+          "ribDepth": 0,
+          "waist": 0,
+          "waistDepth": 0,
+          "hips": 0,
+          "hipDepth": 0,
+          "upperArm": 0,
+          "forearm": 0,
+          "upperGirth": 0,
+          "foreGirth": 0,
+          "hand": -6,
+          "thighGirth": 0,
+          "calf": 0,
+          "ankle": 0,
+          "foot": -5,
+          "footWidth": 0
+        },
+        "face": {
+          "faceWidth": 1.3,
+          "jaw": -0.85,
+          "chin": 0.92,
+          "upper": -1.3,
+          "lower": -2.3,
+          "cheeks": 2.05,
+          "cheekDepth": 1.6,
+          "spacing": 0.3,
+          "eyeWidth": 5.6,
+          "eyeHeight": 3.2,
+          "tilt": -1.2,
+          "brow": 0.2,
+          "round": 0.79,
+          "lash": 0.92,
+          "nose": -0.4,
+          "mouth": -0.45,
+          "lipWidth": -19,
+          "soft": 0.72,
+          "opening": 15,
+          "rim": 0.81,
+          "earLength": -4.0,
+          "lobe": 0.7,
+          "root": 0.73,
+          "jawArc": 1.4,
+          "underJaw": 1.75
+        },
+        "parts": {
+          "hair": "aurora",
+          "fringe": "aurora",
+          "top": "academy",
+          "bottom": "academy",
+          "tie": "academy",
+          "extra": "none",
+          "shoes": "academy",
+          "outer": "none"
+        },
+        "colors": {
+          "hair": "#fffaff",
+          "iris": "#f4cdff",
+          "top": "#ffffff",
+          "bottom": "#ffffff",
+          "accent": "#138579",
+          "trim": "#39867f",
+          "skin": "#ffffff"
+        },
+        "iris": false,
+        "tights": true,
+        "portrait": "eris_v1"
+      },
+      "guides": 150,
+      "branches": 101
+    }
+  },
+  "captures": {
+    "Street": {
+      "image": "1d3653ec77d9f5483dac9492b75786fcd2f917f723cb0f7d112ad94a488f3776",
+      "actors": [
+        {
+          "format": "SCACT01",
+          "kit": "avatar_r653",
+          "id": "Justina",
+          "base": "anime-v002.rig-v009.b9472ac13f1a",
+          "physics": 1,
+          "vertices": 1182156,
+          "triangles": 2341913,
+          "samples": [
+            {
+              "frame": 0,
+              "seconds": 0,
+              "advanceM": 0,
+              "topM": 1.6297388076782227,
+              "soleM": [
+                0,
+                0
+              ],
+              "windLocal": [
+                0.6261875986965906,
+                0,
+                0.6386619538054523
+              ]
+            }
+          ]
+        },
+        {
+          "format": "SCACT01",
+          "kit": "avatar_r653",
+          "id": "Eris",
+          "base": "anime-v002.rig-v009.b9472ac13f1a",
+          "physics": 1,
+          "vertices": 1573254,
+          "triangles": 3123789,
+          "samples": [
+            {
+              "frame": 0,
+              "seconds": 0,
+              "advanceM": 0,
+              "topM": 1.5224368572235107,
+              "soleM": [
+                0,
+                0
+              ],
+              "windLocal": [
+                0.8694764735657343,
+                0,
+                0.20978718243900213
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Classmates": {
+      "image": "38a3394f5e5b815ca555edb9510a340685fbd761bc7bae15a9fb12fd6f9ae742",
+      "actors": [
+        {
+          "format": "SCACT01",
+          "kit": "avatar_r653",
+          "id": "Alvina",
+          "base": "anime-v002.rig-v009.b9472ac13f1a",
+          "physics": 40,
+          "vertices": 1166627,
+          "triangles": 2314063,
+          "samples": [
+            {
+              "frame": 0,
+              "seconds": 0,
+              "advanceM": 0,
+              "topM": 1.5427359342575073,
+              "soleM": [
+                0,
+                0
+              ],
+              "windLocal": [
+                0.3535496136743492,
+                0,
+                0.32619422231351436
+              ]
+            }
+          ]
+        },
+        {
+          "format": "SCACT01",
+          "kit": "avatar_r653",
+          "id": "Justina",
+          "base": "anime-v002.rig-v009.b9472ac13f1a",
+          "physics": 1,
+          "vertices": 1182156,
+          "triangles": 2341913,
+          "samples": [
+            {
+              "frame": 0,
+              "seconds": 0,
+              "advanceM": 0,
+              "topM": 1.6297388076782227,
+              "soleM": [
+                0,
+                0
+              ],
+              "windLocal": [
+                0.42196120377049545,
+                0,
+                0.23097346711809652
+              ]
+            }
+          ]
+        },
+        {
+          "format": "SCACT01",
+          "kit": "avatar_r653",
+          "id": "Eris",
+          "base": "anime-v002.rig-v009.b9472ac13f1a",
+          "physics": 1,
+          "vertices": 1573254,
+          "triangles": 3123789,
+          "samples": [
+            {
+              "frame": 0,
+              "seconds": 0,
+              "advanceM": 0,
+              "topM": 1.5224368572235107,
+              "soleM": [
+                0,
+                0
+              ],
+              "windLocal": [
+                0.47105361232465126,
+                0,
+                0.09751150863306961
+              ]
+            }
+          ]
+        },
+        {
+          "format": "SCACT01",
+          "kit": "avatar_r653",
+          "id": "Letizia",
+          "base": "anime-v002.rig-v009.b9472ac13f1a",
+          "physics": 28,
+          "vertices": 1232996,
+          "triangles": 2443597,
+          "samples": [
+            {
+              "frame": 0,
+              "seconds": 0,
+              "advanceM": 0,
+              "topM": 1.6507519483566284,
+              "soleM": [
+                0,
+                0
+              ],
+              "windLocal": [
+                0.4789804157887683,
+                0,
+                -0.04447202818422624
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

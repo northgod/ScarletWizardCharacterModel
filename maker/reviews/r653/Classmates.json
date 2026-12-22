@@ -1,0 +1,100 @@
+{
+  "schema": "scarlet-shot/1",
+  "shop": "bakery",
+  "width": 2304,
+  "spp": 56,
+  "count": 1,
+  "dusk": 0.33,
+  "time": 0,
+  "camera": {
+    "eye": [
+      2.44,
+      1.04,
+      -4.48
+    ],
+    "look": [
+      2.44,
+      0.83,
+      -0.33
+    ],
+    "fov": 30.5
+  },
+  "actors": [
+    {
+      "id": "Alvina",
+      "pose": 1,
+      "offset": [
+        1.19,
+        0,
+        -0.63
+      ],
+      "yaw": 158,
+      "expression": {
+        "joy": 0.35
+      },
+      "coat": false,
+      "wind": [
+        0.45,
+        0,
+        -0.17
+      ]
+    },
+    {
+      "id": "Justina",
+      "pose": 1,
+      "offset": [
+        2,
+        0,
+        -0.25
+      ],
+      "yaw": 172,
+      "expression": {
+        "joy": 0.17
+      },
+      "coat": false,
+      "wind": [
+        0.45,
+        0,
+        -0.17
+      ]
+    },
+    {
+      "id": "Eris",
+      "pose": 1,
+      "offset": [
+        2.8,
+        0,
+        -0.29
+      ],
+      "yaw": 189,
+      "expression": {
+        "joy": 0.035
+      },
+      "coat": false,
+      "wind": [
+        0.45,
+        0,
+        -0.17
+      ]
+    },
+    {
+      "id": "Letizia",
+      "pose": 1,
+      "offset": [
+        3.67,
+        0,
+        -0.6
+      ],
+      "yaw": 206,
+      "expression": {
+        "joy": 0.25
+      },
+      "coat": false,
+      "wind": [
+        0.45,
+        0,
+        -0.17
+      ]
+    }
+  ]
+}

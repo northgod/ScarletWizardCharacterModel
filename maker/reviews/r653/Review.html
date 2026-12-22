@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ユスティナとエリス　顔と髪の造形｜緋色の魔法遣い r653</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#252d40;--wine:#872e4c;--line:#dbd4cb;color:var(--ink);background:#faf8f4;font:15px/1.7 "Yu Gothic UI",Meiryo,sans-serif}
+body{margin:0 auto;width:min(94%,1320px);padding:1.6em 0 3em}
+header,nav,footer,figure header{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}
+header{justify-content:space-between}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.06em}
+h1{font-size:clamp(1.55rem,3vw,2.25rem)}
+small{color:var(--wine);font-size:.81rem;letter-spacing:.15em;font-weight:bold}
+a{color:var(--wine);text-underline-offset:.32em}
+a:hover{color:#272644}
+nav{margin:1.3em 0 1em;border-block:1px solid var(--line);gap:.3rem;padding:.55em 0}
+button{appearance:none;color:inherit;font:inherit;cursor:pointer;border:0;border-radius:4px;background:transparent;padding:.38rem .85rem}
+button:hover{background:#ece7e2}button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #a47733;outline-offset:2px}
+#Street{margin-left:auto}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:1.35em}
+[hidden]{display:none!important}
+h2{font-size:1.35em}figure header{margin-bottom:.63em}
+figure strong{font-size:.86rem;letter-spacing:.04em;font-weight:500}
+figure header div{display:flex;gap:.85em;align-items:baseline}
+figure header a{font-size:.88em}
+img{display:block;width:100%;object-fit:contain;background:#e9e7e5;border-radius:4px}
+#pair img{aspect-ratio:1;max-height:min(67vh,730px)}#street img{max-height:72vh;aspect-ratio:16/9}
+figcaption{margin:.65em 0 0;line-height:1.8}
+footer{border-top:1px solid var(--line);margin:1.15em 0;padding-top:1em;font-size:.9rem;color:#545966;justify-content:space-between}
+#pair figure:nth-child(2) h2{color:#694481}
+@media(max-width:820px){body{width:92%;font-size:14px;padding-top:.8rem}#Street{margin-left:0}#pair{grid-template-columns:1fr}button{padding:.32rem .62rem}nav{margin:.75em 0 1em}#pair img{max-height:none}#street img{max-height:none}}
+</style>
+<header>
+ <div><small>緋色の魔法遣い　／　人物造形　　R653</small><h1>ユスティナとエリス</h1></div>
+ <div><a href="../../references/turnaround_v01/index.html">設定画を開く</a>　<a href="../../build_r653/studio.html">メーカーで回す ↗</a></div>
+</header>
+<nav aria-label="表示を切り替える"></nav>
+<main aria-live="polite">
+ <section id="pair" aria-label="二人の髪と顔">
+  <figure id="Justina"><header><div><h2>ユスティナ</h2><strong>160 cm</strong></div><a href="../../references/turnaround_v01/Justina_Front.png">設定画</a></header>
+   <a class="large" href="JustinaFace.png"><img src="JustinaFace.png" alt="ユスティナの顔"></a>
+   <figcaption></figcaption>
+  </figure>
+  <figure id="Eris"><header><div><h2>エリス</h2><strong>143 cm</strong></div><a href="../../references/turnaround_v01/Eris_Front.png">設定画</a></header>
+   <a class="large" href="ErisFace.png"><img src="ErisFace.png" alt="エリスの顔"></a>
+   <figcaption></figcaption>
+  </figure>
+ </section>
+ <figure id="street" hidden><a class="large"><img alt=""></a><figcaption></figcaption></figure>
+</main>
+<footer><span id="note"></span><span>画像を押すと原寸表示　／　← → で切り替え</span></footer>
+<script>
+const views=[
+ ["Face","顔","黄緑の虹彩に細い楕円のフレーム。口角を少し上げ、頬から顎へ細く絞りました。","顔の下半分を短めにし、丸い頬を残しました。前髪が本人の左目を覆い、右目に紫の虹彩が見えます。"],
+ ["Front","正面","右肩を越える三つ編みは、胸元のリボンから離れて腰の青い結び目へ続きます。","胸の前で短く巻く房と、スカートの裾を越える後ろ髪を分けました。"],
+ ["Quarter","右斜め","眼鏡と頬の細房の前後関係、三本の房が編み目の表へ交互に出るところを見られます。","額の跳ね毛から頬にかかる房、胸に沿う小さな巻きまでの距離を確認できます。"],
+ ["Side","右側面","襟足から肩の上を通り、胸の厚みに沿わせた三つ編みです。","後頭部から一度背中に寄せ、肩甲骨の下で外へ開いています。"],
+ ["Far","左側面","耳の後ろで短くまとまった髪から、襟足を回って反対の肩へ集まります。","前髪を目の前まで下ろし、頬の内側へ巻く先端と長い横髪に隙間を残しました。"],
+ ["Rear","右斜め後ろ","後頭部の左上から右の襟足へ流れる房と、肩の上の編み始めを確認できます。","巻き終わりの高さと奥行きを変え、外の細房から奥の水色が見えるようにしました。"],
+ ["Back","背面","後頭部の分け目から右下へ流れを集めました。","大きな房から途中で枝を分け、藤色から紫、水色へ染め分けました。"],
+ ["Street","市街・二人","アストラフォラのパン屋前。左がユスティナ、右がエリス。眼鏡と目元、三つ編みの向き、毛先の色を市街の光で確認できます。"],
+ ["Classmates","市街・四人","左からアルヴィナ、ユスティナ、エリス、レティシア。全員が制服姿です。両端の二人は少し手前に立っています。"]
+];
+const pair=document.getElementById("pair"),street=document.getElementById("street"),nav=document.querySelector("nav");
+let index=0;
+function display(fig,src,alt,caption){
+ const image=fig.querySelector("img");
+ image.alt=alt;image.src=src;fig.querySelector(".large").href=src;fig.querySelector("figcaption").textContent=caption;
+}
+function show(i){
+ index=(i+views.length)%views.length;
+ const [key,title,a,b]=views[index];
+ Array.from(nav.children).forEach((button,j)=>button.setAttribute("aria-pressed",String(j===index)));
+ const scene=b===undefined;
+ pair.hidden=scene;street.hidden=!scene;
+ if(scene)display(street,key+".png",title,a);
+ else Array.from(pair.children).forEach((fig,j)=>{
+   const ref=fig.querySelector("header a"),back=key==="Back"||key==="Rear";
+   ref.href="../../references/turnaround_v01/"+fig.id+(back?"_Back.png":"_Front.png");
+   ref.textContent=back?"背面設定画":"正面設定画";
+   display(fig,fig.id+key+".png",fig.querySelector("h2").textContent+"　"+title,j?b:a);
+ });
+ document.getElementById("note").textContent=scene?"市街と人物を同じカメラで描画。新しい二人の髪は頭に固定しています。":"方向は本人基準。髪が収まるよう一人ずつ画角を調整しています。";
+}
+views.forEach(([key,label],i)=>{
+ const btn=document.createElement("button");btn.id=key;btn.textContent=label;btn.onclick=()=>show(i);nav.append(btn);
+});
+addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||!["ArrowLeft","ArrowRight"].includes(e.key))return;
+ e.preventDefault();show(index+(e.key==="ArrowLeft"?-1:1));if(nav.contains(document.activeElement))nav.children[index].focus();
+});
+show(0);
+</script>
+</html>
