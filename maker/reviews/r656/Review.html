@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アルヴィナの衣装｜布の重なりとシルエット r656</title>
+<style>
+:root{color-scheme:dark;--mint:#83e0cf;--warm:#ffd2af;--dim:#b0bdcf;--line:#304056}
+*{box-sizing:border-box}
+body{margin:0;background:#101722;color:#edf2fa;font:15px/1.7 "Yu Gothic UI",Meiryo,sans-serif}
+main{max-width:1220px;margin:auto;padding:36px 4% 42px}
+header,section{margin-bottom:32px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(27px,4vw,40px);letter-spacing:.03em}
+h2{font-size:21px;margin-bottom:8px}
+p{color:var(--dim);margin:6px 0 12px}
+a{color:var(--mint);text-underline-offset:4px}
+.tag{font:bold 12px/2 system-ui;letter-spacing:.16em;color:var(--mint)}
+video,img,canvas{display:block;width:100%;height:auto;background:#121a27}
+video{aspect-ratio:1280/636}
+video,figure{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.kpi,.duo{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:15px 0}
+.kpi{grid-template-columns:repeat(3,1fr);margin-top:22px}
+.kpi div{padding:12px 15px;border-left:2px solid var(--mint);background:#182333}
+.kpi strong{display:block;font:600 clamp(20px,2.6vw,30px)/1.35 system-ui;font-variant-numeric:tabular-nums}
+.kpi span,footer,small{font-size:13px;color:var(--dim)}
+.controls,figcaption,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.controls{margin:12px 0}
+button,select{color:inherit;background:#1d2a3e;font:inherit;padding:6px 12px;border:1px solid #41516a;border-radius:6px;max-width:100%}
+button{cursor:pointer}button:hover,button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+input{flex:1;min-width:95px;accent-color:var(--mint)}
+output{font-variant-numeric:tabular-nums;min-width:55px}
+figcaption{justify-content:space-between;font-weight:600;padding:8px 12px;background:#1b2738}
+figcaption span{font-size:13px;color:var(--dim)}
+.duo figure:first-child{color:var(--warm)}
+.duo figure:last-child{color:var(--mint)}
+#delta{color:#dce8f4;font-variant-numeric:tabular-nums}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span:before{content:"";display:block;width:18px;border-top:3px solid currentColor}
+footer{border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:700px){main{padding:18px 4%} .duo,.kpi{grid-template-columns:1fr;gap:7px}.kpi div{display:flex;align-items:center;gap:14px;padding:7px 12px}.kpi strong{font-size:19px}button,select{font-size:14px}video{min-height:125px}}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+td:last-child{color:var(--mint)}
+th{color:var(--dim)}
+#swatches{margin-top:14px}
+#swatches span:empty{display:none}
+#still img{aspect-ratio:16/9;object-fit:contain}
+@media(max-width:540px){table{font-size:13px}th,td{padding:5px 3px}}
+</style>
+<main>
+<header>
+<div class="tag">SCARLET ECHOES　/　ALVINA　·　R656</div>
+<h1>コートとスカートの布の重なり</h1>
+<p>フードの下にブラウスの袖を収め、肘を曲げたときの折れと裾の裏地を調整しました。スカートは腰側のひだを折り直し、16本の折り山と裾の揺れを保ちました。</p>
+<div class="kpi">
+<div><strong>112 → 0</strong><span>フードがブラウスを横切るコマ</span></div>
+<div><strong>28 → 0</strong><span>コートの袖が自己交差するコマ</span></div>
+<div><strong>112 → 0</strong><span>スカート内で交差するコマ</span></div>
+</div>
+</header>
+<section>
+<h2>市街での歩行と走行</h2>
+<video src="Compare.mp4" controls playsinline preload="metadata" aria-label="アルヴィナの歩行と走行の左右比較"></video>
+<p>左が袖ぐりを縫合した r655、右が今回の r656 です。無風時の歩行を前方から、走行を斜め後ろから撮影しました。各動作を等速で2周期、続けて1/3速で1周期再生します。</p>
+<div class="controls"><button id="Hood" aria-pressed="true">肩とフード・歩行 F44</button><button id="Sleeve" aria-pressed="false">肘と裾・走行 F44</button><button id="Skirt" aria-pressed="false">プリーツ・歩行 F39</button><small>画像を選ぶと原寸で開きます。</small></div>
+<div class="duo" id="still">
+<figure><figcaption>r655 <span>変更前</span></figcaption><a href="HoodBefore.png"><img src="HoodBefore.png" alt="変更前の肩とフード"></a></figure>
+<figure><figcaption>r656 <span>変更後</span></figcaption><a href="HoodAfter.png"><img src="HoodAfter.png" alt="変更後の肩とフード"></a></figure>
+</div>
+</section>
+<section>
+<h2>布の内側を断面で見る</h2>
+<p>左右で同じ位置を水平に切っています。上が胸側、下が背中側です。部位を切り替えると、変更前に交差した例を表示します。</p>
+<div class="controls">
+<select id="part" aria-label="調べる部位">
+<option value="hoodBlouse">フードとブラウス</option><option value="sleeves">袖の折れ</option>
+<option value="train">コートの裾</option><option value="pleats" selected>プリーツ</option>
+<option value="beltSkirt">腰帯とプリーツ</option><option value="skirtBlouse">腰帯の内側とブラウス</option></select>
+<select id="trial" aria-label="動作と風">
+<option>歩行・無風 ／ feminine</option><option>走行・無風 ／ feminine</option>
+<option>歩行・追い風 12 m/s ／ masculine</option><option>走行・追い風 12 m/s ／ masculine</option>
+</select>
+<button id="worst">交差が最多のコマ</button><button id="zoom" aria-pressed="false">拡大</button></div>
+<div class="controls"><button id="prev" aria-label="前のコマ">−1</button>
+<input type="range" id="scrub" min="0" max="32" value="0" aria-label="動作のコマ">
+<button id="next" aria-label="次のコマ">＋1</button><output id="time"></output></div>
+
+<div class="legend" id="swatches"><span style="color:#ffc37f"></span><span style="color:#6ce2d0"></span><span style="color:#c3a6ff"></span></div>
+<div class="duo">
+<figure><figcaption>r655 <span id="old"></span></figcaption><canvas width="1000" height="600" aria-label="変更前の布の断面"></canvas></figure>
+<figure><figcaption>r656 <span id="fresh"></span></figcaption><canvas width="1000" height="600" aria-label="変更後の布の断面"></canvas></figure>
+</div>
+<div id="delta" aria-live="polite"></div>
+<p id="note"></p>
+<small>表示は一部の断面です。組数はそのコマで部位全体を調べた結果で、交差した三角形の組を数えています。袖とフードは交差の多い側を表示します。切る高さや左右が変わるため、線の移動量は布の速度を表しません。</small>
+</section>
+<section>
+<h2>全112コマでの交差</h2>
+<p>無風の feminine と追い風 12 m/s の masculine で各33コマの歩行、各23コマの走行を計測しました。風だけを変えた比較にはなりません。</p>
+<table>
+<thead><tr><th>部位</th><th>r655 コマ</th><th>r655 延べ組数</th><th>r656 組数</th></tr></thead>
+<tbody id="totals"></tbody></table>
+<p>スカートでは飾り紐を縁と一体に編み直したため、面の数と接続が変わっています。変更前の組数には、縁飾りが生地を横切っていた分も含みます。</p>
+<h2>保った形と検証の範囲</h2>
+<p>両手の袖口、コートの表裾、プリーツ下半分の元の布の座標は全コマで一致しました。肩幅の差は二乗平均平方根で0.43 mm、最大1.81 mmです。コートとスカート、両方の衣装と肌・タイツにも交差はありません。</p>
+<p>フードの付け根とコート本体、フード以外のコートとブラウス、ブラウスと肌には引き続き交差があります。独自人物レンダラーでアルヴィナを計測した結果です。</p>
+<a href="Review.md">検証の記録</a>　<a href="Metrics.json">全コマの測定値</a>　<a href="Compare.mp4">比較動画</a>
+</section>
+<footer>© 2022 Bandai Namco Research Inc.　<a href="https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset">Motiondataset-2</a> ／ <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>　体型への変換、周期化、接地・重心補正を施した非商用の動作検証です。</footer>
+</main>
+<script src="Sections.js"></script>
+<script src="Isolated.js"></script>
+<script>
+const $=id=>document.getElementById(id),bar=$('scrub'),chooser=$('trial');
+const frames=()=>study.metrics.trials[chooser.selectedIndex].samples;
+const parts=$('part');
+const labels={
+ hoodBlouse:[0,['フード','ブラウスの袖'],'肩の上の綿を押さえ、フードの後ろの縁を逃がしました。ブラウスの襟との交差は両版ともありません。'],
+ sleeves:[3,['コートの袖・表と裏'],'肘の内側で織り目がつぶれるときだけ布の折れをならし、表地の法線に沿って裏地を置き直しました。'],
+ train:[3,['コートの身頃と裾・表と裏'],'交差したのは追い風走行 F37 の1組です。コートの裾は表の曲線を保ち、裏地を内側に収めました。'],
+ pleats:[0,['プリーツと縁飾り'],'腰側の折り返しをひだの裏へ送り、折り山に埋めていた飾り紐を生地とつながる丸い縁にしました。'],
+ beltSkirt:[0,['腰帯と垂れ飾り','プリーツ'],'腰帯の上下の縁と垂れ飾りを縫いつなぎ、プリーツとの間隔を確保しました。'],
+ skirtBlouse:[0,['腰帯と垂れ飾り','プリーツ','ブラウス'],'前立てと背中心を固定し、ブラウスの両脇を肌までの余裕に応じて腰帯の内側に収めました。']
+};
+for(const id of ['Hood','Sleeve','Skirt'])$(id).onclick=()=>{
+ for(const k of ['Hood','Sleeve','Skirt'])$(k).setAttribute('aria-pressed',String(k===id));
+ document.querySelectorAll('#still img').forEach((img,i)=>{
+  const src=id+(i?'After':'Before')+'.png';
+  img.src=src;img.alt=(i?'変更後の':'変更前の')+$(id).textContent;img.parentElement.href=src;
+ });
+};
+function draw(canvas,view,side){
+ const g=canvas.getContext('2d'),[x,,z]=view.at,close=$('zoom').getAttribute('aria-pressed')==='true';
+ const detail=view.length!=null;
+ let cx=x,cz=z,scale=(close?970:480)/(view.radius||1);
+ if(detail){
+  const coords=view.views.flat(3),xs=[],zs=[];
+  for(let k=0;k<coords.length;k+=2){xs.push(coords[k]/100);zs.push(coords[k+1]/100)}
+  cx=(Math.min(...xs)+Math.max(...xs))/2;cz=(Math.min(...zs)+Math.max(...zs))/2;
+  scale=Math.min(810/(Math.max(...xs)-Math.min(...xs)),415/(Math.max(...zs)-Math.min(...zs)));
+ }
+ const fx=u=>500+scale*(u-cx),fy=v=>300-scale*(v-cz);
+ g.fillStyle='#121b28';g.fillRect(0,0,1000,600);
+ const grid=detail ? 0.5 : scale>30?2:scale>16?5:10;
+ g.strokeStyle='#253347';g.lineWidth=1;g.beginPath();
+ for(let i=-12;i<=12;i++){
+  const gx=fx((Math.round(x/grid)+i)*grid),gy=fy((Math.round(z/grid)+i)*grid);
+  g.moveTo(gx,0);g.lineTo(gx,600);
+  g.moveTo(0,gy);g.lineTo(1000,gy);
+ }g.stroke();
+ for(const [j,lines] of view.views[side].entries()){
+  g.strokeStyle=['#ffc37f','#6ce2d0','#c3a6ff'][j];g.lineWidth=3.6;g.lineJoin='round';g.beginPath();
+  for(const line of lines){
+   g.moveTo(fx(line[0]/100),fy(line[1]/100));
+   for(let i=2;i<line.length;i+=2)g.lineTo(fx(line[i]/100),fy(line[i+1]/100));
+  }g.stroke();
+ }
+ if(detail){
+  g.strokeStyle='#fa8099';g.lineWidth=2;
+  g.beginPath();g.arc(fx(x),fy(z),32,0,Math.PI*2);g.stroke();
+ }
+ g.fillStyle='#121b28';g.fillRect(10,518,grid*scale+36,74);
+ g.fillStyle='#d5e1ef';g.font='24px system-ui';g.fillText(grid+' mm',25,552);g.fillRect(25,565,grid*scale,4);
+}
+function refresh(){
+ const i=+bar.value,key=parts.value,sample=frames()[i];
+ const focus=key==='train'&&isolated[chooser.selectedIndex]?.[sample.frame];
+ const close=$('zoom').getAttribute('aria-pressed')==='true',detail=close&&focus;
+ const view=detail||study.sections[chooser.selectedIndex][i][key];
+ $('zoom').textContent=close?'標準倍率':focus?'交差した2面を拡大':'拡大';
+ const inks=detail?['三角形 A','三角形 B']:labels[key][1];
+ document.querySelectorAll('#swatches span').forEach((el,i)=>el.textContent=inks[i]??'');
+ $('note').textContent=detail?'変更前に交差した2面だけを、交線の中点を通る高さで切っています。赤い円は両図で同じ位置です。交線の長さは '+focus.length.toFixed(3)+' mm。':labels[key][2]+(focus?' 「交差した2面を拡大」で交点を確認できます。':'');
+ $('time').textContent='F'+sample.frame;
+ document.querySelectorAll('canvas').forEach((canvas,j)=>{
+  draw(canvas,view,j);
+  $(j?'fresh':'old').textContent=sample.counts[key][j].toLocaleString('ja-JP')+' 組';
+ });
+ const side=key==='sleeves'&&sample.counts.sleeves[0]?(sample.counts.left[0]>=sample.counts.right[0]?'左袖　／　':'右袖　／　'):'';
+ $('delta').textContent=side+'断面の高さ '+view.at[1].toFixed(1)+' mm　／　正面の肩幅の差は最大 '+sample.shape.maxWidth.toFixed(2)+' mm　／　縫い目の開き 0 mm';
+}
+function worst(){
+ const d=frames().map(v=>v.counts[parts.value][0]);bar.max=d.length-1;bar.value=d.indexOf(Math.max(...d));refresh();
+}
+$('prev').onclick=()=>{bar.stepDown();refresh()};
+$('next').onclick=()=>{bar.stepUp();refresh()};
+$('zoom').onclick=()=>{const el=$('zoom');el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'));refresh()};
+$('worst').onclick=chooser.onchange=worst;bar.oninput=refresh;
+parts.onchange=()=>{
+ chooser.selectedIndex=labels[parts.value][0];
+ $('zoom').setAttribute('aria-pressed','false');
+ worst();
+};
+for(const [key,desc] of Object.entries({hoodBlouse:'フードとブラウス',hoodSelf:'フード内部',sleeves:'左右の袖内部',train:'コート身頃・裾内部',pleats:'プリーツ内部',sash:'腰帯内部',beltSkirt:'腰帯とプリーツ',skirtBlouse:'スカートとブラウス'})){
+ const series=study.metrics.trials.map(t=>t.totals[key]);
+ const sum=(j,k)=>series.reduce((n,s)=>n+s[j][k],0).toLocaleString('ja-JP');
+ const tr=$('totals').insertRow();
+ for(const data of [desc,sum(0,0),sum(0,1),sum(1,1)])tr.insertCell().textContent=data;
+}
+parts.onchange();
+</script>
+</html>
