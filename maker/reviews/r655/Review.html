@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アルヴィナのコート｜袖ぐりと袖山の検証 r655</title>
+<style>
+:root{color-scheme:dark;--mint:#83e0cf;--warm:#ffd2af;--dim:#b0bdcf;--line:#304056}
+*{box-sizing:border-box}
+body{margin:0;background:#101722;color:#edf2fa;font:15px/1.7 "Yu Gothic UI",Meiryo,sans-serif}
+main{max-width:1220px;margin:auto;padding:36px 4% 42px}
+header,section{margin-bottom:32px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(27px,4vw,40px);letter-spacing:.03em}
+h2{font-size:21px;margin-bottom:8px}
+p{color:var(--dim);margin:6px 0 12px}
+a{color:var(--mint);text-underline-offset:4px}
+.tag{font:bold 12px/2 system-ui;letter-spacing:.16em;color:var(--mint)}
+video,img,canvas{display:block;width:100%;height:auto;background:#121a27}
+video{aspect-ratio:32/11}
+video,figure{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.kpi,.duo{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:15px 0}
+.kpi{grid-template-columns:repeat(3,1fr);margin-top:22px}
+.kpi div{padding:12px 15px;border-left:2px solid var(--mint);background:#182333}
+.kpi strong{display:block;font:600 clamp(20px,2.6vw,30px)/1.35 system-ui;font-variant-numeric:tabular-nums}
+.kpi span,footer,small{font-size:13px;color:var(--dim)}
+.controls,figcaption,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.controls{margin:12px 0}
+button,select{color:inherit;background:#1d2a3e;font:inherit;padding:6px 12px;border:1px solid #41516a;border-radius:6px;max-width:100%}
+button{cursor:pointer}button:hover,button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+input{flex:1;min-width:95px;accent-color:var(--mint)}
+output{font-variant-numeric:tabular-nums;min-width:55px}
+figcaption{justify-content:space-between;font-weight:600;padding:8px 12px;background:#1b2738}
+figcaption span{font-size:13px;color:var(--dim)}
+.duo figure:first-child{color:var(--warm)}
+.duo figure:last-child{color:var(--mint)}
+#delta{color:#dce8f4;font-variant-numeric:tabular-nums}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span:before{content:"";display:block;width:18px;border-top:3px solid currentColor}
+footer{border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:700px){main{padding:18px 4%} .duo,.kpi{grid-template-columns:1fr;gap:7px}.kpi div{display:flex;align-items:center;gap:14px;padding:7px 12px}.kpi strong{font-size:19px}button,select{font-size:14px}video{min-height:125px}}
+</style>
+<main>
+<header>
+<div class="tag">SCARLET ECHOES　/　ALVINA　·　R655</div>
+<h1>アカデミックコートの袖ぐり</h1>
+<p>身頃に腕を通す穴を開け、袖山と縫合。表地と裏地を一周ずつつなぎ、肩幅を保ったまま脇の余りを取りました。</p>
+<div class="kpi">
+<div><strong>112 → 0</strong><span>コートが肌を横切ったコマ</span></div>
+<div><strong>33.18 → 0 mm</strong><span>コートの最大貫通深さ</span></div>
+<div><strong>0.50 mm</strong><span>正面の肩幅の差（二乗平均平方根）</span></div>
+</div>
+</header>
+<section>
+<h2>歩行と走行を同じカメラで比較</h2>
+<video src="Compare.mp4" controls playsinline preload="metadata" aria-label="歩行と走行の左右比較"></video>
+<p>左が従来の r654、右が縫合後の r655。無風の歩行を正面から、走行を斜め後ろから、各2周期の等速再生と1周期の低速再生で確認できます。</p>
+<div class="controls"><button id="walk" aria-pressed="true">歩行 F39・正面</button><button id="run" aria-pressed="false">走行 F34・斜め後ろ</button><small>画像を選ぶと原寸で開きます。</small></div>
+<div class="duo">
+<figure><figcaption>r654 <span>縫合前</span></figcaption><a href="WalkBefore.png"><img src="WalkBefore.png" alt="変更前の肩と脇"></a></figure>
+<figure><figcaption>r655 <span>縫合後</span></figcaption><a href="WalkAfter.png"><img src="WalkAfter.png" alt="縫合した肩と脇"></a></figure>
+</div>
+</section>
+<section>
+<h2>上腕を横切っていた面を断面で追う</h2>
+<p>各コマで、変更前の身頃が最も深く入った位置の高さにそろえました。円はその位置です。上が胸側、下が背中側。拡大すると縫合後に腕を通す空間が見えます。</p>
+<div class="controls"><select id="trial" aria-label="動作と風">
+<option>歩行・無風 ／ feminine</option><option>走行・無風 ／ feminine</option>
+<option>歩行・追い風 12 m/s ／ masculine</option><option>走行・追い風 12 m/s ／ masculine</option>
+</select><button id="worst">変更前に最深のコマ</button><button id="zoom" aria-pressed="true">脇を拡大</button></div>
+<div class="controls"><button id="prev" aria-label="前のコマ">−1</button>
+<input type="range" id="scrub" min="0" max="32" value="0" aria-label="動作のコマ">
+<button id="next" aria-label="次のコマ">＋1</button><output id="time"></output></div>
+<div class="legend"><span style="color:#ccd5df">肌</span><span style="color:#ffc37f">身頃</span><span style="color:#6ce2d0">袖</span><span style="color:#fa8099">変更前の最深点</span></div>
+<div class="duo">
+<figure><figcaption>r654 <span id="old"></span></figcaption><canvas width="1000" height="580" aria-label="縫合前の断面"></canvas></figure>
+<figure><figcaption>r655 <span id="fresh"></span></figcaption><canvas width="1000" height="580" aria-label="縫合後の断面"></canvas></figure>
+</div>
+<div id="delta" aria-live="polite"></div>
+<p>数値はコート全体と肌の三角形を調べた結果です。図では身頃と両袖を表示し、フードとブラウスを省略しています。毎コマ切る高さが変わるため、線の移動量は布自体の速度を示しません。</p>
+</section>
+<section>
+<h2>残った接触</h2>
+<p>袖ぐりの開きは全384点で0 mm。走行では縫合範囲外の袖や裾に自己交差が残りました。コートとブラウスの交差は延べ446,399組から59,577組に減り、多くはフードとブラウスの袖の重なりです。ブラウス自体と肌の交差も従来どおり残ります。</p>
+<a href="Review.md">検証の記録</a>　<a href="Metrics.json">全コマの測定値</a>　<a href="Compare.mp4">比較動画</a>
+</section>
+<footer>© 2022 Bandai Namco Research Inc.　<a href="https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset">Motiondataset-2</a> ／ <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>　体型への変換、周期化、接地・重心補正を施した非商用の動作検証です。</footer>
+</main>
+<script src="Sections.js"></script>
+<script>
+const $=id=>document.getElementById(id),bar=$('scrub'),chooser=$('trial');
+const frames=()=>study.metrics.trials[chooser.selectedIndex].samples;
+for(const id of ['walk','run'])$(id).onclick=()=>{
+ for(const k of ['walk','run'])$(k).setAttribute('aria-pressed',String(k===id));
+ document.querySelectorAll('figure img').forEach((img,i)=>{
+  const src=(id==='walk'?'Walk':'Run')+(i?'After':'Before')+'.png';
+  img.src=src;img.parentElement.href=src;
+ });
+};
+function draw(canvas,view,side){
+ const ctx=canvas.getContext('2d'),[x,,z]=view.point,close=$('zoom').getAttribute('aria-pressed')==='true';
+ const scale=close?3.35:1.35;
+ const fx=u=>500+scale*(u-(close?x:0)),fy=v=>290-scale*(v-(close?z:38));
+ ctx.fillStyle='#121b28';ctx.fillRect(0,0,1000,580);ctx.strokeStyle='#203044';ctx.lineWidth=1;
+ const grid=close?20:50;
+ ctx.beginPath();
+ for(let i=-600;i<=600;i+=grid){
+  ctx.moveTo(fx(i),0);ctx.lineTo(fx(i),580);
+  ctx.moveTo(0,fy(i));ctx.lineTo(1000,fy(i));
+ }ctx.stroke();
+ const plot=(lines,color,width)=>{
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.beginPath();
+  for(const line of lines){
+   ctx.moveTo(fx(line[0]/100),fy(line[1]/100));
+   for(let i=2;i<line.length;i+=2)ctx.lineTo(fx(line[i]/100),fy(line[i+1]/100));
+  }ctx.stroke();
+ };
+ plot(view.skin,'#ccd5df',4);
+ view.cuts[side].forEach((lines,i)=>plot(lines,i?'#6ce2d0':'#ffc37f',3.6));
+ ctx.beginPath();ctx.arc(fx(x),fy(z),14,0,Math.PI*2);ctx.strokeStyle='#fa8099';ctx.lineWidth=4;ctx.stroke();
+ ctx.fillStyle='#121b28';ctx.fillRect(10,511,138,60);
+ ctx.fillStyle='#d5e1ef';ctx.font='23px system-ui';ctx.fillText(grid+' mm',25,540);ctx.fillRect(25,551,grid*scale,4);
+}
+function refresh(){
+ const i=+bar.value,sample=frames()[i],view=study.sections[chooser.selectedIndex][i];
+ $('time').textContent='F'+sample.frame;
+ document.querySelectorAll('canvas').forEach((canvas,j)=>{
+  draw(canvas,view,j);
+  const [pairs,,depth]=sample.counts.coat[j];
+  $(j?'fresh':'old').textContent=pairs.toLocaleString('ja-JP')+' 組　最大 '+depth.toFixed(2)+' mm';
+ });
+ $('delta').textContent='断面の高さ '+view.point[1].toFixed(1)+' mm　／　正面の肩幅の差は最大 '+Math.max(...sample.shape.frontWidthMM.map(Math.abs)).toFixed(2)+' mm　／　縫い目の開き 0 mm';
+}
+function worst(){
+ const d=frames().map(v=>v.counts.coat[0][2]);bar.max=d.length-1;bar.value=d.indexOf(Math.max(...d));refresh();
+}
+$('prev').onclick=()=>{bar.stepDown();refresh()};
+$('next').onclick=()=>{bar.stepUp();refresh()};
+$('zoom').onclick=()=>{const el=$('zoom');el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'));refresh()};
+$('worst').onclick=chooser.onchange=worst;bar.oninput=refresh;worst();
+</script>
+</html>
