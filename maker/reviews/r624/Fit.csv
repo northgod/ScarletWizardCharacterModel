@@ -1,0 +1,13 @@
+actor,body_height_mm,outfit,motion,frames,intersected_frames,triangle_pairs
+Letizia,1580,coat,rest,1,0,0
+Letizia,1580,coat,walk,33,0,0
+Letizia,1580,coat,run,23,0,0
+Eris,1430,coat,rest,1,0,0
+Eris,1430,coat,walk,33,0,0
+Eris,1430,coat,run,23,0,0
+Alvina,1520,coat,rest,1,0,0
+Alvina,1520,coat,walk,33,0,0
+Alvina,1520,coat,run,23,0,0
+Justina,1600,coat,rest,1,0,0
+Justina,1600,coat,walk,33,0,0
+Justina,1600,coat,run,23,0,0

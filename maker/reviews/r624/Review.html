@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>レティシア　長い髪と衣装の隙間</title>
+<style>
+:root{color-scheme:light;--paper:#faf8f4;--bg:#edeae4;--ink:#342831;--red:#84253e;--line:#d9d1c7;--muted:#675e5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 'Yu Gothic UI',Meiryo,sans-serif}
+main{width:min(1200px,calc(100% - 48px),150vh);margin:22px auto 40px}
+header,nav,.bar,.options,.stats,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,.bar,footer{justify-content:space-between}header{margin-bottom:14px}
+h1{margin:0;font:600 clamp(20px,2.4vw,31px)/1.4 'Yu Mincho',serif;letter-spacing:.04em}
+small{color:var(--red);font:bold 12px/1.8 Georgia;letter-spacing:.17em}
+a{color:var(--red);text-underline-offset:4px;text-decoration-thickness:1px}nav a{padding:4px 6px;font-weight:600;font-size:14px}
+figure{margin:0;background:var(--paper);box-shadow:0 2px 12px #39261c0b;border:1px solid var(--line)}
+video[hidden]{display:none}video{width:100%;aspect-ratio:16/9;display:block;background:#f2f0ea}
+.bar{border-top:1px solid var(--line);padding:9px 14px;gap:10px}
+.options{gap:4px}button,select{background:none;font:600 14px/1.5 'Yu Gothic UI',Meiryo,sans-serif;padding:6px 10px;color:inherit;border:1px solid transparent;border-radius:5px;cursor:pointer}
+button:hover,select:hover{background:#ebe2db}button[aria-pressed=true]{background:var(--red);color:white}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #a05600;outline-offset:1px}
+#toggle,select{border-color:var(--line)}#toggle{min-width:6em}
+output{font-variant-numeric:tabular-nums;min-width:5em;text-align:center;color:var(--muted)}
+.jump{padding:0 2px;border-bottom:1px solid var(--red);border-radius:0;color:var(--red);font-size:inherit}
+.stats{align-items:flex-start;margin:19px 0;gap:28px}
+.stats p{margin:0;flex:1 1 270px}strong{display:block;color:var(--red);font-size:16px;line-height:1.9}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:730px){main{width:calc(100% - 20px);margin-top:10px}.bar{padding:8px}.stats{gap:12px}button,select{font-size:13px;padding:6px}nav a{padding:1px 3px}}
+</style>
+<main>
+<header><div><small>SCARLET ECHOES　 /　 LETIZIA　 ·　 624 – 625</small><h1>レティシア　長い髪と衣装の隙間</h1></div>
+<nav><a href="../../build_r624/studio.html">通常版</a><a href="../../build_r625/studio.html">歩き・走りを試す</a><a id="open" href="Coat.mp4">動画を開く</a></nav></header>
+<figure>
+<div class="bar">
+ <div class="options" id="wear" role="group" aria-label="衣装"><button aria-pressed="true">コート</button><button aria-pressed="false">制服</button></div>
+ <div class="options" id="view" role="group" aria-label="本人から見たカメラの方向"><button>左側面</button><button>右側面</button><button>左斜め前</button><button>右斜め後ろ</button></div>
+ <div class="options" id="motion" role="group" aria-label="動作"><button>歩き</button><button>走り</button></div>
+</div>
+<video id="movie" src="Coat.mp4" poster="Coat.jpg" autoplay muted loop playsinline controls preload="auto">動画を再生できない場合は「動画を開く」をお使いください。</video>
+<video id="uniform" src="Uniform.mp4" poster="Uniform.jpg" muted loop playsinline controls preload="auto" hidden></video>
+<div class="bar">
+ <div class="options"><button id="toggle">一時停止</button><select id="rate" aria-label="再生速度"><option value="1">等速</option><option value=".5">0.5 倍</option><option value=".25">0.25 倍</option></select><button id="repeat" aria-pressed="false">この動作を反復</button></div>
+ <div class="options"><button id="prev">‹ 前のコマ</button><output id="frame">01 / 33</output><button id="next">次のコマ ›</button></div>
+</div></figure>
+<div class="stats">
+<p><strong>フードから背中へ</strong>左が前版、右が調整後です。<a href="Rest.jpg">自然立ち</a>と<button class="jump" id="low">歩きの左側面</button>で、フードから離れた房が背中へ戻る様子を見比べられます。</p>
+<p><strong>左右のもみあげ</strong><button class="jump" id="high">歩きの右側面</button>で、鎖骨から胸までの余白をご覧ください。停止したままコートと制服を切り替えられます。<a href="Right.jpg">右側面の静止画</a></p>
+<p><strong>巻きの形と重なり</strong><button class="jump" id="other">走りの斜め前</button>で左右の巻き先を、<button class="jump" id="back">右斜め後ろ</button>で肩の上の房を確認できます。<br><a href="Contact.csv">各コマの隙間と交差</a> ／ <a href="Fit.csv">体格別の交差</a></p>
+</div>
+<footer><div>非商用の動作検証用　© 2022 Bandai Namco Research Inc.　<a href="https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset">Motiondataset-2</a> の歩行・走行をリターゲット　<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div><a href="Review.md">測定条件と制作記録</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),views=[...el("view").children],motions=[...el("motion").children];
+const players=[el("movie"),el("uniform")];let v=players[0];
+const fps=30,block=191,split=99,total=4*block;
+let angle=0,move=0,local=0,lock=false;
+function update(){
+ const k=Math.min(total-1,Math.floor(v.currentTime*fps+.0001)),a=Math.floor(k/block),b=+(k%block>=split);
+ if(lock&&!v.paused&&(a!==angle||b!==move)){if(!v.seeking)seek(angle,move,0);return}
+ angle=a;move=b;const n=b?23:33;
+ local=(k%block-split*b)%n;
+ views.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===a));
+ motions.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===b));
+ el("frame").textContent=String(local+1).padStart(2,"0")+" / "+n;
+ el("toggle").textContent=v.paused?"再生":"一時停止";
+}
+function seek(a,b,f){
+ const n=b?23:33;angle=a;move=b;
+ v.currentTime=(block*a+split*b+(f+n)%n+.05)/fps;update();
+}
+function step(d){v.pause();update();seek(angle,move,local+d)}
+views.forEach((btn,i)=>btn.onclick=()=>seek(i,move,local));
+motions.forEach((btn,i)=>btn.onclick=()=>seek(angle,i,0));
+el("prev").onclick=()=>step(-1);el("next").onclick=()=>step(1);
+
+async function resume(player){
+ try{await player.play()}
+ catch(error){
+  // A paused frame or a change of garment can supersede a pending loop.
+  if(error.name==="AbortError"&&(player.paused||v!==player))return;
+  throw error;
+ }
+}
+function dress(i){
+ if(players[i]===v)return;
+ const t=v.currentTime,live=!v.paused,rate=v.playbackRate;v.pause();v.hidden=true;v=players[i];v.hidden=false;
+ el("open").href=v.src;v.loop=!lock;v.playbackRate=rate;v.currentTime=t;
+ [...el("wear").children].forEach((btn,k)=>btn.setAttribute("aria-pressed",i===k));
+ if(live)resume(v);update();
+}
+[...el("wear").children].forEach((btn,i)=>btn.onclick=()=>dress(i));
+el("low").onclick=()=>{v.pause();dress(0);seek(0,0,6)};
+el("high").onclick=()=>{v.pause();dress(0);seek(1,0,6)};
+el("other").onclick=()=>{v.pause();dress(0);seek(2,1,8)};
+el("back").onclick=()=>{v.pause();dress(0);seek(3,1,15)};
+el("toggle").onclick=()=>v.paused?resume(v):v.pause();
+el("rate").onchange=e=>v.playbackRate=Number(e.target.value);
+el("repeat").onclick=e=>{lock=!lock;v.loop=!lock;e.target.setAttribute("aria-pressed",lock)};
+for(const player of players)player.addEventListener("ended",()=>{if(lock&&v===player){seek(angle,move,0);resume(player)}});
+for(const event of ["pause","play","seeked","loadedmetadata"])for(const player of players)player.addEventListener(event,()=>{if(v===player)update()});
+function tick(){if(!v.paused)update();requestAnimationFrame(tick)}update();tick();
+</script>
+</html>
