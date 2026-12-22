@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アルヴィナの衣装｜フードとブラウスの取り付け r657</title>
+<style>
+:root{color-scheme:dark;--mint:#83e0cf;--warm:#ffd2af;--dim:#b0bdcf;--line:#304056}
+*{box-sizing:border-box}
+body{margin:0;background:#101722;color:#edf2fa;font:15px/1.7 "Yu Gothic UI",Meiryo,sans-serif}
+main{max-width:1220px;margin:auto;padding:36px 4% 42px}
+header,section{margin-bottom:32px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(27px,4vw,40px);letter-spacing:.03em}
+h2{font-size:21px;margin-bottom:8px}
+p{color:var(--dim);margin:6px 0 12px}
+a{color:var(--mint);text-underline-offset:4px}
+.tag{font:bold 12px/2 system-ui;letter-spacing:.16em;color:var(--mint)}
+video,img,canvas{display:block;width:100%;height:auto;background:#121a27}
+video{aspect-ratio:1280/636}
+video,figure{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.kpi,.duo{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:15px 0}
+.kpi{grid-template-columns:repeat(3,1fr);margin-top:22px}
+.kpi div{padding:12px 15px;border-left:2px solid var(--mint);background:#182333}
+.kpi strong{display:block;font:600 clamp(20px,2.6vw,30px)/1.35 system-ui;font-variant-numeric:tabular-nums}
+.kpi span,footer,small{font-size:13px;color:var(--dim)}
+.controls,figcaption,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.controls{margin:12px 0}
+button,select{color:inherit;background:#1d2a3e;font:inherit;padding:6px 12px;border:1px solid #41516a;border-radius:6px;max-width:100%}
+button{cursor:pointer}button:hover,button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+input{flex:1;min-width:95px;accent-color:var(--mint)}
+output{font-variant-numeric:tabular-nums;min-width:55px}
+figcaption{justify-content:space-between;font-weight:600;padding:8px 12px;background:#1b2738}
+figcaption span{font-size:13px;color:var(--dim)}
+.duo figure:first-child{color:var(--warm)}
+.duo figure:last-child{color:var(--mint)}
+#delta{color:#dce8f4;font-variant-numeric:tabular-nums}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span:before{content:"";display:block;width:18px;border-top:3px solid currentColor}
+footer{border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:700px){main{padding:18px 4%} .duo,.kpi{grid-template-columns:1fr;gap:7px}.kpi div{display:flex;align-items:center;gap:14px;padding:7px 12px}.kpi strong{font-size:19px}button,select{font-size:14px}video{min-height:125px}}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+td:last-child{color:var(--mint)}
+th{color:var(--dim)}
+#swatches{margin-top:14px}
+#swatches span:empty{display:none}
+#still img{aspect-ratio:16/9;object-fit:contain}
+@media(max-width:540px){table{font-size:13px}th,td{padding:5px 3px}}
+</style>
+<main>
+<header>
+<div class="tag">SCARLET ECHOES　/　ALVINA　·　R657</div>
+<h1>フードの縫い付けと脇の収まり</h1>
+<p>フードを首まわりの145点で身頃につなぎ、肩に沿わせました。ブラウスは左右の袖ぐりを縫い直し、腕を下ろしたときに肌とコートの裏地の間に布が収まるよう調整しています。</p>
+<div class="kpi">
+<div><strong>112 → 0</strong><span>フードが本体を横切るコマ</span></div>
+<div><strong>18.33 → 0 mm</strong><span>ブラウスが肌に入る最大深さ</span></div>
+<div><strong>69 → 0</strong><span>コートの身頃・袖とブラウスが交差するコマ</span></div>
+</div>
+</header>
+<section>
+<h2>市街での歩行と走行</h2>
+<video src="Compare.mp4" controls playsinline preload="metadata" aria-label="アルヴィナの歩行と走行の左右比較"></video>
+<p>左が r656、右が r657。無風の歩行を斜め前から、走行を斜め後ろから撮影しました。肩の丸みとフードの縁を比べられるよう、等速で2周期、1/3速で1周期再生します。</p>
+<div class="controls"><button id="Shoulder" aria-pressed="true">歩行 F44・斜め前</button><button id="Back" aria-pressed="false">歩行 F39・背面</button><button id="Front" aria-pressed="false">走行 F29・正面</button><button id="Side" aria-pressed="false">走行 F44・斜め後ろ</button><small>画像を選ぶと原寸で開きます。</small></div>
+<div class="duo" id="still">
+<figure><figcaption>r656 <span>変更前</span></figcaption><a href="ShoulderBefore.png"><img src="ShoulderBefore.png" alt="変更前の肩とフード"></a></figure>
+<figure><figcaption>r657 <span>変更後</span></figcaption><a href="ShoulderAfter.png"><img src="ShoulderAfter.png" alt="変更後の肩とフード"></a></figure>
+</div>
+</section>
+<section>
+<h2>布の内側を断面で見る</h2>
+<p id="note"></p>
+<div class="controls">
+<select id="part" aria-label="断面">
+<option value="hoodCoat">肩とフード・正面</option><option value="hoodMantle">首の後ろ・側面</option>
+<option value="shirtSkin" selected>脇の下・水平断面</option><option value="shirtInside">脇の下・正面</option></select>
+<select id="trial" aria-label="動作と風">
+<option>歩行・無風 ／ feminine</option><option>走行・無風 ／ feminine</option>
+<option>歩行・追い風 12 m/s ／ masculine</option><option>走行・追い風 12 m/s ／ masculine</option>
+</select>
+
+<button id="worst">最深のコマ</button><button id="zoom" aria-pressed="false">拡大</button></div>
+<div class="controls"><button id="prev" aria-label="前のコマ">−1</button>
+<input type="range" id="scrub" min="0" max="32" value="0" aria-label="動作のコマ">
+<button id="next" aria-label="次のコマ">＋1</button><output id="time"></output></div>
+
+<div class="legend" id="swatches"><span style="color:#ffc37f"></span><span style="color:#6ce2d0"></span><span style="color:#c3a6ff"></span><span style="color:#dce5f0"></span></div>
+<div class="duo">
+<figure><figcaption>r656 <span id="old"></span></figcaption><canvas width="1000" height="600" aria-label="変更前の布の断面"></canvas></figure>
+<figure><figcaption>r657 <span id="fresh"></span></figcaption><canvas width="1000" height="600" aria-label="変更後の布の断面"></canvas></figure>
+</div>
+<div id="delta" aria-live="polite"></div>
+
+<small>左右は同じ位置と倍率です。数値は表示範囲を含む部位全体の結果です。図の線だけを簡略化しています。断面の位置は姿勢に合わせて動きます。</small>
+</section>
+<section>
+<h2>全112コマの集計</h2>
+<p>歩行33コマ、走行23コマを無風の feminine と追い風 12 m/s の masculine で測りました。前回と同じ動作と風の組み合わせです。組数は互いを横切る三角形の組を表します。</p>
+<table><thead><tr><th>部位</th><th>r656 コマ</th><th>r656 延べ組数</th><th>r657 組数</th></tr></thead><tbody id="totals"></tbody></table>
+<h2 style="margin-top:22px">保った形と残る重なり</h2>
+<p>コート本体と袖、スカート、肌、ブラウスの袖口と腰帯に収めた部分の座標は全コマで一致しました。フード込みの上端は2.31～2.62 mm上がり、正面幅の差は8断面で二乗平均平方根4.05 mm、最大13.73 mmでした。</p>
+<p>ブラウスの生地同士では、無風歩行 F55 の腰帯の内側に前版と同じ1組が残っています。このほかに縁取りや飾りの取り付け部が生地と交わります。表の肌や外衣との交差からは分けて集計しています。</p>
+<a href="Review.md">検証の記録</a>　<a href="Metrics.json">全コマの測定値</a>　<a href="Compare.mp4">比較動画</a>
+</section>
+<footer>© 2022 Bandai Namco Research Inc.　<a href="https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset">Motiondataset-2</a> ／ <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>　体型への変換、周期化、接地・重心補正を施した非商用の動作検証です。</footer>
+</main>
+<script src="Sections.js"></script>
+<script>
+const $=id=>document.getElementById(id),bar=$('scrub'),chooser=$('trial');
+const frames=()=>study.metrics.trials[chooser.selectedIndex].samples;
+const parts=$('part');
+const labels={
+ hoodCoat:['フードと肩を正面から切った断面です。身頃と両袖を含むコート本体と、フードの交差を数えました。',['コート本体','フード','ブラウス']],
+ hoodMantle:['首の後ろを通る縦断面です。左が背中、右が胸。フードと身頃が接する上端が縫い目です。',['コート本体','フード','ブラウス']],
+ shirtSkin:['変更前にブラウスが最も深く肌に入った点を通る水平断面です。上が胸側、下が背中側。赤い円はその点を示します。',['肌','ブラウスの身頃','ブラウスの袖','コート']],
+ shirtInside:['同じ最深点を通る縦断面です。正面から見て、脇の下を肌に沿って布が通る様子を比べられます。',['肌','ブラウスの身頃','ブラウスの袖','コート']]
+};
+for(const id of ['Shoulder','Side','Back','Front'])$(id).onclick=()=>{
+ for(const k of ['Shoulder','Side','Back','Front'])$(k).setAttribute('aria-pressed',String(k===id));
+ document.querySelectorAll('#still img').forEach((img,i)=>{
+  const src=id+(i?'After':'Before')+'.png';
+  img.src=src;img.alt=(i?'変更後の':'変更前の')+$(id).textContent;img.parentElement.href=src;
+ });
+};
+function draw(canvas,view,side){
+ const g=canvas.getContext('2d'),[x,,z]=view.at,close=$('zoom').getAttribute('aria-pressed')==='true';
+ const scale=(close?970:480)/view.radius;
+ const fx=u=>500+scale*(u-x),fy=v=>300-scale*(v-z);
+ g.fillStyle='#121b28';g.fillRect(0,0,1000,600);
+ const grid=scale>30?2:scale>16?5:10;
+ g.strokeStyle='#253347';g.lineWidth=1;g.beginPath();
+ for(let i=-12;i<=12;i++){
+  const xx=Math.round(x/grid)*grid+i*grid,zz=Math.round(z/grid)*grid+i*grid;
+  g.moveTo(fx(xx),0);g.lineTo(fx(xx),600);
+  g.moveTo(0,fy(zz));g.lineTo(1000,fy(zz));
+ }g.stroke();
+ for(const [j,lines] of view.views[side].entries()){
+  g.strokeStyle=['#ffc37f','#6ce2d0','#c3a6ff','#dce5f0'][j];g.lineWidth=3.6;g.lineJoin='round';g.beginPath();
+  for(const line of lines){
+   g.moveTo(fx(line[0]/100),fy(line[1]/100));
+   for(let i=2;i<line.length;i+=2)g.lineTo(fx(line[i]/100),fy(line[i+1]/100));
+  }g.stroke();
+ }
+ if(parts.value.startsWith('shirt')){
+  g.strokeStyle='#ff718a';g.beginPath();g.arc(500,300,12,0,Math.PI*2);g.lineWidth=3;g.stroke();
+ }
+ g.fillStyle='#121b28';g.fillRect(10,518,grid*scale+36,74);
+ g.fillStyle='#d5e1ef';g.font='24px system-ui';g.fillText(grid+' mm',25,552);g.fillRect(25,565,grid*scale,4);
+}
+
+function refresh(){
+ const i=+bar.value,key=parts.value,sample=frames()[i],view=study.sections[chooser.selectedIndex][i][key];
+ const cotton=key.startsWith('shirt'),counts=sample.counts;
+ $('time').textContent='F'+sample.frame;
+ document.querySelectorAll('canvas').forEach((canvas,j)=>{
+  draw(canvas,view,j);
+  $(j?'fresh':'old').textContent=cotton?counts.shirtSkin[j]+' 組　最大 '+counts.shirtDepth[j].toFixed(2)+' mm':counts[key][j].toLocaleString('ja-JP')+' 組';
+ });
+ $('delta').textContent=cotton?'肌の内側の頂点 '+counts.shirtInside.join(' → ')+' 点　／　袖ぐりの開き 最大 '+sample.shape.cottonGap[0].toFixed(2)+' → 0 mm':'フードの縫い目の開き 0 mm　／　フードを含む上端の差 ＋'+sample.shape.peak.toFixed(2)+' mm';
+}
+function worst(){
+ const key=parts.value.startsWith('shirt')?'shirtDepth':parts.value;
+ const d=frames().map(v=>v.counts[key][0]);bar.max=d.length-1;bar.value=d.indexOf(Math.max(...d));refresh();
+}
+$('prev').onclick=()=>{bar.stepDown();refresh()};
+$('next').onclick=()=>{bar.stepUp();refresh()};
+$('zoom').onclick=()=>{const el=$('zoom');el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'));refresh()};
+$('worst').onclick=chooser.onchange=worst;bar.oninput=refresh;
+
+parts.onchange=()=>{
+ const [note,inks]=labels[parts.value];
+ document.querySelectorAll('#swatches span').forEach((el,i)=>el.textContent=inks[i]??'');
+ $('note').textContent=note;
+ $('worst').textContent=parts.value.startsWith('shirt')?'最深のコマ':'交差が最多のコマ';
+ worst();
+};
+for(const [key,desc] of Object.entries({hoodMantle:'フードと身頃',hoodSleeves:'フードと両袖',shirtBody:'ブラウス身頃と肌',shirtSleeves:'ブラウス両袖と肌',collarSkin:'ブラウスの襟と肌',otherBlouse:'コート身頃・袖とブラウス',shirtSeam:'ブラウスの身頃と袖',hoodBlouse:'フードとブラウス',skirtBlouse:'スカートとブラウス'})){
+ const series=study.metrics.trials.map(t=>t.totals[key]);
+ const sum=(j,k)=>series.reduce((n,s)=>n+s[j][k],0).toLocaleString('ja-JP');
+ const tr=$('totals').insertRow();
+ for(const data of [desc,sum(0,0),sum(0,1),sum(1,1)])tr.insertCell().textContent=data;
+}
+parts.onchange();
+</script>
+</html>
