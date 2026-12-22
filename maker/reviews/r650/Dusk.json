@@ -1,0 +1,60 @@
+{
+  "schema": "scarlet-shot/1",
+  "shop": "bakery",
+  "width": 1280,
+  "spp": 24,
+  "count": 1,
+  "dusk": 0.865,
+  "time": 0,
+  "camera": {
+    "eye": [
+      2.1127419,
+      1.36,
+      -3.0377656
+    ],
+    "look": [
+      1.63,
+      1.21,
+      -0.3
+    ],
+    "fov": 27
+  },
+  "actors": [
+    {
+      "id": "Alvina",
+      "pose": 1,
+      "offset": [
+        1.17,
+        0,
+        -0.15
+      ],
+      "yaw": 151,
+      "expression": {
+        "joy": 0.38
+      },
+      "wind": [
+        0.9,
+        0,
+        -0.4
+      ]
+    },
+    {
+      "id": "Letizia",
+      "pose": 1,
+      "offset": [
+        2.04,
+        0,
+        -0.48
+      ],
+      "yaw": 208,
+      "expression": {
+        "joy": 0.23
+      },
+      "wind": [
+        0.9,
+        0,
+        -0.4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>パン屋の前を歩く二人｜アストラフォラ・人物描画 r650</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#171a1f;color:#f2eee8;font:15px/1.7 "Yu Gothic UI",Meiryo,sans-serif}
+main{max-width:min(1400px,calc(148vh + 40px));padding:28px clamp(14px,4vw,50px);margin:auto}
+header,nav,footer,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+small,footer{font-size:13px;color:#b2b9c3}
+small{letter-spacing:.12em;color:#deb887}
+h1{font:500 clamp(22px,3vw,36px)/1.5 "Yu Mincho",serif;margin:4px 0 0}
+button{font:inherit;background:none;border:1px solid #535965;color:#ddd;padding:6px 15px;cursor:pointer;border-radius:5px}
+button[aria-pressed=true]{background:#f2dfbc;color:#1f232a;border-color:#f2dfbc}
+button:hover,button:focus-visible{border-color:#f2dfbc}
+article{margin:18px 0 0}
+video,img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d1014}
+[hidden]{display:none!important}
+.row{margin:12px 0}
+output{font-variant-numeric:tabular-nums;color:#e7c398}
+a{color:#e7c398;text-underline-offset:4px}
+p{margin:10px 0 16px}
+footer{border-top:1px solid #373c46;padding-top:14px;align-items:flex-start}
+</style>
+<main>
+<header><div><small>学園都市アストラフォラ　／　人物描画 r650</small><h1>パン屋の前を歩く二人</h1></div>
+<nav aria-label="試写を選ぶ"><button aria-pressed="true">歩行</button><button aria-pressed="false">昼の全身</button><button aria-pressed="false">夕方の店先</button></nav></header>
+<article>
+<video controls muted playsinline loop preload="auto" src="Walk.mp4" aria-label="アルヴィナとレティシアが歩く試写"></video>
+<div class="row"><button id="prev">前のコマ</button><output aria-label="コマ番号">01 / 72</output><button id="next">次のコマ</button><a href="Walk.mp4">動画を開く</a></div>
+<p>左がアルヴィナ、右がレティシアです。石畳に着く靴底、コートの裾、巻き髪の動きを確認できます。72コマを毎秒30コマで再生します。</p>
+</article>
+<article hidden><a href="Bakery.png"><img src="Bakery.png" alt="石畳の上に立つ二人とパン屋、奥に続く通学路"></a><p>昼間の全身像。足元の路面を人物ごとに測っています。画像を選ぶと原寸で開きます。</p></article>
+<article hidden><a href="Dusk.png"><img src="Dusk.png" alt="同じ立ち姿の二人と夕暮れの街灯"></a><p>昼の立ち姿を使い、カメラを近づけて夕暮れの光で撮影しました。画像を選ぶと原寸で開きます。</p></article>
+<footer><div>市街と人物を同じ光線で描画した試写です。<a href="Review.md">検証記録</a>　<a id="spec" href="Walk.json">撮影設定</a><br>
+歩行は © 2022 Bandai Namco Research Inc. <a href="https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset">Motiondataset-2</a> を体型に合わせて加工し、接地と重心を補正。<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></footer>
+</main>
+<script>
+const video=document.querySelector("video"),pages=document.querySelectorAll("article"),tabs=document.querySelectorAll("nav button");
+function play(){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)video.play().catch(()=>{})}
+function show(i){
+ pages.forEach((p,k)=>{p.hidden=k!==i;tabs[k].setAttribute("aria-pressed",String(k===i))});
+ document.querySelector("#spec").href=["Walk","Bakery","Dusk"][i]+".json";
+ if(i===0)play();else video.pause();
+}
+const index=()=>Math.min(71,Math.floor(video.currentTime*30+.0001));
+function refresh(){document.querySelector("output").value=String(index()+1).padStart(2,"0")+" / 72"}
+function step(n){video.pause();video.currentTime=((index()+n+72)%72+.25)/30;refresh()}
+function track(){refresh();if(!video.paused)requestAnimationFrame(track)}
+video.addEventListener("play",track);video.addEventListener("seeked",refresh);
+tabs.forEach((t,i)=>t.addEventListener("click",()=>show(i)));
+document.querySelector("#prev").onclick=()=>step(-1);
+document.querySelector("#next").onclick=()=>step(1);
+play();
+</script>
+</html>
