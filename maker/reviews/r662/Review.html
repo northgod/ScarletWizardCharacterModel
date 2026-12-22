@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ユスティナとエリス　造形比較｜緋色の魔法遣い r662</title>
+<style>
+:root{--ink:#202d43;--dim:#536076;--line:#d6d6da;--accent:#344c74;--paper:#faf9f6;--serif:"Yu Mincho","Hiragino Mincho ProN",serif;accent-color:var(--accent)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.76 system-ui,"Yu Gothic UI",sans-serif}
+body.eris{--accent:#754575}
+main{width:min(1180px,94%);margin:auto;padding-bottom:48px}
+a{color:var(--accent);text-underline-offset:4px}
+a:hover{color:#984248}
+header,.bar,.title,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 18px}
+header{border-bottom:1px solid var(--line);padding:18px 0 14px;font-size:13px}
+header strong{font-family:var(--serif);letter-spacing:.08em}
+nav{display:flex;flex-wrap:wrap;gap:5px 19px}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:var(--serif);line-height:1.55;letter-spacing:.04em}
+h1{font-size:clamp(22px,3.3vw,35px)}
+h2{font-size:clamp(21px,2.5vw,28px)}
+.title{margin:23px 0 15px}
+small,.muted,figcaption,footer{color:var(--dim);font-size:13px}
+small{letter-spacing:.06em;font-variant-numeric:tabular-nums}
+button{border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--dim);font:inherit;font-size:14px;padding:4px 11px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+button:focus-visible,a:focus-visible{outline:3px solid #b67a30;outline-offset:3px}
+#people,#angles{display:flex;flex-wrap:wrap;gap:5px}
+#people button{font-weight:600;padding:6px 21px;font-size:16px}
+#angles{margin:14px 0 12px}
+#angles button{font-size:13px}
+.bar{margin:10px 0}
+#note{font-weight:500;line-height:1.65;min-height:1.65em}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:auto;max-width:min(100%,141vh)}
+#pair a,.scene a{display:block}
+#pair img{aspect-ratio:1;object-fit:contain}
+#pair figure{position:relative}
+#pair figcaption{position:absolute;left:9px;top:9px;padding:2px 10px;background:#faf9f6f2;border-radius:4px;pointer-events:none;font-size:13px}
+#pair figure+figure figcaption{background:var(--accent);color:white}
+img,video{display:block;width:100%;height:auto;background:#ebe9e7;border-radius:6px}
+#mode{white-space:nowrap}
+#pair.over{grid-template-columns:1fr;max-width:calc(min(100%,82vh))}
+#pair.over figure{grid-area:1 / 1}
+#pair.over figure+figure{clip-path:inset(0 0 0 var(--seam,50%))}
+#pair.over figure+figure figcaption{right:9px;left:auto}
+#pair.over:after{content:"";grid-area:1 / 1;position:relative;left:var(--seam,50%);width:2px;background:#fcf9f5;box-shadow:1px 0 2px #49405170;pointer-events:none}
+#divider{width:min(100%,82vh);display:block;margin:10px auto 0}
+[hidden]{display:none!important}
+section+section,footer{margin-top:38px;padding-top:22px;border-top:1px solid var(--line)}
+section+section p{margin:8px 0 14px;color:var(--dim)}
+.scene figcaption{padding:6px 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+@media(max-width:650px){
+header{padding:12px 0}
+.title{margin:15px 0 10px}
+#angles button{font-size:12px;padding:4px 8px}
+#pair{gap:4px}
+#pair figcaption{font-size:11px;padding:1px 5px;left:4px;top:4px}
+#people button{font-size:15px}
+.bar{gap:6px}
+#note{font-size:14px}
+.duo{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>緋色の魔法遣い　／　人物造形　662</strong>
+<nav><a href="#spin">360° 回転</a><a href="#town">市街での見え方</a><a href="../../references/turnaround_v01/index.html">正背面の設定画</a><a href="../../build_r664/studio.html">メーカー r664 を開く ↗</a></nav></header>
+<section>
+<div class="title"><h1>ユスティナとエリス</h1><div id="people" role="group" aria-label="人物"><button id="Justina" aria-pressed="true">ユスティナ</button><button id="Eris" aria-pressed="false">エリス</button></div></div>
+<p id="note" aria-live="polite"></p>
+<div id="angles" role="group" aria-label="視点と衣装"></div>
+<div id="pair">
+<figure><a id="a0" href="before/JustinaFace.png"><img id="img0" width="940" height="940" src="before/JustinaFace.png" alt="初版の顔"></a><figcaption>初版　r653</figcaption></figure>
+<figure><a id="a1" href="after/JustinaFace.png"><img id="img1" width="940" height="940" src="after/JustinaFace.png" alt="新版の顔"></a><figcaption>新版　r662</figcaption></figure>
+</div>
+<input id="divider" hidden type="range" min="0" max="100" value="50" aria-label="新旧の境界">
+<div class="bar"><span class="muted">同じ人物は同じ角度と倍率です。画像を選ぶと原寸で開きます。</span><button id="mode" aria-pressed="false">重ねて比べる</button></div>
+</section>
+<section id="spin">
+<div class="bar"><h2>一周して見る髪の流れ</h2><a href="Turntable.mp4">動画を開く ↗</a></div>
+<p>左はユスティナの耳から襟足、右はエリスの肩から毛先に合わせて拡大。制服姿の二人を同じ角度で一周します。髪は頭に固定しています。</p>
+<video controls loop muted playsinline preload="metadata" width="1800" height="900" src="Turntable.mp4"></video>
+</section>
+<section class="scene" id="town">
+<h2>アストラフォラのパン屋前</h2>
+<p>人物レンダラーで撮影。コートを羽織ると前に落ちる房の奥行きが変わり、三つ編みと巻き終わりが襟や身頃の上に収まります。</p>
+<a href="Portrait.png"><img width="2240" height="1260" src="Portrait.png" alt="アカデミックコートを着た二人の近景"></a>
+<div class="duo">
+<figure><a href="../r653/Street.png"><img width="1920" height="1080" src="../r653/Street.png" alt="初版の制服姿"></a><figcaption>初版　r653　制服</figcaption></figure>
+<figure><a href="Street.png"><img width="1920" height="1080" src="Street.png" alt="新版の制服姿"></a><figcaption>新版　r662　同じカメラと人物配置</figcaption></figure>
+</div>
+</section>
+<footer><span>顔と髪の造形 r662　・　同じ形状で着せ替え時の補正対象を絞ったメーカー r664</span><nav><a href="Review.md">制作記録</a><a href="Study.json">造形データ</a><a href="#">上へ戻る ↑</a></nav></footer>
+</main>
+<script>
+const controls={"Face":"顔","Face34":"斜め","HeadSide":"左耳","HeadFar":"右耳","Gaze":"視線","Front":"正面","Right":"右側面","Rear":"斜め後ろ","Back":"背面","Crown":"頭頂","Full":"全身","Coat":"コート前","CoatRear":"コート後","Pose":"腕を上げる"};
+const notes={
+ Justina:[
+ "眼鏡の奥の黄緑の瞳と、中央に短い房が重なる前髪。口角をわずかに上げました。",
+ "左耳の上で髪を後ろへ流し、右の襟足で三つ編みに集めています。",
+ "編み目は肩に沿って大きく、青い結び目に近づくほど細かくなります。",
+ "コートを着たときは、三つ編みからリボンまで一緒に前へ出ます。"
+ ],
+ Eris:[
+ "本人の右目の上に余白を残し、左目を覆う前髪を長さの違う房に分けました。",
+ "肩甲骨から続く長い房と、外側へ返る細い房。背中で交差してから水色の毛先へ続きます。",
+ "胸元は短い巻き髪を二段に分け、背面の毛先は折り返す高さと向きをずらしました。",
+ "コートの上でも胸の巻き髪が途中で隠れないよう、左右の房に厚みの分だけゆとりを持たせました。"
+ ]};
+const el=id=>document.getElementById(id);
+let who='Justina',key='Face';
+function update(){
+ document.body.classList.toggle('eris',who==='Eris');
+ for(const button of el('people').children)button.setAttribute('aria-pressed',button.id===who);
+ for(const button of el('angles').children)button.setAttribute('aria-pressed',button.id===key);
+ const index=key.startsWith('Coat')?3:['Face','Face34','Gaze'].includes(key)?0:['Front','Full','Pose'].includes(key)?2:1;
+ el('note').textContent=notes[who][index];
+ ['before','after'].forEach((dir,i)=>{
+  const src=dir+'/'+who+key+'.png';
+  el('a'+i).href=src;el('img'+i).src=src;
+  el('img'+i).alt=el(who).textContent+'　'+controls[key]+(i?'　新版':'　初版');
+ });
+}
+for(const [id,label] of Object.entries(controls)){
+ const b=document.createElement('button');b.textContent=label;b.id=id;b.onclick=()=>{key=id;update()};el('angles').append(b);
+}
+for(const b of el('people').children)b.onclick=()=>{who=b.id;update()};
+el('mode').onclick=()=>{
+ const show=el('pair').classList.toggle('over');
+ el('divider').hidden=!show;el('mode').setAttribute('aria-pressed',show);
+ el('mode').textContent=show?'並べて比べる':'重ねて比べる';
+ if(show)el('divider').focus({preventScroll:true});
+};
+el('divider').oninput=e=>el('pair').style.setProperty('--seam',e.target.value+'%');
+update();
+</script>
+</body>
+</html>
