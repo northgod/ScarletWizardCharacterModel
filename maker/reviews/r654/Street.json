@@ -1,0 +1,100 @@
+{
+  "schema": "scarlet-shot/1",
+  "shop": "bakery",
+  "width": 2240,
+  "spp": 42,
+  "count": 1,
+  "dusk": 0.24,
+  "time": 0,
+  "camera": {
+    "eye": [
+      2.44,
+      1.02,
+      -4.64
+    ],
+    "look": [
+      2.44,
+      0.826,
+      -0.35
+    ],
+    "fov": 27.9
+  },
+  "actors": [
+    {
+      "id": "Alvina",
+      "clip": "walk_feminine",
+      "first": 39,
+      "skinContact": "capsule",
+      "offset": [
+        1.13,
+        0,
+        -0.36
+      ],
+      "yaw": 151,
+      "coat": true,
+      "wind": [
+        0,
+        0,
+        0
+      ],
+      "balance": true
+    },
+    {
+      "id": "Alvina",
+      "clip": "walk_feminine",
+      "first": 39,
+      "skinContact": "hybrid",
+      "offset": [
+        1.96,
+        0,
+        -0.36
+      ],
+      "yaw": 151,
+      "coat": true,
+      "wind": [
+        0,
+        0,
+        0
+      ],
+      "balance": true
+    },
+    {
+      "id": "Alvina",
+      "clip": "run_feminine",
+      "first": 34,
+      "skinContact": "capsule",
+      "offset": [
+        2.92,
+        0,
+        -0.36
+      ],
+      "yaw": 218,
+      "coat": true,
+      "wind": [
+        0,
+        0,
+        0
+      ],
+      "balance": true
+    },
+    {
+      "id": "Alvina",
+      "clip": "run_feminine",
+      "first": 34,
+      "skinContact": "hybrid",
+      "offset": [
+        3.75,
+        0,
+        -0.36
+      ],
+      "yaw": 218,
+      "coat": true,
+      "wind": [
+        0,
+        0,
+        0
+      ],
+      "balance": true
+    }
+  ]
+}

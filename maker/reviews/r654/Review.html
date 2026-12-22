@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アルヴィナの歩行と走行　衣装の貫通比較 | r654</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ef;color:#222e38;font:15px/1.7 "Yu Gothic UI","Meiryo",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:30px 24px 64px}header,.toolbar,.control,.caption,nav,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #c8c8bf;padding-bottom:11px;font-weight:700;font-size:13px;letter-spacing:.1em}
+header span{color:#923749}a{color:#245d6b;text-underline-offset:.2em}h1{font-size:clamp(25px,4vw,38px);margin:23px 0 5px;line-height:1.3}p{margin:5px 0 18px}h2{font-size:21px;margin:28px 0 10px}
+.panel{background:white;padding:20px 24px;border-radius:12px;box-shadow:0 2px 6px #36251e0b}
+button,select{font:inherit;border:1px solid #c2c8cb;background:white;border-radius:6px;padding:6px 11px;color:inherit;cursor:pointer;font-weight:600}button[aria-pressed=true]{background:#223744;border-color:#223744;color:white}button:hover,select:hover{border-color:#128578}
+nav{gap:5px;justify-content:start}select{max-width:100%}.plot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.plot div{min-width:0;color:#ab4141}.plot div+div{color:#006d69}.plot b{display:block;padding:4px 8px 8px}canvas{display:block;width:100%;background:#f7f9f9;border:1px solid #dce2e2;border-radius:7px;aspect-ratio:1.84;min-height:130px}
+.legend,.caption,small,figcaption,footer{color:#55636a;font-size:13px}.legend{margin-top:9px}.control{display:grid;grid-template-columns:auto 1fr auto auto;margin:18px 0 6px;gap:10px}input{accent-color:#126e70;width:100%;cursor:pointer;min-width:0}output{font-weight:600}.control button{padding:3px 12px}.caption{border-top:1px solid #e0e4e4;padding-top:12px;margin-top:12px}.caption label{display:flex;align-items:center;gap:4px;white-space:nowrap}.caption input{width:auto}.caption button{font-size:13px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;min-width:630px;white-space:nowrap}th,td{padding:9px 12px;border-bottom:1px solid #dbe0e2}th:first-child,td:first-child{text-align:left}thead{font-size:13px;color:#59656d}tbody tr:first-child{font-weight:bold;background:#e6efed}.scroll{overflow:auto}small{display:block;margin:12px 0 3px}
+figure{margin:0}img{display:block;width:100%;border-radius:8px}figcaption{margin-top:8px}footer{margin-top:27px;border-top:1px solid #ccd0d0;padding-top:15px}.note{color:#795043;margin:10px 0}
+@media(max-width:700px){main{padding:14px 10px 36px}.panel{padding:12px}.plot{gap:5px}.plot b{font-size:13px;line-height:1.5;padding:2px}.control{grid-template-columns:auto 1fr auto;gap:6px}.control output{grid-column:1/4}nav button{font-size:13px;padding:6px 8px}.legend,.caption{gap:6px}header{letter-spacing:0}button,select{font-size:14px}}
+</style>
+<main>
+<header><span>SCARLET ECHOES　/　人物検証　654</span><a href="Metrics.json">計測値を開く</a></header>
+<h1>アルヴィナの歩行と走行</h1>
+<p>コートの袖と肌の交差は、調べた112コマすべてで解消しました。身頃の腕の付け根には深い交差が残ります。スカートは両方式で貫通を検出していません。</p>
+<section class="panel" aria-label="水平断面の比較">
+<div class="toolbar">
+<select id="trial" aria-label="動作と風">
+<option>歩行　無風　／　女性モーション</option><option>走行　無風　／　女性モーション</option>
+<option>歩行　追い風 12 m/s　／　男性モーション</option><option>走行　追い風 12 m/s　／　男性モーション</option>
+</select>
+<nav id="parts" aria-label="検査する部位">
+<button data-k="sleeves">袖</button><button data-k="yoke">身頃</button><button data-k="skirt">スカート</button><button data-k="hem">コートの裾</button>
+</nav>
+</div>
+<div class="plot">
+<div><b id="left"></b><canvas id="before" aria-label="従来の水平断面"></canvas></div>
+<div><b id="right"></b><canvas id="after" aria-label="補正後の水平断面"></canvas></div>
+</div>
+<div class="legend"><span id="height"></span><span>灰色は身体側、色線は布の断面。図の上が正面です。</span></div>
+<div class="control"><button id="prev" aria-label="前のコマ">−</button><input type="range" min="0" step="1" id="scrub" aria-label="コマを選択"><button id="next" aria-label="次のコマ">＋</button><output id="time"></output></div>
+<div class="caption"><span id="focus"></span><label><input type="checkbox" id="zoom" checked>接触部を拡大</label><button id="peak">従来の最大貫通へ</button><button id="tail" hidden>追い風の歩行 F62 を見る</button></div>
+<p class="note" id="memo"></p>
+</section>
+<h2>1周期の集計</h2>
+<p id="caption"></p>
+<div class="panel"><div class="scroll">
+<table><thead><tr><th>部位</th><th>交差コマ</th><th>交差した面の組</th><th>内側の頂点</th><th>最大深さ mm</th></tr></thead><tbody id="rows"></tbody></table>
+</div><small>従来 → 併用。面の組と頂点は全コマの延べ数です。布同士は交差のみ検査し、深さを算出していません。上の断面は各コマの一部分を示します。</small></div>
+<h2>アストラフォラでの外観</h2>
+<figure><a href="Street.png"><img src="Street.png" alt="左の二人が歩行、右の二人が走行。各組の左が従来、右が併用。"></a>
+<figcaption>左から歩行の従来・併用、走行の従来・併用。無風の39コマ目と34コマ目を同じカメラで撮影。立ち位置により見える方向と影が変わります。</figcaption></figure>
+<footer>独自人物レンダラー　／　anime-v002・r650　／　平地・30 Hz・1周期の予備動作後に計測<br>
+<a href="Review.md">測定方法と限界</a>　<a href="../../SOURCES.md">出典と利用条件</a>　<a href="Street.json">撮影設定</a><br>
+非商用の動作検証用。歩走は © 2022 Bandai Namco Research Inc. <a href="https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset">Motiondataset-2</a> を体型に合わせて変換、周期化、接地補正。<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>
+</footer></main>
+<script src="Sections.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),menu=$("trial"),bar=$("scrub"),zoom=$("zoom");
+const names={coat:"コート全体",sleeves:"左右の袖",yoke:"身頃と上半身",hood:"フード",hem:"裾と脚",skirt:"スカートと身体",tights:"衣装と腰のタイツ",layers:"コートとスカート",blouse:"コートとブラウス"};
+let key="sleeves";
+function plot(canvas,c,side){
+ const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(3,window.devicePixelRatio||1.5);
+ canvas.width=w*r;canvas.height=h*r;
+ const ctx=canvas.getContext("2d");ctx.scale(r,r);
+ const detail=zoom.checked,wide=key==="skirt"||key==="hem";
+ const span=detail?(key==="hem"?75:wide?205:165):(wide?690:560);
+ const scale=Math.min(w/span,h/(span*.58)),x=detail?c.x:0,z=detail?c.z:(key==="hem"?-30:20);
+ const X=a=>w*.5+(a-x)*scale,Y=a=>h*.5-(a-z)*scale;
+ ctx.strokeStyle="#e1e7e9";ctx.lineWidth=.7;ctx.beginPath();
+ const spacing=detail?10:50;
+ for(let j=-900;j<=900;j+=spacing){
+   ctx.moveTo(X(j),0);ctx.lineTo(X(j),h);ctx.moveTo(0,Y(j));ctx.lineTo(w,Y(j));
+ }
+ ctx.stroke();
+ function draw(lines,color,width,fill){
+   ctx.beginPath();
+   for(const a of lines){
+     ctx.moveTo(X(a[0]/100),Y(a[1]/100));
+     for(let j=2;j<a.length;j+=2)ctx.lineTo(X(a[j]/100),Y(a[j+1]/100));
+   }
+   if(fill){ctx.fillStyle=fill;ctx.fill("evenodd")}
+   ctx.lineJoin="round";ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();
+ }
+ for(const line of c.skin)draw([line],"#607685",1.3,"#c9d5da");
+ draw(c.cloth[side],side?"#007c74":"#bc4037",detail?1.8:1.2);
+ const mm=detail?10:50;
+ ctx.fillStyle="#fff";ctx.fillRect(8,h-32,Math.max(48,scale*mm+10),25);
+ ctx.fillStyle="#364651";ctx.font="11px sans-serif";
+ ctx.fillText(mm+" mm",13,h-20);
+ ctx.fillRect(13,h-16,scale*mm,2);
+}
+function show(){
+ const j=menu.selectedIndex,i=+bar.value,t=trials[j],s=t.samples[i],c=sections[j][i][key];
+ const a=s.counts[key];
+ $("left").textContent="従来　"+a[0][2].toFixed(2)+" mm";
+ $("right").textContent="併用　"+a[1][2].toFixed(2)+" mm";
+ plot($("before"),c,0);plot($("after"),c,1);
+ $("time").textContent=(i+1)+" / "+t.count+" コマ　F"+s.frame;
+ $("height").textContent="床上 "+c.y.toFixed(1)+" mm　"+(key==="sleeves"?(c.name.endsWith(".L")?"本人の左袖":"本人の右袖"):names[key]);
+ $("focus").textContent="このコマの交差面の組　"+a[0][0].toLocaleString("ja")+" → "+a[1][0].toLocaleString("ja");
+ $("memo").textContent={sleeves:"各コマで食い込みが最も深かった袖の位置を通る水平断面です。腕振りに伴い、対象の左右が切り替わります。",yoke:"袖の内側で身頃が上腕を横切ります。肩幅を保つため、縫い付け部分を横に押し広げていません。",skirt:"スカートの最下点より42 mm上を表示。全コマの検査で、スカートと身体の交差は両方式とも0件です。",hem:"追い風の歩行で、従来はF45とF62に裾が脚を横切りました。交差がないコマは裾の最下点より110 mm上を表示します。"}[key];
+ $("peak").hidden=t.totals[key][0][3]===0;
+ $("tail").hidden=key!=="hem"||j===2;
+}
+function peak(){
+ const t=trials[menu.selectedIndex],data=t.samples.map(s=>s.counts[key][0][2]);
+ bar.value=data.indexOf(Math.max(...data));show();
+}
+function refresh(){
+ const t=trials[menu.selectedIndex],q=t.totals.coat;
+ bar.max=t.count-1;
+ $("caption").textContent="コートと肌の交差面の組は "+(100*(1-q[1][1]/q[0][1])).toFixed(1)+"% 減少。身頃で交差するコマは "+q[0][0]+" → "+q[1][0]+" です。";
+ $("rows").innerHTML=Object.entries(names).map(([k,name])=>{
+   const r=t.totals[k];
+   return "<tr><td>"+name+"</td>"+r[0].map((v,i)=>{
+     const val=x=>i===3?x.toFixed(2):x.toLocaleString("ja");
+     return "<td>"+(i>=2&&["blouse","layers"].includes(k)?"—":val(v)+" → "+val(r[1][i]))+"</td>";
+   }).join("")+"</tr>";
+ }).join("");
+ peak();
+}
+function select(k){
+ key=k;
+ document.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===key)));
+ zoom.checked=key!=="skirt";
+ peak();
+}
+$("tail").onclick=()=>{menu.selectedIndex=2;refresh()};
+document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>select(b.dataset.k));
+menu.onchange=refresh;bar.oninput=show;zoom.onchange=show;$("peak").onclick=peak;
+for(const [b,k] of [["prev",-1],["next",1]])$(b).onclick=()=>{const n=+bar.max+1;bar.value=(+bar.value+n+k)%n;show()};
+window.addEventListener("resize",show);refresh();select("sleeves");
+</script>
+</html>

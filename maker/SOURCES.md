@@ -26,9 +26,10 @@
 
 数値はこの型紙用の設定。裾の自己接触と衣服間の補正は、身体との接触とは別に評価する。**脚のカプセル、手や袖の支持面、内衣の断面は ThreadFit の調査前から実装済み**（[r360 の検査手順](../../../../../tools/ScarletRenderer/avatar/PHYSICS.md#r360-の強風試験と衣服の重なり)、親 Git `c9dbb03`）。[コート各部の縫合](reviews/r576/Review.md) と [長い髪の接触](reviews/r605/Review.md) は後続の開発。いずれも全三角形の連続衝突を保証するものではない。
 
-### 更新の照合と未採用の手法
+### 更新の照合と r654 の身体接触
 
-- **身体との接触精度**　[上流の重ね着の解説](https://github.com/ycwdjb599-hub/ThreadFit/blob/67181f62510d3e331943fadc99df3eb981a05f3b/ThreadFit/docs/ORDERED.md)には、動くカプセルを身体の基本形に使い、必要な範囲に肌の三角形を加える方法がある。同じ計算ステップ内で内側の布の形を外側の支えに使い、最後に描画用の三角形の交差とカプセルへの食い込みを別々に測る。上流の例でも、三角形の検査だけでは曲面への浅い貫通を見落とした。**こちらで肌の三角形を加えた全身の接触検証は未実施**。
+- **身体との接触精度**　[上流の重ね着の解説](https://github.com/ycwdjb599-hub/ThreadFit/blob/67181f62510d3e331943fadc99df3eb981a05f3b/ThreadFit/docs/ORDERED.md)には、動くカプセルを身体の基本形に使い、必要な範囲に肌の三角形を加える方法がある。同じ計算ステップ内で内側の布の形を外側の支えに使い、最後に描画用の三角形の交差とカプセルへの食い込みを別々に測る。上流の例でも、三角形の検査だけでは曲面への浅い貫通を見落とした。
+- **2026年12月23日追記**　[r654 の比較](reviews/r654/Review.md)で、既存のカプセルと支持面に[復元後の布と肌の局所補正](../../../../../tools/ScarletRenderer/avatar/skin_contact.js)を組み合わせた。独自人物レンダラーで使用。ThreadFit の上記設計を参考に、型紙上の対応点と三角形の探索木を使って独自に実装した。上流のコード、AC03 の資材、部分休止処理は取り込んでいない。[別系統の検査](../../../../../tools/ScarletRenderer/character/contact_metrics.cpp)で肌との交差と食い込みの深さを計測。動作は r650 の非商用試験データを使用した。
 - **更新の範囲**　[rc.5 の解説](https://github.com/ycwdjb599-hub/ThreadFit/blob/86bfe66fdc68c14f5b1c242f3240ece11d40c523/ThreadFit/docs/ORDERED.md)と rc.6 で `ORDERED.md`、`CONTACT.md`、`LAYERS.md` の内容は一致した。[2026年12月22日の変更](https://github.com/ycwdjb599-hub/ThreadFit/commit/67181f62510d3e331943fadc99df3eb981a05f3b)では、入力や支持面が変わった際の再計算、[CPU の部分休止と Unity GPU での伸びの再検査の省略](https://github.com/ycwdjb599-hub/ThreadFit/blob/67181f62510d3e331943fadc99df3eb981a05f3b/ThreadFit/docs/LOCAL_SLEEP.ja.md)を確認した。[身体のカプセルが変わった場合は休止を許さない判定](https://github.com/ycwdjb599-hub/ThreadFit/blob/67181f62510d3e331943fadc99df3eb981a05f3b/ThreadFit/runtime/src/Flow.cpp#L716-L735)がある。衝突精度がどれだけ向上したかはこの差分からは判定できない。rc.6 の変更は未導入。
 
 ## 歩行・走行の制御と動作データ
