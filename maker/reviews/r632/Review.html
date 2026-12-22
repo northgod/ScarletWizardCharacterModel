@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>レティシアと強風 ｜ 巻き髪の動き</title>
+<style>
+:root{--ink:#32262f;--rose:#87273e;--border:#ded6cc;--muted:#725f63;--paper:#fffefa;accent-color:var(--rose)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f4f0e9;font:15px/1.65 "Yu Gothic UI","Meiryo",sans-serif}
+main{max-width:1250px;margin:0 auto;padding:22px 22px 30px}
+header,.bar,.modes,.controls,.row,.facts,nav,.speed{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,.controls{justify-content:space-between}
+h1{font:600 clamp(19px,2.3vw,27px)/1.4 "Yu Mincho",serif;margin:0;letter-spacing:.05em}
+small,footer,.speed{font-size:13px;color:var(--muted)}
+.kit{color:var(--rose);font:600 12px/1.4 Georgia,serif;letter-spacing:.18em;display:block;margin-bottom:5px}
+a{color:var(--rose);text-decoration-thickness:1px;text-underline-offset:4px}
+nav{font-size:14px;gap:16px}
+button,select{border:1px solid var(--border);color:var(--ink);background:var(--paper);line-height:1.5;font-family:inherit;font-size:14px;font-weight:600;min-height:36px;padding:6px 13px;border-radius:6px;cursor:pointer}
+button:hover,select:hover{background:#f5e8e3;border-color:#a56773}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+button[aria-pressed=true],#play{background:var(--rose);color:white;border-color:var(--rose)}
+button[aria-pressed=false]{background:transparent}
+.bar{margin:18px 0 10px;gap:12px}
+.row{gap:7px}
+[hidden]{display:none!important}
+section{border:1px solid var(--border);border-radius:10px;background:var(--paper);box-shadow:0 5px 20px #694a3110;overflow:hidden}
+video{display:block;aspect-ratio:16/9;width:100%;max-height:64vh;background:#f4f1eb;object-fit:contain;cursor:pointer}
+.panel{padding:9px 18px 14px;border-top:1px solid var(--border)}
+.track{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+input[type=range]{flex:1;min-width:70px;cursor:pointer;margin:0}
+output{font:600 14px Consolas,monospace;color:var(--rose);min-width:80px;text-align:right}
+#play{min-width:94px}label{cursor:pointer;display:flex;align-items:center;gap:4px;font-size:14px}
+p{margin:12px 0}
+#note{margin:0 0 16px;font-size:14px;color:var(--muted)}
+#note strong{color:var(--rose)}
+.facts{align-items:stretch;border-block:1px solid var(--border);padding:15px 0;margin:19px 0 11px;gap:18px}
+.facts div{flex:1 1 185px}
+.facts b{display:block;font:600 22px/1.35 Georgia,"Yu Mincho",serif;color:var(--rose)}
+footer{margin-top:20px}footer p{margin:5px 0}
+@media(max-width:690px){main{padding:14px 10px}button,select{padding:6px 10px;font-size:13px}.panel{padding:8px}.modes,.controls,.bar{gap:8px}.row{gap:5px}#note{font-size:13px}#play{min-width:84px}nav{gap:12px}video{max-height:none}.facts div{flex-basis:140px}.facts b{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><span class="kit">SCARLET ECHOES　 /　 R 632 – 633</span><h1>レティシア　強風の中の巻き髪</h1></div>
+<nav><a href="../../build_r632/studio.html">通常版</a><a href="../../build_r633/studio.html">歩き・走り試験版</a><a href="Review.md">制作記録</a></nav>
+</header>
+<div class="bar">
+<div class="modes"><button id="gust" aria-pressed="true">横風の反転</button><button id="compare" aria-pressed="false">前版と比較</button></div>
+<div class="row" id="directions" aria-label="風向" hidden><button>横風</button><button>追い風</button><button>向かい風</button><button>斜め後ろの風</button></div>
+<div class="row"><button id="walk" aria-pressed="true">歩き</button><button id="run" aria-pressed="false">走り</button></div>
+</div>
+<p id="note"></p>
+<section>
+<video id="movie" poster="Gust.jpg" muted playsinline preload="auto" aria-label="巻き髪と広袖の動き。クリックで再生と停止"></video>
+<div class="panel">
+<div class="track"><input id="seek" type="range" min="0" max="164" value="0" aria-label="動作内のコマ"><output id="counter" for="seek"></output></div>
+<div class="controls">
+<div class="row">
+<button id="play">再生</button><button id="prev" title="左矢印キー">前のコマ</button><button id="next" title="右矢印キー">次のコマ</button>
+</div>
+<div class="row" id="jump"></div>
+<div class="speed"><label><input type="checkbox" id="loop">区間ループ</label>
+<select id="speed" aria-label="再生速度"><option value="1">等速</option><option value="0.5">0.5 倍</option><option value="0.25">0.25 倍</option></select></div>
+</div>
+</div>
+</section>
+<p id="failure" hidden>動画を再生できません。下のリンクから映像ファイルを開けます。</p>
+<div class="facts">
+<div><small>コートと髪が交差したコマ</small><b>203 → 0 <small>／448</small></b></div>
+<div><small>風で新たに重なる毛先の三角形</small><b>625 → 233 <small>組／コマ</small></b></div>
+<div><small>毛先の弧長変化率の95%点</small><b>1.25 → 0.69 <small>%</small></b></div>
+</div>
+<small>風速 12 m/s、8方向で歩きと走りを比較。毛先は、無風の周期中に交差しなかった別々の房の組を集計しました。<a href="Diagonal.jpg">斜め前からの風で重なりが増えた例</a>もあります。コマ別の測定値　<a href="Contact.csv">8方向</a> ／ <a href="Gust.csv">横風の反転</a></small>
+<footer>
+<p><a href="Gust.mp4">風の反転を動画で開く</a>　 <a href="Compare.mp4">前版比較を動画で開く</a>　 30 fps　／　左右キーでコマ送り、スペースで再生・停止</p>
+<p>非商用の動作検証用。<a href="https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset">Bandai Namco Research Motiondataset-2</a> の歩きと走りを体格に合わせて調整し、ループ化。© 2022 Bandai Namco Research Inc.　<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+</footer>
+</main>
+<script>
+const by=id=>document.getElementById(id),v=by('movie'),seek=by('seek'),dirs=by('directions');
+const tips=[
+ '左斜め後ろから、襟足の四角い影と広袖の上を流れる巻き先を見比べられます。',
+ '右側面から、口元から胸へ垂れるもみあげの傾きと、背中に沿う髪の厚みを比べられます。',
+ '右側面から、襟足が肩に残り、腰の巻きが後ろへ離れる様子を見られます。',
+ '左斜め前から、リボンの前の巻きと反対側の袖にかかる細い房を確認できます。'
+];
+let comparison=false,direction=0,run=false,revision=0,ready=false;
+const total=()=>comparison?764:330;
+const head=()=>comparison?191*direction+(run?99:0):run?165:0;
+const count=()=>comparison?(run?23:33):165;
+const mod=(i,n)=>((i%n)+n)%n;
+const frame=()=>Math.min(total()-1,Math.floor(v.currentTime*30+.0001));
+const relative=()=>mod(frame()-head(),count());
+const focused=(el,x)=>el.setAttribute('aria-pressed',String(x));
+function display(){
+ focused(by('gust'),!comparison);focused(by('compare'),comparison);
+ focused(by('walk'),!run);focused(by('run'),run);
+ dirs.hidden=!comparison;
+ Array.from(dirs.children).forEach((b,i)=>focused(b,i===direction));
+ by('note').innerHTML=comparison?'<strong>左が r625、右が r633。</strong> '+tips[direction]:'<strong>左が斜め後ろ、右が斜め前。</strong> 本人の右から 12 m/s、続いて左から 12 m/s。風が止んだ後の巻き先まで同じ時刻で追えます。';
+ seek.max=count()-1;
+ const jump=by('jump');jump.replaceChildren();
+ const list=comparison?[[run?6:(direction===0?18:6),['襟足と袖','胸の巻き','背中の厚み','毛先と袖'][direction]]]:[[42,'右から'],[80,'反転中'],[114,'左から'],[164,'静穏']];
+ for(const [k,label] of list){const b=document.createElement('button');b.textContent=label;b.onclick=()=>go(k,false);jump.appendChild(b)}
+}
+function refresh(){
+ const f=relative();seek.value=f;
+ by('counter').textContent=String(f+1).padStart(3,'0')+' / '+count();
+ by('play').textContent=v.paused?'再生':'一時停止';
+}
+function play(){
+ v.playbackRate=Number(by('speed').value);
+ v.play().catch(e=>{if(e.name!=='AbortError'&&e.name!=='NotAllowedError')by('failure').hidden=false;refresh()});
+}
+function go(k,resume){
+ if(!ready)return;
+ if(!resume)v.pause();
+ v.currentTime=(head()+mod(k,count())+.05)/30;refresh();
+ if(resume)play();
+}
+function choose(c){
+ if(c===comparison&&ready)return;
+ const n=++revision;ready=false;v.pause();comparison=c;display();
+ const name=c?'Compare':'Gust';v.poster=c?'Side.jpg':'Gust.jpg';
+ v.onloadedmetadata=()=>{if(n!==revision)return;ready=true;go(0,true)};
+ v.src=name+'.mp4';
+}
+function toggle(){if(v.paused)play();else v.pause()}
+by('gust').onclick=()=>choose(false);by('compare').onclick=()=>choose(true);
+by('walk').onclick=()=>{run=false;display();go(0,!v.paused)};
+by('run').onclick=()=>{run=true;display();go(0,!v.paused)};
+Array.from(dirs.children).forEach((b,i)=>b.onclick=()=>{const k=relative();direction=i;display();go(k,!v.paused)});
+by('play').onclick=v.onclick=toggle;
+by('prev').onclick=()=>go(relative()-1,false);by('next').onclick=()=>go(relative()+1,false);
+seek.oninput=()=>go(Number(seek.value),false);
+by('speed').onchange=()=>v.playbackRate=Number(by('speed').value);
+by('loop').onchange=()=>go(relative(),!v.paused);
+v.onerror=()=>by('failure').hidden=false;
+v.onended=()=>{if(!by('loop').checked){direction=0;run=false;display()}go(0,true)};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT'].includes(e.target.tagName))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(relative()+(e.key==='ArrowLeft'?-1:1),false)}
+ if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
+});
+function tick(){
+ if(ready&&!v.seeking&&!v.paused){
+  const f=frame();
+  if(by('loop').checked){
+   if(f>=head()+count()||f<head())go(0,true);
+  }else{
+   const d=comparison?Math.floor(f/191):direction,r=comparison?f%191>=99:f>=165;
+   if(d!==direction||r!==run){direction=d;run=r;display()}
+  }
+ }
+ refresh();requestAnimationFrame(tick);
+}
+choose(false);tick();
+</script>
+</body>
+</html>
