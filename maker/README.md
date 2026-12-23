@@ -1,5 +1,7 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+[ユスティナの瞳と眼鏡　r670 と r673 の比較](reviews/r673/Review.html) ／ [視線とまばたき](reviews/r673/Gaze.mp4) ／ [試作メーカー r673](build_r673/studio.html) ／ [制作記録](reviews/r673/Review.md)　[設定画の左右の目](references/justina_eyes_v01/README.md)から別々に虹彩を写しました。眼鏡の有無、視線移動、街の近景を見比べられます。
+
 [ユスティナとエリスの頭頂と前髪　r667 と r670 の比較](reviews/r670/Review.html) ／ [360°回転動画](reviews/r670/Compare.mp4) ／ [試作メーカー r670](build_r670/studio.html) ／ [制作記録](reviews/r670/Review.md)　頭頂の丸みと前髪の切り口を正面・左右・背面から確認できます。エリスのアホ毛は元の形と位置を保ちました。
 
 [ユスティナの三つ編みとエリスの巻き髪　r664 と r667 の比較](reviews/r667/Review.html) ／ [360°回転動画](reviews/r667/Compare.mp4) ／ [試作メーカー r667](build_r667/studio.html) ／ [制作記録](reviews/r667/Review.md)　胸元と背面の毛先を同じ角度で見比べられます。房ごとの色分けと、アストラフォラのコート姿・制服姿も収録しました。

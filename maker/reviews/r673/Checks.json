@@ -1,0 +1,166 @@
+{
+  "Alvina.none": {
+    "meshes": 64,
+    "changed": []
+  },
+  "Alvina.academic_coat": {
+    "meshes": 68,
+    "changed": []
+  },
+  "Letizia.none": {
+    "meshes": 164,
+    "changed": []
+  },
+  "Letizia.academic_coat": {
+    "meshes": 168,
+    "changed": []
+  },
+  "Justina.none": {
+    "meshes": 158,
+    "changed": [
+      "eye_L_sclera",
+      "Iris.L",
+      "eye_L_iris_base",
+      "eye_L_iris_band0",
+      "eye_L_iris_band1",
+      "eye_L_iris_band2",
+      "eye_L_iris_band3",
+      "eye_L_iris_band4",
+      "eye_L_iris_band5",
+      "eye_L_iris_band6",
+      "eye_L_iris_band7",
+      "eye_L_iris_band8",
+      "eye_L_iris_band9",
+      "eye_L_iris_band10",
+      "eye_L_iris_band11",
+      "eye_L_iris_band12",
+      "eye_L_iris_band13",
+      "eye_L_iris_band14",
+      "eye_L_pupil",
+      "eye_L_iris_lowlight",
+      "eye_L_iris_bottom",
+      "eye_L_highlight_main",
+      "eye_L_highlight_small",
+      "eye_L_lash_upper",
+      "eye_R_sclera",
+      "Iris.R",
+      "eye_R_iris_base",
+      "eye_R_iris_band0",
+      "eye_R_iris_band1",
+      "eye_R_iris_band2",
+      "eye_R_iris_band3",
+      "eye_R_iris_band4",
+      "eye_R_iris_band5",
+      "eye_R_iris_band6",
+      "eye_R_iris_band7",
+      "eye_R_iris_band8",
+      "eye_R_iris_band9",
+      "eye_R_iris_band10",
+      "eye_R_iris_band11",
+      "eye_R_iris_band12",
+      "eye_R_iris_band13",
+      "eye_R_iris_band14",
+      "eye_R_pupil",
+      "eye_R_iris_lowlight",
+      "eye_R_iris_bottom",
+      "eye_R_highlight_main",
+      "eye_R_highlight_small",
+      "eye_R_lash_upper",
+      "extra.wire.Spectacles"
+    ],
+    "r670": {
+      "iris_over_spacing": 0.32669,
+      "frame_top_minus_lash_top_mm": 0.527
+    },
+    "current": {
+      "iris_over_spacing": 0.29538,
+      "frame_top_minus_lash_top_mm": 4.803
+    }
+  },
+  "Justina.academic_coat": {
+    "meshes": 162,
+    "changed": [
+      "eye_L_sclera",
+      "Iris.L",
+      "eye_L_iris_base",
+      "eye_L_iris_band0",
+      "eye_L_iris_band1",
+      "eye_L_iris_band2",
+      "eye_L_iris_band3",
+      "eye_L_iris_band4",
+      "eye_L_iris_band5",
+      "eye_L_iris_band6",
+      "eye_L_iris_band7",
+      "eye_L_iris_band8",
+      "eye_L_iris_band9",
+      "eye_L_iris_band10",
+      "eye_L_iris_band11",
+      "eye_L_iris_band12",
+      "eye_L_iris_band13",
+      "eye_L_iris_band14",
+      "eye_L_pupil",
+      "eye_L_iris_lowlight",
+      "eye_L_iris_bottom",
+      "eye_L_highlight_main",
+      "eye_L_highlight_small",
+      "eye_L_lash_upper",
+      "eye_R_sclera",
+      "Iris.R",
+      "eye_R_iris_base",
+      "eye_R_iris_band0",
+      "eye_R_iris_band1",
+      "eye_R_iris_band2",
+      "eye_R_iris_band3",
+      "eye_R_iris_band4",
+      "eye_R_iris_band5",
+      "eye_R_iris_band6",
+      "eye_R_iris_band7",
+      "eye_R_iris_band8",
+      "eye_R_iris_band9",
+      "eye_R_iris_band10",
+      "eye_R_iris_band11",
+      "eye_R_iris_band12",
+      "eye_R_iris_band13",
+      "eye_R_iris_band14",
+      "eye_R_pupil",
+      "eye_R_iris_lowlight",
+      "eye_R_iris_bottom",
+      "eye_R_highlight_main",
+      "eye_R_highlight_small",
+      "eye_R_lash_upper",
+      "extra.wire.Spectacles"
+    ],
+    "r670": {
+      "iris_over_spacing": 0.32669,
+      "frame_top_minus_lash_top_mm": 0.527
+    },
+    "current": {
+      "iris_over_spacing": 0.29538,
+      "frame_top_minus_lash_top_mm": 4.803
+    }
+  },
+  "Eris.none": {
+    "meshes": 208,
+    "changed": []
+  },
+  "Eris.academic_coat": {
+    "meshes": 212,
+    "changed": []
+  },
+  "Resident.none": {
+    "meshes": 90,
+    "changed": []
+  },
+  "Resident.academic_coat": {
+    "meshes": 94,
+    "changed": []
+  },
+  "Student01.none": {
+    "meshes": 90,
+    "changed": []
+  },
+  "Student01.academic_coat": {
+    "meshes": 94,
+    "changed": []
+  }
+}
