@@ -1,0 +1,46 @@
+{
+  "schema": "scarlet-shot/1",
+  "shop": "bakery",
+  "width": 2240,
+  "spp": 64,
+  "count": 1,
+  "dusk": 0.16,
+  "time": 0,
+  "camera": {
+    "eye": [
+      1.61,
+      1.19,
+      -3.55
+    ],
+    "look": [
+      1.63,
+      1.028,
+      -0.2
+    ],
+    "fov": 26.6
+  },
+  "actors": [
+    {
+      "id": "Justina",
+      "pose": 1,
+      "coat": false,
+      "offset": [
+        1.21,
+        0,
+        -0.22
+      ],
+      "yaw": 136
+    },
+    {
+      "id": "Eris",
+      "pose": 1,
+      "coat": false,
+      "offset": [
+        2.04,
+        0,
+        -0.17
+      ],
+      "yaw": 19
+    }
+  ]
+}
