@@ -57,4 +57,8 @@
 - [眼の断面図（@opg_092）](https://x.com/opg_092/status/2134201242331320758)を参考に白目、虹彩、影、反射を分離した。[r528 の制作記録](reviews/r528/Review.md) ／ [視線の実装](../../../../../tools/ScarletRenderer/avatar/gaze.js)。
 - [補正シェイプの解説と手の資料](../../../../../tools/ScarletRenderer/avatar/README.md#曲げ角に応じた補正)には Maya、Unreal Engine の姿勢連動の例や、[MediBang の解説](https://medibangpaint.com/use/2021/03/how-to-draw-a-hand-intermediate/)を記載。実装は [関節補正](../../../../../tools/ScarletRenderer/avatar/flexion.py) と [手のひらの造形](../../../../../tools/ScarletRenderer/avatar/palm.py)。
 
+## 人物造形の診断手法
+
+- [CheshireMew / character-3d 版 813a807](https://github.com/CheshireMew/character-3d/tree/813a80704e53eeee357b958430b74af26f24ea2d)（[MPL-2.0](https://github.com/CheshireMew/character-3d/blob/813a80704e53eeee357b958430b74af26f24ea2d/LICENSE)）。設定画の基準点、毛束の隙間、ひだの断面、画面の一点から重なりを調べる考え方を[採用理由と試作項目](../../../../../.agents/skills/scarletechoes-character-review/references/methods.md)に整理した。外部コード・素材の取り込みはない。独自に作成した[画素照会](../../../../../.agents/skills/scarletechoes-character-review/references/visibility.md)を、造形済みの r664 と [r662 の近景](reviews/r662/Portrait.png)で検証し、三つ編みや巻き髪と衣装の前後関係を確認した。
+
 **追記用の項目**　原典の URL・版 ／ 参考にした手法と採用状況 ／ 取り込んだコード・素材 ／ 著者・利用条件 ／ 実装ファイル・導入版 ／ 検証記録。
