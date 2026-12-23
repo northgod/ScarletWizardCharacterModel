@@ -1,5 +1,7 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+[ユスティナとエリスの頭頂と前髪　r667 と r670 の比較](reviews/r670/Review.html) ／ [360°回転動画](reviews/r670/Compare.mp4) ／ [試作メーカー r670](build_r670/studio.html) ／ [制作記録](reviews/r670/Review.md)　頭頂の丸みと前髪の切り口を正面・左右・背面から確認できます。エリスのアホ毛は元の形と位置を保ちました。
+
 [ユスティナの三つ編みとエリスの巻き髪　r664 と r667 の比較](reviews/r667/Review.html) ／ [360°回転動画](reviews/r667/Compare.mp4) ／ [試作メーカー r667](build_r667/studio.html) ／ [制作記録](reviews/r667/Review.md)　胸元と背面の毛先を同じ角度で見比べられます。房ごとの色分けと、アストラフォラのコート姿・制服姿も収録しました。
 
 [ユスティナとエリスの顔と髪　r653 と r662 の比較](reviews/r662/Review.html) ／ [二人の360°回転](reviews/r662/Turntable.mp4) ／ [メーカー r664](build_r664/studio.html) ／ [制作記録](reviews/r662/Review.md)　制服とコートで三つ編みや巻き髪を確認できます。r664 は同じ造形でコートの補正を装着中の房に限定した試作です。

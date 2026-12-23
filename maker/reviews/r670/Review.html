@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>頭頂の丸みと前髪の毛先　ユスティナとエリス　r667 / r670</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f2;color:#222941;font:15px/1.6 "Yu Gothic UI","Meiryo",sans-serif}main{width:min(1380px,96%);margin:auto;padding:1.2em 0 2em}
+header,nav,.tools,.choice,footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header,.tools,footer{justify-content:space-between}
+h1{font:600 clamp(20px,2vw,30px) "Yu Mincho",serif;letter-spacing:.06em;margin:.1em 0 .35em}a{color:#335681;text-underline-offset:4px}header nav{gap:18px}
+button{font:inherit;cursor:pointer;border:1px solid #d0cfda;background:#fff;color:#262e45;padding:.36em .9em;border-radius:5px}
+button[aria-pressed=true]{background:#283454;color:#fff;border-color:#283454}button:hover{border-color:#425283}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #bf6a2a;outline-offset:2px}
+#parts{border-top:1px solid #d8d7d5;margin-top:.6em;padding-top:1em}#angles{margin:.75em 0}#angles button{font-size:14px;padding:.24em .68em}
+.tools{margin-bottom:.6em}.tools button{padding:.24em .7em;font-size:14px}.tools a{text-decoration:none}
+.stage{display:flex;position:relative;gap:3px;margin:0;background:#ebe8e5;overflow:hidden;border-radius:6px;--slide:50%}
+.stage img{display:block;min-width:0;object-fit:contain;width:calc(50% - 1.5px);height:min(59vh,47vw);user-select:none;-webkit-user-drag:none}
+.wide img{height:min(55vh,27vw)}
+.split img{width:100%;height:min(70vh,94vw)}.wide.split img{height:min(72vh,54vw)}
+.split img:nth-child(2){position:absolute;inset:0;clip-path:inset(0 0 0 var(--slide))}
+.split:after{content:"";position:absolute;top:0;bottom:0;left:var(--slide);border-left:2px solid #fefefe;box-shadow:0 0 3px #15203f80;pointer-events:none}
+#slider{position:absolute;inset:0;height:100%;width:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.stage:focus-within{outline:3px solid #bf6a2a}#knob{display:none}.split #knob{display:block;position:absolute;pointer-events:none;left:var(--slide);top:50%;transform:translate(-50%,-50%);background:#29324ced;color:white;padding:5px 8px;border-radius:6px}
+#caption{font-size:16px;line-height:1.8;margin:.8em 0 .3em;max-width:68em}footer{font-size:13px;color:#535978;margin-top:1em;border-top:1px solid #d8d7d5;padding-top:1em}
+video{width:100%;max-height:77vh;background:#22283c;display:block;margin:.8em auto}details{margin-top:1em}summary{cursor:pointer;font-weight:600}
+@media(max-width:740px){main{width:96%}body{font-size:13px}#caption{font-size:14px}button{padding:.3em .62em}#angles button{font-size:13px}#parts{gap:4px}.tools{gap:4px}footer{font-size:12px}}
+</style>
+<main>
+<header><h1>頭頂の丸みと前髪の毛先</h1><nav><a href="Compare.mp4">360° 比較動画</a><a href="../../build_r670/studio.html">メーカーを開く</a><a href="Review.md">制作記録</a></nav></header>
+<nav id="parts" aria-label="比較する部位"></nav>
+<nav id="angles" aria-label="画角"></nav>
+<div class="tools"><a id="old" target="_blank" rel="noopener">左　r667　現行 ↗</a>
+<div class="choice"><button id="pair">並べる</button><button id="split">重ねる</button></div>
+<a id="latest" target="_blank" rel="noopener">右　r670　試作 ↗</a></div>
+<figure class="stage" id="stage"><img id="before" alt="現行"><img id="after" alt="試作"><input type="range" min="0" max="100" aria-label="新旧の境界" id="slider" value="50" hidden><span id="knob">↔</span></figure>
+<p id="caption" aria-live="polite"></p>
+<details><summary>同じ角度で一周する　16秒</summary><video preload="none" controls loop muted playsinline src="Compare.mp4"></video></details>
+<footer><span>← → で画角を移動。重ねた画像は左右にドラッグできます。版名を押すと原寸で開きます。</span><a href="Study.json">ガイドと照合データ</a></footer>
+</main>
+<script>
+const sets=[
+ ['ユスティナ',[
+ ['JustinaFront','正面','頭頂の分け目からこめかみにかけての丸みを比べます。素体の頭頂から髪の最高点までの高さは 31.4 mm から 16.5 mm に変わりました。'],
+ ['JustinaCut','毛先','眉の上で切り揃えた中央の二房と、左右の眉尻へ抜ける細い毛先を見比べてください。'],
+ ['JustinaTurn','毛先・斜め','眼鏡の上の空きと、手前の細い房が中央の切り口と重なる位置に注目してください。'],
+ ['JustinaRight','右斜め','こめかみの房を少し厚くして、頬に沿う長い房につなげました。'],
+ ['JustinaLeft','左斜め','鼻筋を基準に、中央の切り口から目尻までの長さの違いを追えます。'],
+ ['JustinaProfile','右側面','額側から上の丸みと、耳の上で後ろ髪が合流する曲線を見比べます。'],
+ ['JustinaOther','左側面','こめかみで前髪の奥に肌が見えていた細い隙間を確認できます。'],
+ ['JustinaRear','斜め後ろ','後頭部を回って三つ編みにつながる流れは維持しました。'],
+ ['JustinaBack','背面','分け目から左右へ落ちるカーブを見比べます。'],
+ ['JustinaCoat','コート','コート姿で眼鏡、前髪、右肩の三つ編みを一緒に確認できます。']]],
+ ['エリス',[
+ ['ErisFront','正面','アホ毛の形と位置は同じです。アホ毛を除くと、素体の頭頂から髪の最高点までの高さは 31.4 mm から 20.3 mm に変わりました。'],
+ ['ErisCut','毛先','鼻筋から頬へ向かうにつれて、左目を隠す房が順に長くなります。細い房の先と頬の間に残る空きを見比べてください。'],
+ ['ErisTurn','毛先・斜め','根元が上の房から出るところと、頬の内側へ返る毛先を追えます。'],
+ ['ErisRight','右斜め','開いた右目と眉の形はそのままに、こめかみの細い隙間を整えました。'],
+ ['ErisLeft','左斜め','片目を覆う大きな房の流れと、頬の前で奥行きの違う毛先が重なる様子を確認できます。'],
+ ['ErisProfile','右側面','前髪の丸みと、アホ毛の根元のつながりが見える向きです。'],
+ ['ErisOther','左側面','前髪が額から離れて頬に沿うカーブに注目してください。'],
+ ['ErisRear','斜め後ろ','巻き髪の根元が頭の丸みに沿い、肩へ流れていきます。'],
+ ['ErisBack','背面','頭頂から長い後ろ髪へのつながりを確認できます。'],
+ ['ErisCoat','コート','胸元の巻き髪やフードに対して頭がどのくらいの大きさに見えるかを比べます。']]],
+ ['アストラフォラ',[
+ ['City','パン屋前・近景','人物レンダラーでコート姿の二人を同じカメラと光で描画しました。重ね表示で、目元とアホ毛を目印に頭頂の変化を確認できます。']]]];
+const $=id=>document.getElementById(id);
+let group=0, view=0, split=matchMedia('(max-width:740px)').matches;
+function buttons(host,labels,fn){
+ host.replaceChildren(...labels.map((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(i);return b}));
+}
+function pressed(host,idx){Array.from(host.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===idx))}
+function choose(i,j=0){
+ group=i; buttons($('angles'),sets[i][1].map(v=>v[1]),show);pressed($('parts'),i);show(j);
+}
+function show(j){
+ view=j;pressed($('angles'),view);
+ const [id,label,help]=sets[group][1][j];
+ const before='r667/'+id+'.png', after='r670/'+id+'.png';
+ $('before').src=$('old').href=before;$('after').src=$('latest').href=after;
+ $('before').alt=label+' r667';$('after').alt=label+' r670';
+ $('caption').textContent=help;
+ $('stage').classList.toggle('wide',id==='City');
+ history.replaceState(null,'','#'+id);
+}
+function toggle(mode){
+ split=mode;$('stage').classList.toggle('split',mode);$('slider').hidden=!mode;
+ $('pair').setAttribute('aria-pressed',!mode);$('split').setAttribute('aria-pressed',mode);
+}
+$('pair').onclick=()=>toggle(false);$('split').onclick=()=>toggle(true);
+$('slider').oninput=e=>$('stage').style.setProperty('--slide',e.target.value+'%');
+document.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key)||['INPUT','VIDEO'].includes(e.target.tagName))return;
+ const n=sets[group][1].length;show((view+(e.key==='ArrowLeft'?-1:1)+n)%n)
+});
+buttons($('parts'),sets.map(v=>v[0]),i=>choose(i));
+sets.forEach((s,i)=>s[1].forEach((v,j)=>{if(location.hash==='#'+v[0]){group=i;view=j}}));
+choose(group,view);toggle(split);
+</script>
+</html>
