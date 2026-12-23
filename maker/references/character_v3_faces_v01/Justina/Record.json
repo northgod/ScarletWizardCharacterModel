@@ -1,0 +1,102 @@
+{
+  "name": "Justina",
+  "sheet": "justina_sheet.png",
+  "sheet_sha256": "C9B21F646E6DBB7D1751B033D0E75AD1939CFD08CB30695C73B82002AF6BF9F5",
+  "portrait_xywh": [
+    2440,
+    0,
+    1320,
+    1320
+  ],
+  "facs": "justina_facs.png",
+  "facs_sha256": "8CCF6CDB445BE4A81E47EAF66E5626A6F358F2AE808C35B7DBE483D77E4F7866",
+  "au_xy": {
+    "AU12": [
+      772,
+      506
+    ],
+    "AU4": [
+      772,
+      74
+    ],
+    "AU15": [
+      1894,
+      506
+    ],
+    "AU6": [
+      1518,
+      74
+    ]
+  },
+  "tile_size": 344,
+  "order": [
+    "AU12",
+    "AU4",
+    "AU15",
+    "AU6"
+  ],
+  "inputs": [
+    {
+      "index": 1,
+      "role": "portrait",
+      "source": "Portrait.png",
+      "source_sha256": "03bcb9968f7c3bcb24e54817b84e72ef92048b2b5cd0a869b43d6528ca64aed3",
+      "source_size": [
+        1320,
+        1320
+      ],
+      "sent_size": [
+        1320,
+        1320
+      ],
+      "sent_bytes": 1549930,
+      "sent_sha256": "a82fd7e0a31a6d65b4230567c891b86341b18af55147fb2fa96c52f22aa59a0e"
+    },
+    {
+      "index": 2,
+      "role": "original_expressions",
+      "source": "Closed.png",
+      "source_sha256": "ce469e0f0fe7e5bfd45ab608c67d63c37376a833075ecb1d3d8a155dda3ec968",
+      "source_size": [
+        688,
+        688
+      ],
+      "sent_size": [
+        688,
+        688
+      ],
+      "sent_bytes": 710597,
+      "sent_sha256": "e6dc7775b8b47102dc71898b3b065435c73e791ca9589e61c937a5a854a46cda"
+    }
+  ],
+  "response": {
+    "endpoint": "images/edits",
+    "model": "gpt-image-2.6-sunburst",
+    "quality": "high",
+    "size_requested": "2048x2048",
+    "size_actual": [
+      2048,
+      2048
+    ],
+    "request_id": "req_a1a4f606455a4bcb8e40f48fa993ea67",
+    "created": 1798036148,
+    "usage": {
+      "input_tokens": 3133,
+      "input_tokens_details": {
+        "image_tokens": 2545,
+        "text_tokens": 588
+      },
+      "output_tokens": 3568,
+      "output_tokens_details": {
+        "image_tokens": 3568,
+        "text_tokens": 0
+      },
+      "total_tokens": 6701
+    },
+    "seconds": 54.2,
+    "bytes": 4881199,
+    "output_sha256": "e88deeff05ad7392556fc4d6340018cd07ad79eda79d08d48f531de1bf9929cd",
+    "reference_count": 2,
+    "prompt_sha256": "e0f2c92a803be7b5e0f3eb74f10f2c9a03f73956072d431e6de83edf5320e152"
+  }
+}

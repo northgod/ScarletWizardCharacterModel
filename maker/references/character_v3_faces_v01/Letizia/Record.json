@@ -1,0 +1,102 @@
+{
+  "name": "Letizia",
+  "sheet": "letizia_sheet.png",
+  "sheet_sha256": "ADBA1AD9D731AB6835014726651F65E8A37CE08AE41F43728F1AF864E101D0D4",
+  "portrait_xywh": [
+    2400,
+    0,
+    1328,
+    1328
+  ],
+  "facs": "letizia_facs.png",
+  "facs_sha256": "7F46B3EB8CD97D0648368BE0D63C8CDEB487005D18BF10B25478667B81676643",
+  "au_xy": {
+    "AU12": [
+      849,
+      502
+    ],
+    "AU4": [
+      849,
+      56
+    ],
+    "AU15": [
+      2095,
+      502
+    ],
+    "AU6": [
+      1680,
+      56
+    ]
+  },
+  "tile_size": 378,
+  "order": [
+    "AU12",
+    "AU4",
+    "AU15",
+    "AU6"
+  ],
+  "inputs": [
+    {
+      "index": 1,
+      "role": "portrait",
+      "source": "Portrait.png",
+      "source_sha256": "677290789f00950d80feb24aa43f44c129cf53c48f005947fc2a1e29a2704398",
+      "source_size": [
+        1328,
+        1328
+      ],
+      "sent_size": [
+        1328,
+        1328
+      ],
+      "sent_bytes": 1408597,
+      "sent_sha256": "b63c9c6fdfd5e98b81b3433a95ae7b50618e87ceb2c3626d9a0d1b148407c5bb"
+    },
+    {
+      "index": 2,
+      "role": "original_expressions",
+      "source": "Closed.png",
+      "source_sha256": "82b721d99cdbee37329691dcaad1ff92a313a2c08ec795fa2c42f901670c35fb",
+      "source_size": [
+        756,
+        756
+      ],
+      "sent_size": [
+        756,
+        756
+      ],
+      "sent_bytes": 868067,
+      "sent_sha256": "3c687562420b409e3d7ff81a617a768f793bbac5138728265b91145de8f2ff43"
+    }
+  ],
+  "response": {
+    "endpoint": "images/edits",
+    "model": "gpt-image-2.6-sunburst",
+    "quality": "high",
+    "size_requested": "2048x2048",
+    "size_actual": [
+      2048,
+      2048
+    ],
+    "request_id": "req_dfa92af615634210a85ab99a64dd95bc",
+    "created": 1798036206,
+    "usage": {
+      "input_tokens": 3121,
+      "input_tokens_details": {
+        "image_tokens": 2545,
+        "text_tokens": 576
+      },
+      "output_tokens": 3568,
+      "output_tokens_details": {
+        "image_tokens": 3568,
+        "text_tokens": 0
+      },
+      "total_tokens": 6689
+    },
+    "seconds": 53.7,
+    "bytes": 5017022,
+    "output_sha256": "b18cea8497474ee730c4ff689c0086f8952454f79916561f71030e4191290423",
+    "reference_count": 2,
+    "prompt_sha256": "f25500bf2ccb0c5a61a3833fbd23ee49c7f735818b7a6febcf3c0fe39d9fb258"
+  }
+}

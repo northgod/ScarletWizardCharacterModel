@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>緋色の魔法遣い　四人の表情｜character.v3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5f0;color:#292d39;font:15px/1.68 "Yu Gothic UI","Meiryo",sans-serif}
+header{background:#25283a;color:#faf7f3;border-bottom:3px solid #b18063}
+header>div,main{max-width:1320px;margin:auto;padding:20px clamp(12px,3vw,42px)}
+header>div,.line,nav,.row,.choices,footer,.links{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header>div,.line{justify-content:space-between}h1,h2{font:600 27px/1.4 "Yu Mincho","MS Mincho",serif;margin:0;letter-spacing:.08em}h2{font-size:22px}
+b.brand{display:block;color:#e2bd95;letter-spacing:.18em;font:small-caps 14px Georgia;margin-bottom:4px}a{color:#855138;text-decoration-thickness:1px;text-underline-offset:.25em}header a{color:#fff}
+nav{gap:12px 24px}p{margin:10px 0;color:#555969}.row{gap:8px;flex-wrap:nowrap}.choices{gap:1px;padding:3px;border:1px solid #ddd8d1;background:#eae6df;border-radius:9px}button{font:600 14px "Yu Gothic UI",sans-serif;border:none;color:#35364a;background:transparent;border-radius:6px;padding:8px 14px;cursor:pointer}
+#mood button{font:600 18px "Yu Mincho",serif;padding:6px 16px}button[aria-pressed=true]{background:#833d48;color:white}button:hover:not([aria-pressed=true]){background:#fff}a:focus-visible,button:focus-visible{outline:3px solid #d99b39}
+#cards,.pair,.city{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.pair{gap:10px}.city{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+article{background:white;padding:16px;border-radius:12px;border:1px solid #e3dfd6;box-shadow:0 4px 10px #15133c06}
+.line small{font:italic 17px Georgia;color:#806453}figure{margin:0}figcaption{text-align:center;font-size:14px;font-weight:600;padding:7px 0;color:#4d4c5d}
+.tile{display:block;position:relative;aspect-ratio:1;overflow:hidden;border-radius:6px;background:#faf9f5;box-shadow:inset 0 0 0 1px #4238490b}.tile img{position:absolute;display:block;max-width:none}
+.links{gap:13px;font-size:14px;margin-top:10px}.links a:last-child{margin-left:auto}
+section{margin-top:24px}.city img,video{display:block;width:100%;border-radius:7px}.city img{margin-top:12px}video{max-width:780px;margin:12px auto 0;background:#292d39}footer{padding:20px 0}
+@media(max-width:850px){#cards{grid-template-columns:1fr}.city{grid-template-columns:1fr 1fr}nav{gap:7px}h1{font-size:23px}.line small{font-size:15px}}
+@media(max-width:480px){b.brand{font-size:min(3.2vw,13px);letter-spacing:.09em}h1{font-size:min(5.25vw,22px);letter-spacing:.04em}button{padding:7px 10px}article{padding:10px}.links{gap:9px;font-size:12px}figcaption{font-size:12px}.pair{gap:5px}}
+</style>
+<header><div><div><b class="brand">Scarlet Echoes　 /　 Character.v3　 ·　 691</b><h1>緋色の魔法遣い　四人の喜怒哀楽</h1></div>
+<div class="links"><a href="#motion">開閉の試演</a><a href="Review.md">制作記録</a><a href="../../build_r691/studio.html">メーカーを開く</a></div></div></header>
+<main>
+<nav aria-label="表情を比較する">
+<div class="row">表情<div id="mood" class="choices"><button>喜</button><button>怒</button><button>哀</button><button>楽</button></div></div>
+<div class="row">口<div id="jaw" class="choices"><button>閉口</button><button>途中</button><button>全開</button></div></div>
+<div class="row">角度<div id="view" class="choices"><button>−55°</button><button>正面</button><button>＋55°</button></div></div>
+<div class="row">比較<div id="mode" class="choices"><button>イラスト</button><button>前版</button></div></div>
+</nav>
+<p id="info" aria-live="polite"></p><div id="cards"></div>
+<section id="motion"><h2>表情を作ってから声を出す</h2>
+<p>上段はユスティナとレティシア、下段はエリスとアルヴィナです。喜・怒・哀・楽をひとつずつ、口を閉じた状態から発声まで無音で再生します。</p>
+<video controls muted loop playsinline preload="metadata" src="Expressions.mp4"></video></section>
+<section><h2>アストラフォラでの表情</h2><div class="city"></div></section>
+<footer><a href="OpenToModel.png">開口差分とモデルの一覧</a> <a href="ClosedToModel.png">元の表情とモデルの一覧</a> <a href="Review.md">記録と操作方法</a></footer>
+</main>
+<script>
+const names=['Justina','Letizia','Eris','Alvina'],ja=['ユスティナ','レティシア','エリス','アルヴィナ'];
+const moods=['喜','怒','哀','楽'],aus=['AU12','AU4','AU15','AU6'],opens=['閉口','途中','全開'],views=['R','Front','L'];
+const el=id=>document.getElementById(id),ref=id=>'../../references/character_v3_faces_v01/'+id+'/';
+const state={mood:0,jaw:2,view:1,mode:0};
+function tile(url,row,col,count,caption){
+ return '<figure><figcaption>'+caption+'</figcaption><a class="tile" href="'+url+'"><img alt="'+moods[state.mood]+'　'+caption+'" style="width:'+100*count+'%;top:'+(-100*row)+'%;left:'+(-100*col)+'%" src="'+url+'"></a></figure>';
+}
+function update(){
+ const {mood:k,jaw:a,view:v,mode:b}=state, left=a===0?0:1;
+ for(const id in state)el(id).querySelectorAll("button").forEach((bt,i)=>bt.setAttribute('aria-pressed',i===state[id]));
+ el("info").textContent=moods[k]+'　'+aus[k]+'　'+(b?'左は前版の正面です。':a?'左は原画をもとに GPT Image 2.6 で口を開いた差分です。':'左は character.v3 の表情シートから切り出した原画です。')+(a===1?' 右のモデルは「あ」が50％です。':'')+' 画像を押すと一覧を開きます。';
+ el('cards').innerHTML=names.map((id,i)=>{
+  const f=ref(id);
+  const a1=b?tile(id+'Before.webp',k,left,2,'r686　'+opens[left*2]):tile(f+(a?'Open':'Closed')+'.png',Math.floor(k/2),k%2,2,a?'開口差分　GPT Image 2.6':'原画　'+aus[k]);
+  const a2=tile(id+views[v]+'.webp',k,a,3,'3D　'+opens[a]+'　'+['−55°','正面','＋55°'][v]);
+  return '<article><div class="line"><h2>'+ja[i]+'</h2><small>'+id+'</small></div><div class="pair">'+a1+a2+'</div><div class="links"><a href="'+f+'Portrait.png">顔アップ</a><a href="'+f+'Closed.png">表情原画</a><a href="'+f+'Open.png">開口差分</a><a href="../../../'+id.toLowerCase()+'/face_sheet_r'+(692+i)+'/avatar.blend">Blender ↗</a></div></article>';
+ }).join('');
+}
+for(const id in state)el(id).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{state[id]=i;update()});
+document.querySelector('.city').innerHTML=names.map((id,i)=>'<figure><a href="city/'+id+'.png"><img src="city/'+id+'.png" alt="'+ja[i]+'"></a><figcaption>'+ja[i]+'　'+['怒','楽','哀','喜'][i]+'</figcaption></figure>').join('');
+update();
+</script>
+</html>

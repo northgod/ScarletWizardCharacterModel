@@ -1,0 +1,14 @@
+{
+  "run": "avatar_r694",
+  "schema": "scarlet-avatar/1",
+  "outputs": {
+    "recipe.json": "84132f8bb0aa19e76a8f3d79963e31dfe1aee61d164d3d75e3c7ffa245c8149c",
+    "avatar.blend": "100bcac059a9c54811d55c9a469b236a6cdd431774eb6ce2d868cfcc074d7cd2",
+    "verified.json": "1874c5c2819e40bec91b4d35befe157c83cb0aca98914dc9b67c7450d3466155"
+  },
+  "kind": "character",
+  "kit": "avatar_r691",
+  "character": "Eris",
+  "iris_from": null,
+  "template": "anime-v002.rig-v009.b9472ac13f1a"
+}

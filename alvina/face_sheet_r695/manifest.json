@@ -1,0 +1,14 @@
+{
+  "run": "avatar_r695",
+  "schema": "scarlet-avatar/1",
+  "outputs": {
+    "recipe.json": "f7eab2f7854e3a94ce8fcd6e89624664b0d141f8f0632f8ad50e98f71478ff3d",
+    "avatar.blend": "1044b3d996dab5c2fd40b6d8393957c98df63e044b89143167a67da37a639117",
+    "verified.json": "eb343df739a39bf9aba2baac677d6e586a6a35397d964fcf298b298f956cbee7"
+  },
+  "kind": "character",
+  "kit": "avatar_r691",
+  "character": "Alvina",
+  "iris_from": "avatar_r691",
+  "template": "anime-v002.rig-v009.b9472ac13f1a"
+}

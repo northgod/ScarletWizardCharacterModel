@@ -1,8 +1,16 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+## 四人の表情と発声　r691
+
+[原画・開口差分と3Dを比較](reviews/r691/Review.html) ／ [4人同時の開閉試演](reviews/r691/Expressions.mp4) ／ [メーカー r691](build_r691/studio.html) ／ [Blender 4人分と検証](reviews/r691/Review.md)
+
+`character.v3` の顔アップと表情シートを使いました。閉口は元絵の切り出し、開口は GPT Image 2.6 の差分です。比較画面では「喜・怒・哀・楽」「閉口・途中・全開」「左右55°・正面」を切り替えられます。メーカーでは「顔」から「表情・口パクの試着」を開きます。
+
+## 過去の試作
+
 [三人の喜怒哀楽　イラストと3Dの比較](reviews/r686/Review.html) ／ [14秒の開閉試演](reviews/r686/Expressions.mp4) ／ [メーカー r686](build_r686/studio.html) ／ [Blender 3人分と検証](reviews/r686/Review.md)
 
-ユスティナ、レティシア、エリスを選び、「顔」の「表情・口パクの試着」で喜怒哀楽を選択します。「閉口」「半開」「全開」で同じ表情のまま発声の途中を確認できます。原画は [ユスティナ](references/expressions_v01/Justina/Sheet.png) ／ [レティシア](references/expressions_v01/Letizia/Sheet.png) ／ [エリス](references/expressions_v01/Eris/Sheet.png) の各8点です。
+r686では独自に描いた試作図を用いました。[ユスティナ](references/expressions_v01/Justina/Sheet.png) ／ [レティシア](references/expressions_v01/Letizia/Sheet.png) ／ [エリス](references/expressions_v01/Eris/Sheet.png) の各8点です。
 
 [ユスティナの表情　r673 と r681 の比較](reviews/r681/Review.html) ／ [15秒の演技](reviews/r681/Acting.mp4) ／ [試作メーカー r681](build_r681/studio.html) ／ [Blender r682](../justina/face_acting_r682/avatar.blend) ／ [制作記録](reviews/r681/Review.md)　平静、皮肉な笑み、心からの笑顔、ぷんぷんを顔のパネルから試せます。アストラフォラの近景でも比較できます。
 
