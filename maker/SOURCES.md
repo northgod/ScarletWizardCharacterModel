@@ -59,6 +59,8 @@
 
 ## 人物造形の診断手法
 
+- [Mankyu さん（@manaimovie）の音声付き制作解説](https://x.com/manaimovie/status/2132791365281120381)を参照。全身正面の物差し、顔と全身の各24コマ、顎へ向かう断面の中点、一房ずつ芯と断面を見せる順序を[計測と検算の手順](../../../../../tools/ScarletRenderer/avatar/TURNTABLE_STUDY.md)に取り込んだ。[4人の計測表](reviews/turntable_v01/Study.html)は当プロジェクトの全身回転映像と r691 から作成。候補の選定、検算用の視点分割、花飾りの位置推定は独自実装。投稿者の映像やコードは収録していない。
+
 - [CheshireMew / character-3d 版 813a807](https://github.com/CheshireMew/character-3d/tree/813a80704e53eeee357b958430b74af26f24ea2d)（[MPL-2.0](https://github.com/CheshireMew/character-3d/blob/813a80704e53eeee357b958430b74af26f24ea2d/LICENSE)）。設定画の基準点、毛束の隙間、ひだの断面、画面の一点から重なりを調べる考え方を[採用理由と試作項目](../../../../../.agents/skills/scarletechoes-character-review/references/methods.md)に整理した。外部コード・素材の取り込みはない。独自に作成した[画素照会](../../../../../.agents/skills/scarletechoes-character-review/references/visibility.md)を、造形済みの r664 と [r662 の近景](reviews/r662/Portrait.png)で検証し、三つ編みや巻き髪と衣装の前後関係を確認した。
 
 **追記用の項目**　原典の URL・版 ／ 参考にした手法と採用状況 ／ 取り込んだコード・素材 ／ 著者・利用条件 ／ 実装ファイル・導入版 ／ 検証記録。

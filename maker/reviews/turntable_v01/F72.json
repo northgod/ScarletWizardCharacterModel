@@ -1,0 +1,37 @@
+{
+  "schema": "scarlet-shot/1",
+  "shop": "bakery",
+  "width": 1440,
+  "spp": 28,
+  "count": 1,
+  "dusk": 0.16,
+  "time": 0,
+  "camera": {
+    "eye": [
+      1.283,
+      1.115,
+      -4.48
+    ],
+    "look": [
+      1.283,
+      1.115,
+      -0.17
+    ],
+    "fov": 12.4
+  },
+  "actors": [
+    {
+      "id": "Letizia",
+      "pose": 4,
+      "coat": false,
+      "offset": [
+        1.283,
+        0,
+        -0.17
+      ],
+      "yaw": 285.65999999999997,
+      "expression": {},
+      "physics": false
+    }
+  ]
+}

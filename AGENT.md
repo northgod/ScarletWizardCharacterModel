@@ -55,6 +55,7 @@ ScarletEchoes/                                      親Gitのルート
 
 | 対象 | 比較資料 | 着眼点 |
 | --- | --- | --- |
+| 回転資料・顔・一房の断面 | [4人の計測表](maker/reviews/turntable_v01/Study.html) ／ [巻き髪の4方向](maker/reviews/turntable_v01/Letizia.png) ／ [測り方と検算](../../../../tools/ScarletRenderer/avatar/TURNTABLE_STUDY.md) | 白のコマで下地を決め、緑の斜めで確かめる。頭部の前後端とレティシアの一房の幅・厚みを追う |
 | 体型・姿勢 | [4人の輪郭 r515](maker/reviews/r515/Form.html) | 同じ視点と姿勢で比較し、素体の形、体型設定、関節の補正を切り分ける |
 | 歩走と接地 | [全身重心と左右の荷重 r636](maker/reviews/r636/Review.html) ／ [測定条件](maker/reviews/r636/Review.md) | 左着地から50 ms後と滞空中を比較する。重心高は補正後の姿勢、荷重は目標軌道から得た推定値 |
 | アルヴィナの顔 | [視線と目尻 r535](maker/reviews/r535/Review.md) ／ [口の開閉 r552](maker/reviews/r552/Review.html) | 正面と左右の斜めから、表情と発音を重ねた途中の輪郭と口内を見る |
