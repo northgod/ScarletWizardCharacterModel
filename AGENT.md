@@ -35,7 +35,9 @@ ScarletEchoes/                                      親Gitのルート
          ├─ alvina/                                 アルヴィナの制作正本と設定
          ├─ letizia/                                レティシアの版別Blenderと検査記録
          ├─ maker/
-         │  ├─ references/                          二面図・表情・口形の参照
+         │  ├─ references/                          回転動画・二面図・表情・口形の参照
+         │  ├─ deltas/latest/                       未統合の人物別差分と復元手順
+         │  ├─ regression/v002/                     回帰テストの固定入力
          │  ├─ softness/                            人物別の肉付きの調整データ
          │  ├─ reviews/r番号/                       比較ページ・動画・計測結果
          │  └─ build_r番号/                         保存済みの実行キット（ローカル）
@@ -43,7 +45,8 @@ ScarletEchoes/                                      親Gitのルート
          └─ archive/                                過去の節目の保存版（ローカル）
 ```
 
-- **素体と設定画**　[採用素体 v002](../../../../common/3d/anime_base_v002/README.md) と [接地・履物の規格](../../../../common/3d/CHARACTER_CONTROL.md) が基準です。旧原型 v008 は履歴参照用です。[制服の正面・背面](maker/references/turnaround_v01/index.html) は Letizia、Justina、Eris の3人分です。制作フォルダ直下の回転動画や `seed3d` などのローカル資料は、別の環境に揃っているとは限りません。
+- **素体と設定画**　[採用素体 v002](../../../../common/3d/anime_base_v002/README.md) と [接地・履物の規格](../../../../common/3d/CHARACTER_CONTROL.md) が基準です。旧原型 v008 は履歴参照用です。[制服の正面・背面](maker/references/turnaround_v01/index.html) は Letizia、Justina、Eris の3人分です。[回転動画の原本7本](maker/references/turntables/) は Git LFS で管理します。旧版の記録にある同名の映像もここから参照します。`seed3d` はローカル資料です。
+- **制作の再開**　[顔の最新差分と復元手順](maker/deltas/latest/README.md) に人物ごとの基点を記載しています。制作途中の画像や試行版は含みません。造形の比較には[回帰テストの固定入力](maker/regression/v002/README.md)を使います。
 - **人物とキット**　[人物設定](maker/characters.json) と [参照素材の台帳](maker/manifest.json) は共通入力です。対象版の `characters.json` と `manifest.json` を照合し、独自人物レンダラーの撮影には同じ版の `actors.json`、自由視点の確認には `studio.html` を使います。台帳の `run`、`source`、`outputs`、`motionStudy` で版・派生元・ファイルのハッシュ・試験用モーションの有無を確認できます。
 - **Blender**　アルヴィナの正本は `alvina/Alvina.blend`。レティシアの [顔と髪の造形版 r593](letizia/face_hair_r593/verified.json) は同じフォルダに `avatar.blend` と `recipe.json` があります。どちらも Blender ファイルは Git LFS 管理です。Web で追加した物理挙動が Blender にも入っているとは限りません。
 - **取得範囲**　[制作側の除外設定](.gitignore) により、下記の実行キットは通常のクローンに含まれません。比較ページを共有する場合は、同じ版の動画・画像・CSVを含めてフォルダごと参照します。欠けている版は明記し、別の版で代用した場合は区別します。

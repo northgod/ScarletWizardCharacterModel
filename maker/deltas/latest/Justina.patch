@@ -1,0 +1,1827 @@
+diff --git a/tools/ScarletRenderer/avatar/braid.py b/tools/ScarletRenderer/avatar/braid.py
+new file mode 100644
+index 0000000..9be45d6
+--- /dev/null
++++ b/tools/ScarletRenderer/avatar/braid.py
+@@ -0,0 +1,306 @@
++"""Justina's hair, read from the turn and the character sheet. Bind mm on the head.
++
++Azimuth 0 is the face, 90 her left, 180 the back. Heights are above the irises.
++Everything behind the ears runs down one measured flow and gathers under her
++right ear, where a three-strand plait takes over and comes round the shoulder.
++"""
++import numpy as np
++
++from letizia import norm, resample
++from panels import lanes
++
++EYE = 1369.
++WHORL = (5., 20.)
++# Azimuth of a strand at each height, by its azimuth at the first one. Fitted to
++# the drawn lines of 227 frames; the median residual is 4.6 degrees.
++LEVELS = (90, 70, 50, 30, 10, -10, -30, -50, -70, -90)
++STREAMS = {
++    75: (75, 78, 82, 86, 89, 92, 93, 94, 93, 91), 90: (90, 94, 98, 102, 106, 108, 110, 110, 110, 110),
++    105: (105, 108, 112, 115, 118, 120, 122, 123, 125, 129), 120: (120, 122, 124, 127, 130, 132, 134, 137, 142, 156),
++    135: (135, 136, 137, 140, 142, 145, 148, 153, 164, 188), 150: (150, 150, 151, 153, 156, 160, 165, 173, 189, 204),
++    165: (165, 165, 167, 169, 172, 176, 183, 192, 202, 212), 180: (180, 181, 182, 185, 188, 192, 198, 205, 212, 219),
++    195: (195, 196, 198, 200, 202, 206, 210, 214, 220, 225), 210: (210, 211, 212, 213, 215, 217, 219, 222, 226, 231),
++    225: (225, 226, 226, 226, 225, 226, 227, 229, 232, 237), 240: (240, 240, 238, 237, 235, 234, 234, 236, 238, 242),
++    255: (255, 253, 251, 248, 245, 243, 242, 243, 245, 249), 270: (270, 267, 263, 259, 256, 253, 252, 251, 253, 258),
++    285: (285, 280, 276, 272, 269, 266, 264, 264, 266, 271), 300: (300, 294, 289, 286, 283, 281, 280, 280, 283, 287),
++}
++ROOT = np.array([-85., 1271., -10.])
++
++
++def stream(start, height):
++    a = sorted(STREAMS)
++    if height >= LEVELS[0]:
++        return start
++    row = [np.interp(-height, [-h for h in LEVELS], STREAMS[k]) for k in a]
++    return float(np.interp(start, a, row))
++
++
++def strand(dome, v, route, tops=(150, 128, 104, 82, 60, 38, 16, -6, -26)):
++    """One hair from the whorl down the measured flow, then along its own route."""
++    a = np.radians(v)
++    p = [dome.over(WHORL[0]+r*np.sin(a), WHORL[1]+r*np.cos(a)) for r in (3., 17., 35., 54.)]
++    return p+[dome.at(stream(v, h), EYE+h) for h in tops]+route(v)
++
++
++def panel(dome, add, name, a, b, route, thick, lift, hold, edge=(0., 0., 0.), count=7, **kw):
++    g = np.array([strand(dome, v, route, **({"tops": kw["tops"]} if "tops" in kw else {})) for v in np.linspace(a, b, count)])
++    kw.pop("tops", None)
++    n = g.shape[1]
++    fill = lambda v: np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(v)), v).round(4).tolist()
++    middle = g[count//2]
++    wide = np.linalg.norm(np.diff(g, axis=0), axis=2).sum(0)/2
++    keys = [(*p, max(.3, w), t, 180., h, l, l) for p, w, t, h, l in zip(middle, wide, fill(thick), fill(hold), fill(lift))]
++    add(name, keys, strands=np.round(g, 4).tolist(), thick=fill(thick), lift=fill(lift), hold=fill(hold), edge=list(edge), **kw)
++
++
++# Front edge of the hair that passes over the ear and closes behind it.
++EAR_EDGE = ((150, 104, 82, 60, 42, 30, 21, 9, -3, -15, -27, -36), (47, 53, 57, 64, 75, 84, 91, 97.5, 101, 101.5, 100, 101))
++# Lower edge of the back hair by azimuth, read from the views at 120 to 270 degrees.
++HEM = ((99, 104, 110, 118, 128, 136, 143, 150, 164, 180, 200, 215, 230, 244), (-38, -57, -70, -79, -86, -91, -95, -98, -101, -102, -104, -107, -113, -118))
++# The gathered bundle: centre, half height, half width. It closes over the plait.
++BUNDLE = np.array([(-72, 1277, -54, 19, 11.5), (-80, 1272, -33, 21.4, 14.8), (-85, 1268, -15, 21.2, 15.), (-88, 1265, -3, 15.5, 10.4), (-90, 1261, 9, 6.5, 3.6)], float)
++
++
++def hem(azimuth):
++    return float(np.interp(azimuth, *HEM))
++
++
++def neck(dome, azimuth, h):
++    """A point of the back hair. Below the closing of the dome it curls in gently."""
++    if h >= -86:
++        return dome.at(azimuth, EYE+h)
++    a, p = np.radians(azimuth), dome.at(azimuth, EYE-86)
++    return np.array([p[0], EYE+h, p[2]])-(.42*(-86-h)+.006*(-86-h)**2)*np.array([np.sin(a), 0., np.cos(a)])
++
++
++def wrap(angle, grow=0.):
++    """Where a strand lies on the bundle. -90 is its lower side, 0 faces her right."""
++    c, a = BUNDLE, np.radians(angle)
++    d = norm(np.gradient(c[:, :3], axis=0))
++    up = norm(np.array([0., 1., 0.])-d*d[:, 1:2])
++    out = np.cross(up, d)
++    out *= -np.sign(out[:, :1])
++    return list(c[:, :3]+up*((c[:, 3]+grow)*np.sin(a))[:, None]+out*((c[:, 4]+grow)*np.cos(a))[:, None])
++
++
++def tuck(t, h):
++    """Behind the ear the front edge turns in, so the rim of the ear stays free."""
++    ease = lambda v: np.clip(v, 0, 1)**2*(3-2*np.clip(v, 0, 1))
++    return 23*(1-ease(t/.17))*ease((25-h)/14)*ease((h+62)/24)
++
++
++def inward(azimuth, depth):
++    a = np.radians(azimuth)
++    return depth*np.array([np.sin(a), 0., np.cos(a)])
++
++
++def back(dome, add):
++    """Four panels run from the whorl to the nape and swing round into the plait."""
++    def route(v):
++        above = float(np.interp(v, [101, 120, 145, 180, 225, 262], [0, 9, 17, 23, 31, 40]))
++        h = -60.
++        for _ in range(30):
++            h += .5*(hem(stream(v, h))+above-h)
++        a0, last, angle = stream(v, h), 243., float(np.interp(v, [101, 262], [-104, 84]))
++        end = 20*(np.sin(np.radians(angle))+1)
++        path = []
++        for t in (0., .25, .5, .75):
++            a, e = a0+(last-a0)*t, t*t*(3-2*t)
++            path.append(neck(dome, a, hem(a)+above*(1-e)+end*e))
++        return path+wrap(angle)
++
++    def rear(name, a, b, lift, edge, tone):
++        def lane(v):
++            r = route(v)
++            low = r[0][1]-EYE
++            p = [dome.over(WHORL[0]+q*np.sin(np.radians(v)), WHORL[1]+q*np.cos(np.radians(v))) for q in (3., 17., 35., 54.)]
++            return p+[dome.at(stream(v, h), EYE+h) for h in np.arange(150, low+10, -17)]+r
++        g = lanes([lane(v) for v in np.linspace(a, b, 9)])
++        n = g.shape[1]
++        at = np.linspace(0, 1, n)
++        wide = np.linalg.norm(np.diff(g, axis=0), axis=2).sum(0)/2
++        thick = np.interp(at, [0, .08, .2, .7, .85, 1], [2.5, 5, 7, 7, 6, 3.5]).round(3).tolist()
++        seat = np.interp(at, [0, .08, .74, .9, 1], [lift*.3, lift, lift, lift*.7, 0]).round(3).tolist()
++        hold = np.interp(at, [0, .2, .45, 1], [1, 1, 0, 0]).round(3).tolist()
++        keys = [(*p, max(.3, w), t, 180., q, l, l) for p, w, t, q, l in zip(g[4], wide, thick, hold, seat)]
++        add(name, keys, strands=np.round(g, 4).tolist(), thick=thick, lift=seat, hold=hold, edge=list(edge), tone=tone, sink=(.90, .06))
++
++    rear("Rear.Left", 101, 146, -3.2, (-.6, 0, -2), .98)
++    rear("Rear.Under", 214, 259, -4.2, (-2, 0, -1), .96)
++    rear("Rear.Right", 172, 224, -2., (-2.4, 0, .8), 1.01)
++    rear("Rear.Middle", 134, 184, -.2, (.2, .4, .2), 1.)
++    for s, side in ((1, "L"), (-1, "R")):
++        # Mirror of the front edge; the rear edge follows the flow of the back.
++        front = lambda h: float(np.interp(-h, [-x for x in EAR_EDGE[0]], EAR_EDGE[1]))
++        far = 112 if s > 0 else 251
++        def lane(t):
++            q = np.radians((47+(far-47)*t) if s > 0 else (313+(far-313)*t))
++            pts = [dome.over(r*np.sin(q), WHORL[1]+r*np.cos(q)) for r in (3., 17., 35., 54.)]
++            for h in (128, 104, 82, 60, 42, 30, 21, 9, -3, -15, -27):
++                f = front(h) if s > 0 else 360-front(h)
++                a = f+(stream(far, h)-f)*t
++                pts.append(dome.at(a, EYE+h)-inward(a, tuck(t, h)))
++            if s > 0:
++                return pts+[neck(dome, a, h)-inward(a, tuck(t, h)) for h, a in ((-38, 99+19*t), (-49, 101.5+21.5*t), (-60, 106+24*t), (-72, 112+25*t))]
++            pts += [neck(dome, a, h)-inward(a, tuck(t, h)) for h, a in ((-39, 264-20*t), (-52, 264-20*t))]
++            return pts+wrap(112-72*t, .8)
++        g = lanes([lane(t) for t in np.linspace(0, 1, 9)**1.25])
++        g = g if s > 0 else g[::-1]
++        n = g.shape[1]
++        at = np.linspace(0, 1, n)
++        wide = np.linalg.norm(np.diff(g, axis=0), axis=2).sum(0)/2
++        thick = np.interp(at, [0, .12, .25, .75, 1], [2.5, 6, 7, 6, 3]).round(3).tolist()
++        lift = np.interp(at, [0, .2, .55, .8, 1], [.2, .8, .6, -2, -5] if s > 0 else [.2, .8, .6, .4, 0]).round(3).tolist()
++        hold = np.interp(at, [0, .2, .45, 1], [1, 1, 0, 0]).round(3).tolist()
++        add("Side."+side, [(*p, max(.3, w), t, 90., q, l, l) for p, w, t, q, l in zip(g[4], wide, thick, hold, lift)],
++            strands=np.round(g, 4).tolist(), thick=thick, lift=lift, hold=hold, edge=[0., .3, 0.], tone=1.02 if s > 0 else .99)
++
++
++def under(dome, add):
++    """Dark hair below the parting between the face locks and the ear."""
++    for s, side in ((1, "L"), (-1, "R")):
++        rows = []
++        for t in np.linspace(0, 1, 7):
++            low = np.interp(t, [0, .35, .7, 1], [27, 23, 15, 10])
++            pts = [dome.over(r*np.sin(np.radians(s*(18+72*t))), WHORL[1]+r*np.cos(np.radians(18+72*t))) for r in (6., 26., 52.)]
++            for h in np.linspace(146, low, 9):
++                pts.append(dome.at(s*(np.interp(-h, [-146, -90, -60, -27], [17, 22, 30, 41])*(1-t)+92*t) % 360, EYE+h))
++            rows.append(pts)
++        g = np.array(rows if s > 0 else rows[::-1])
++        n = g.shape[1]
++        wide = np.linalg.norm(np.diff(g, axis=0), axis=2).sum(0)/2
++        add("Under."+side, [(*p, max(.3, w), 2., s*60., 1., -8., -8.) for p, w in zip(g[3], wide)], strands=np.round(g, 4).tolist(),
++            thick=[2.]*n, lift=[-6.5]*3+[-8.5]*(n-3), hold=[1.]*n, edge=[0., 0., 0.], tone=.6, depth=True)
++
++
++def fringe(dome, add):
++    """A blunt centre between two open notches, then locks swept to the temples."""
++    def lock(name, xs, tip, wide, lift=0., tone=1., cut=None, root=0., reach=26, **kw):
++        # xs: horizontal position 1510, 1470, 1435 and 1412 mm above the floor.
++        keys = [(*dome.over(5+root*.3, 25.), 1.6, 1.2, 0., 1., lift, lift),
++                (*dome.over(3+root*1.1, 47.), wide*.46, 2.8, 0., 1., lift, lift)]
++        for x, y, k in zip(xs, (1510., 1470., 1435.), (.8, 1., .97)):
++            keys.append((*dome.on([x, y, 132.]), wide*k, 4.8, 0., 1. if y > 1440 else .55, lift, lift))
++        end = np.array([tip[0], tip[1], 121.5-.0034*tip[0]**2])
++        a = np.degrees(np.arctan2(tip[0]*.62, 100))
++        # From here it hangs free, a little ahead of the brow and the glasses.
++        above = np.array([xs[2]+(xs[3]-xs[2])*.9, 1413., 0.])
++        above[2] = .42*dome.on([xs[2], 1435., 130.])[2]+.58*(121.5-.0034*tip[0]**2)
++        near = end+[(xs[3]-tip[0])*.35, 9., 1.2]
++        end_w = .72 if cut else .3
++        keys += [(*above, wide*(.92 if cut else .72), 4., a, 0., lift, lift),
++                 (*near, wide*(.84 if cut else .5), 2.8, a, 0., 0., 0.),
++                 (*end, wide*end_w if cut else .16, .9, a, 0., 0., 0.)]
++        add(name, keys, "fringe", tone=tone, reach=reach, ends=cut or [(-1, 0), (1, 0)], **kw)
++
++    # Cuts are (place across, mm short of the tip): each end is one slanted stroke.
++    for s, side in ((-1, "R"), (1, "L")):
++        k = s < 0
++        slant = lambda outer, inner, at: [(-1., outer), (-at, 0.), (1., inner)] if k else [(-1., inner), (at, 0.), (1., outer)]
++        lock("Sweep.Outer."+side, (s*40, s*63, s*74, s*77), (s*75, 1387 if k else 1389), 20 if k else 18.5, -1.8, .98, slant(0, 17, .9), s*7, 56, fair=70)
++        lock("Sweep.Inner."+side, (s*25, s*45, s*57, s*62), (s*(63 if k else 65), 1399 if k else 1398), 13., .5, 1.01, slant(1, 14, .72), s*5, 46, fair=30)
++        lock("Sweep.Brow."+side, (s*17, s*34.5, s*44.5, s*47.5) if k else (19, 41, 49.5, 51.5), (s*49, 1390) if k else (52, 1391), 9.6 if k else 8.8, 1.7, 1.03, slant(5, 24, .5), s*3.5, 58)
++    lock("Fringe.Right", (-10, -16.5, -19, -19.8), (-19.5, 1391.2), 7., -.4, .99, [(-1, 6), (-.55, 1.2), (0, 0), (1, .6)], -2)
++    lock("Fringe.Left", (11, 18.5, 22, 23.2), (23.4, 1392), 8.6, -.6, .99, [(-1, 0), (.1, .3), (.6, 2.2), (1, 7.5)], 2.5, 30)
++    lock("Fringe.Fill", (6, 10.5, 13.5, 14), (13.7, 1391.2), 9., -2., .97, [(-1, .4), (.1, 0), (1, 1.4)], 1.5)
++    lock("Fringe.Beside", (3, 6, 6.8, 6.), (5., 1390.6), 8.4, -.8, 1., [(-1, .6), (.2, 0), (1, 2.6)], 1)
++    lock("Fringe.Centre", (-4, -5.6, -6, -6.2), (-6, 1390), 12.8, 1.5, 1.02, [(-1, 2.6), (-.6, .3), (-.1, .9), (.35, 0), (.8, .5), (1, 2.4)], -1, 24)
++    # One loose hair in each notch keeps the forehead from reading as cut paper.
++    for name, x, tip, w in (("Fringe.Thread.R", (-15, -23, -26.5, -28), (-28, 1392), 1.5), ("Fringe.Thread.L", (16, 25.5, 30.5, 32.5), (31.5, 1397), 1.3)):
++        lock(name, x, tip, w, 2.2, .96, root=np.sign(x[0])*3, fine=True)
++
++
++def cheeks(dome, add):
++    """The long flat locks before the ears. The temple stays open behind them."""
++    for s, side in ((-1, "R"), (1, "L")):
++        k = s < 0
++        def on(az, h, w, lift, hold=1., t=4.4):
++            return (*dome.at(s*az, EYE+h), w, t, s*az, hold, lift, lift)
++        top = [(*dome.over(5+s*4, 23), 1.8, 1.4, s*50, 1., -.6, -.6), (*dome.over(3+s*21, 34), 8., 3.4, s*50, 1., -.4, -.4)]
++        add("Cheek."+side, top+[on(44, 146, 16., 0), on(51, 112, 20.5, .5), on(56, 74, 22.5, .6), on(58.5, 40, 22., .2, .75),
++            (s*87, 1373, 65, 19., 4., s*57, .05, 0., 0.), (s*85.5, 1338, 62, 17.6, 3.8, s*57, 0., 0., 0.),
++            (s*81.5, 1292, 66, 14.6, 3.6, s*53, 0., 0., 0.), (s*74, 1246, 75, 10.8, 3.2, s*46, 0., 0., 0.),
++            (s*63, 1208, 87, 6.2, 2.4, s*37, 0., 0., 0.), (s*(52 if k else 48), 1181 if k else 1174, 98, .5, .4, s*30, 0., 0., 0.)],
++            "fringe", tone=1.01, reach=70, camber=.12, ends=[(-1, 30), (-.45, 10), (.1, 0), (.55, 15), (1, 44)])
++        # A thinner lock shares its rear edge and parts from it below the jaw.
++        add("Cheek.Back."+side, [(*dome.over(5+s*7, 22), 1.6, 1.2, s*60, 1., -3, -3), on(56, 140, 10., -3), on(61, 96, 12., -3.2), on(64, 56, 10., -3.4),
++            on(65, 30, 8., -4., .6, 3.6), (s*91, 1366, 53, 6., 3., s*62, 0., 0., 0.), (s*90, 1318, 54, 5.6, 2.8, s*62, 0., 0., 0.),
++            (s*85, 1266, 60, 4.6, 2.4, s*55, 0., 0., 0.), (s*76, 1222, 73, 2.8, 1.6, s*46, 0., 0., 0.), (s*(66 if k else 62), 1200 if k else 1190, 84, .3, .3, s*40, 0., 0., 0.)],
++            "fringe", tone=.95, reach=40)
++
++
++def sideburns(add):
++    """One tapering lock on the temple, in front of the ear."""
++    for s, side in ((-1, "R"), (1, "L")):
++        rows = ((69, 50, 99, 4., 1.8), (73.5, 31, 96.6, 5.4, 2.4), (75.7, 18, 93.4, 5.2, 2.4), (77, 9, 90.8, 4.4, 2.1), (78.4, 2.5, 87.6, 2.6, 1.5), (78, -3, 85.4, .3, .3))
++        add("Sideburn."+side, [(s*r*np.sin(np.radians(a)), EYE+h, 10+r*np.cos(np.radians(a)), w, d, s*a, 0., 0., 0.) for a, h, r, w, d in rows], tone=.93, step=2.4)
++
++
++def loose(dome, add):
++    """Few flyaways, each leaving the head and coming back in one breath."""
++    def hair(name, pts, w, ang, **kw):
++        n = len(pts)
++        wide = np.interp(np.linspace(0, 1, n), [0, .18, .55, .85, 1], [.35, .9, 1., .6, .12])*w
++        add(name, [(*p, max(.16, v), max(.14, .62*v), ang[0]+(ang[1]-ang[0])*i/(n-1), 0., 0., 0.) for i, (p, v) in enumerate(zip(pts, wide))],
++            fine=True, step=3.4, **kw)
++    d = lambda az, h, out=0.: tuple(dome.at(az, EYE+h)+out*np.array([np.sin(np.radians(az)), 0, np.cos(np.radians(az))]))
++    hair("Loose.R", [d(262, 70, -5), d(259, 40, 9), d(256, 6, 20), d(252, -26, 22), d(246, -52, 14), d(240, -72, -3)], 1.4, (262, 240))
++    hair("Loose.R.Inner", [d(236, 40, -4), d(234, 8, 7), d(231, -24, 11), d(227, -50, 8), d(221, -74, -3)], 1., (236, 221))
++    hair("Loose.L", [d(112, 66, -5), d(114, 34, 8), d(116, -4, 18), d(120, -44, 20), d(128, -78, 13), d(138, -98, 1)], 1.45, (112, 136))
++    hair("Loose.L.Inner", [d(130, 34, -4), d(131, 0, 5), d(134, -38, 9), d(141, -72, 7), d(150, -94, 0)], 1., (130, 148))
++    hair("Loose.Back", [d(206, 30, -4), d(205, 2, 5), d(205, -30, 10), d(208, -62, 8), d(215, -88, 0)], 1.05, (206, 216))
++
++
++# Extra depth over a coat by height, shared by the plait, its tie and the tail.
++COAT = [[870, 60], [1010, 60], [1090, 72], [1150, 68], [1190, 62], [1215, 45], [1240, 20], [1268, 0]]
++
++
++def pathway():
++    """Axis of the plait: out of the nape, over the shoulder, then down the chest."""
++    return [(-70, 1277, -62, 9., 5., 236), (-79, 1272, -36, 12., 7., 248), (-84.5, 1268, -18, 16.5, 9.6, 257), (-88, 1264.5, -4, 22.6, 13.2, 268), (-90.5, 1258, 16, 26., 15., 290),
++            (-92.5, 1246, 42, 26.5, 15., 318), (-95, 1225, 68, 27., 15.2, 338), (-98, 1197, 89, 27., 15.2, 346), (-103, 1163, 106, 27., 15.2, 348),
++            (-110, 1127, 119, 27., 15., 348), (-118.5, 1089, 127, 26.4, 14.6, 348), (-125.5, 1053, 129, 24.4, 13.8, 350),
++            (-129, 1026, 129, 18.6, 11.4, 350), (-130, 1010, 127, 9.4, 7.6, 352)]
++
++
++def plait(add):
++    """Three strands. Each crosses to the middle on top, so the stitches point down."""
++    q = resample(pathway(), 3.1)
++    p = q[:, :3]
++    t = norm(np.gradient(p, axis=0))
++    a = np.radians(q[:, 5])
++    out = np.column_stack((np.sin(a), np.zeros(len(a)), np.cos(a)))
++    out = norm(out-t*(out*t).sum(1, keepdims=True))
++    across = np.cross(out, t)
++    arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
++    # Long loose stitches at the nape, even ones over the chest, tight at the tie.
++    turn = np.interp(arc/arc[-1], [0, .16, .3, .8, 1], [1/230, 1/170, 1/132, 1/124, 1/98])
++    phase = 2*np.pi*np.r_[0., np.cumsum(.5*(turn[1:]+turn[:-1])*np.diff(arc))]
++    half, deep = q[:, 3], q[:, 4]
++    for i in range(3):
++        f = phase+2*np.pi*i/3-.55
++        # Flat at the outer turn, so the outline swells instead of notching.
++        side = (np.sin(f)+.09*np.sin(3*f))/.91
++        c = p+(half*.47*side)[:, None]*across+(-deep*.42*np.sin(2*f))[:, None]*out
++        ring = np.column_stack((c, half*.525*(1-.19*np.cos(2*f-.35)), deep*.60*(1-.13*np.cos(2*f-.35)), q[:, 5]))
++        add("Plait."+str(i), [(*r, 0., 0., 0.) for r in ring],
++            tube=True, plait=True, coatEase=COAT, tone=(1., .97, 1.03)[i], stitch=np.round(f, 5).tolist(), arc=np.round(arc, 4).tolist(),
++            spine=np.round(p, 4).tolist(), ahead=np.round(t, 5).tolist(), front=np.round(out, 5).tolist())
++
++
++def tail(add):
++    for i, (dx, dz, low, w, bend) in enumerate(((-9, -4, 902, 8., -5), (2, 5, 889, 9.5, 5), (11, -1, 897, 8., 15), (-2, -8, 912, 9., 2), (6, 8, 921, 5., 11))):
++        add("Tail."+str(i), [(-130, 1010, 127, 5., 4., 352, 0., 0., 0.), (-131+.5*dx, 990, 127+.5*dz, w*.8, 5., 352, 0., 0., 0.),
++            (-132+dx, 960, 126+dz, w, 5.4, 352, 0., 0., 0.), (-131+1.15*dx, 930, 124+dz, w*.74, 4.4, 352, 0., 0., 0.),
++            (-128+dx+bend, low, 121+dz, .3, .3, 352, 0., 0., 0.)], tone=(.96, 1.02, 1., .9, 1.04)[i], reach=30, coatEase=COAT)
++
++
++def trace(dome, add):
++    under(dome, add)
++    back(dome, add)
++    fringe(dome, add)
++    cheeks(dome, add)
++    sideburns(add)
++    loose(dome, add)
++    plait(add)
++    tail(add)
+diff --git a/tools/ScarletRenderer/avatar/emotions.py b/tools/ScarletRenderer/avatar/emotions.py
+index 515a283..69f32fc 100644
+--- a/tools/ScarletRenderer/avatar/emotions.py
++++ b/tools/ScarletRenderer/avatar/emotions.py
+@@ -82,7 +82,8 @@ def limits(sclera):
+         np.r_[sclera.p[0, 1], grid[:, -1, 1], sclera.p[-1, 1]])
+ 
+ 
+-def eye_target(p, height, kind, limits, key):
++def eye_target(p, height, kind, limits, key, pose=None):
++    """A portrait may pass its own (brow, upper lid, lower lid) instead of a shared key."""
+     # Curves follow the base of the lashes. Negative u is the tear duct.
+     x, y = p[:, :2].T
+     u = (abs(x)-45.)/21.
+@@ -96,7 +97,7 @@ def eye_target(p, height, kind, limits, key):
+         # for anger, preserving the stroke's original taper.
+         t = np.clip((abs(x)-22.3)/51., 0., 1.)
+         inward = (1-t)**1.35
+-        a, b, curve, dx = {
++        a, b, curve, dx = pose[0] if pose else {
+             "joy": (2.7, -.8, .5, .2), "anger": (-19., 2., -3.8, -3.8),
+             "sorrow": (9., -10., -6., -1.4), "laugh": (4.8, -.3, 1., .35),
+             "squint": (2.8, -.1, .7, .2),
+@@ -107,7 +108,7 @@ def eye_target(p, height, kind, limits, key):
+     top = np.interp(abs(x), xs, upper)
+     bottom = np.interp(abs(x), xs, lower)
+     # Signed millimetres read from the four aligned reference faces.
+-    top_move, bottom_move = {
++    top_move, bottom_move = [m[0] + m[1]*v + m[2]*arch for m in pose[1:]] if pose else {
+         "joy": (.15*arch - 1.2*v, 4.35*arch - .25*v),
+         "anger": (-6.4 + 6.1*v + 1.4*arch, 3.6*arch - .65*v),
+         "sorrow": (-4.8 - 4.2*v, 6.5*arch - .65*v),
+diff --git a/tools/ScarletRenderer/avatar/indigo.py b/tools/ScarletRenderer/avatar/indigo.py
+index 5d8a0d9..56e0074 100644
+--- a/tools/ScarletRenderer/avatar/indigo.py
++++ b/tools/ScarletRenderer/avatar/indigo.py
+@@ -7,7 +7,7 @@ from letizia import grid_faces, norm, resample
+ STYLE="indigo"
+ 
+ 
+-def spectacles(refined=False):
++def spectacles(refined=False, fine=False):
+     rings,faces=[],[]
+     count=0
+     def wire(points,r,closed=False):
+@@ -25,7 +25,19 @@ def spectacles(refined=False):
+         rings.append(strip.reshape(-1,3))
+         faces.append(count+f)
+         count+=len(p)*10
+-    for sign in (-1,1):
++    for sign in (-1,1) if fine else ():
++        # Read from the sheet: almost round, hung a little below the eye. The arm climbs to the ear.
++        a=np.arange(120)*2*np.pi/120
++        x=42.6+31.7*np.cos(a)
++        y=1362.5+28.*np.sin(a)
++        wire(np.c_[sign*x,y,109.6-.0021*x*x],.40,True)
++        arm=[(73.9,1368.6,98.2),(77.4,1369.3,96),(80.2,1370.2,89.5),(81,1372.2,76),(82.4,1374.6,61),
++             (86.4,1377,45),(92,1379.6,29),(96.4,1381.6,15),(98.4,1381,3),(96.6,1373,-7)]
++        wire([(sign*i,j,k) for i,j,k in arm],.52)
++        wire([(sign*73.4,1368.4,98.6),(sign*77.2,1369.2,96.3)],1.05)
++        wire([(sign*11.6,1357.6,109.2),(sign*12.6,1354.6,107.4),(sign*13.6,1351.6,105.2)],.32)
++        wire([(sign*13.2,1354.4,105.6),(sign*13.9,1349.8,104.8)],.95)
++    for sign in () if fine else (-1,1):
+         # Light panto wire with a higher bridge. Wrap toward the temples.
+         a=np.arange(104)*2*np.pi/104
+         x=43.5+32.4*np.cos(a)
+@@ -49,7 +61,9 @@ def spectacles(refined=False):
+               (sign*96,1366,45),(sign*96,1364,17),(sign*94,1361,-4),(sign*91,1349,-14)],1.13)
+         wire([(sign*12,1361,119),(sign*10,1358,116),(sign*11,1354,113)],.82)
+     a=np.linspace(-1,1,24)
+-    if refined:
++    if fine:
++        wire(np.c_[11.8*a,1362.6+4.4*(1-a*a),109.3+1.1*(1-a*a)],.46)
++    elif refined:
+         wire(np.c_[11.6*a,1365.5+4.5*(1-a*a),119+2.8*(1-a*a)],.79)
+     else:
+         wire(np.c_[12.8*a,1366+4.3*(1-a*a),119+2.8*(1-a*a)],1.08)
+@@ -177,6 +191,20 @@ def roll_bow(o, track):
+     o.p[:-2]=safe_bend(p,offsets).reshape(-1,3)
+ 
+ 
++def bow(add, at=(-4.,25.,-29.)):
++    """The tie of the first study, moved to the end of the new plait."""
++    from braid import COAT as ease
++    def tie(name,keys,**kw):
++        add(name,[(x+at[0],y+at[1],z+at[2],*rest) for x,y,z,*rest in keys],bow=True,free=True,coatEase=ease,**kw)
++    for s in (-1,1):
++        side="L" if s>0 else "R"
++        tie("Tie.Loop."+side,[(-126,986,157,3,2,0),(-126+s*18,986,167,9,3,0),(-126+s*33,980,163,14,2,0),
++            (-126+s*36,979,156,14,1.8,0),(-126+s*28,980,148,12,2,0),(-126+s*14,984,147,8,2,0),(-126,984,151,3,2,0)],bowLoop=True)
++        tie("Tie.End."+side,[(-126,987,150,5,3,0),(-126+s*16,972,152,9,3,s*12),(-126+s*25,948,149,9.5,2,s*17),
++            (-126+s*31,935,145,9,1,s*23)],value=.78)
++    tie("Tie.Knot",[(-126,998,157,4,3,0),(-126,992,157,9,7,0),(-126,981,156,9,7,0),(-126,975,155,3,3,0)])
++
++
+ def plait(add):
+     # Arc length drives the phase, including the turn from the nape over
+     # the shoulder. Three *continuous* strands cross in alternating depth.
+diff --git a/tools/ScarletRenderer/avatar/justina_face.py b/tools/ScarletRenderer/avatar/justina_face.py
+new file mode 100644
+index 0000000..016e293
+--- /dev/null
++++ b/tools/ScarletRenderer/avatar/justina_face.py
+@@ -0,0 +1,443 @@
++"""Justina's own face, read from the sheet and the turn. Bind mm on the head.
++
++Revision 3 of the portraits. Earlier revisions bent the shared eye with sliders;
++here the lids, the iris and each drawn stroke have their own place, and the
++expressions start from them. a is the distance from the mid line, h the height
++above the irises.
++"""
++from types import SimpleNamespace
++
++import numpy as np
++
++import emotions
++import speech
++
++NAME = "justina_v1"
++EYE = 1369.
++WIDTH = 1-.0165                       # her own face width, applied after this layer
++IRIS = (42.6, 0., 11.8, 12.7)         # centre a, h and the two radii
++PUPIL = (42.3, 1.3, 2.75, 5.3)
++# Upper lash by section of the shared band: outer rim, then the edge on the white.
++ROWS = (0, 12, 24, 36, 48, 60, 72, 84, 96, 108, 120, 132, 144, 153, 160, 170, 182, 194, 205)
++RIM = ((25.4, 27.2, 29.6, 32.8, 36.6, 40.8, 45.2, 49.6, 53.8, 57.6, 61., 64.1, 68.2, 74., 69.6, 67., 65.9, 65., 63.9),
++       (5.2, 9., 11.8, 13.9, 15.3, 16.2, 16.6, 16.6, 16.2, 15.3, 13.8, 11.6, 8.6, 5.3, 3.9, 2.2, -.3, -2.8, -4.7))
++LID = ((25.6, 27.6, 30.1, 33., 36.3, 39.9, 43.6, 47.3, 50.9, 54.3, 57.4, 60.1, 62.3, 63.5, 64.1, 64.5, 64.5, 64.2, 63.8),
++       (4.8, 6.9, 8.3, 9.3, 10., 10.5, 10.7, 10.8, 10.7, 10.3, 9.6, 8.5, 7., 5.7, 4.6, 2.9, .4, -2.4, -4.7))
++LOW = ((25.3, 27., 29., 32., 36., 40., 44., 48., 52., 56., 60., 63., 64.7), (4.7, .2, -4.8, -8.9, -11.7, -12.8, -13.1, -13., -12.5, -11.3, -8.6, -4.8, -1.2))
++BROW = ((17.5, 24., 32., 41., 50., 58., 66.5), (34.1, 35.4, 36.3, 36.5, 35.4, 33.4, 30.))
++FOLD = ((24., 28., 34., 42., 50., 56., 60.5), (18.3, 20.1, 21.5, 22., 21.4, 19.9, 18.2))
++UNDER = ((65.6, 63., 60.4, 57.6, 54., 49.5), (-3.6, -6.6, -9.4, -11.6, -12.9, -13.5))
++# White reflections: x and h on the face, then the width. The light comes from her right.
++GLINTS = {"L": {"main": (43.1, 7.3, 3.5), "small": (46.6, 6.9, 1.7)}, "R": {"main": (-40.9, 6.9, 3.5), "small": (-37.4, 6.6, 1.7)}}
++# Depth to add on the mid line: the nose leaves the face earlier and the chin sits back.
++SIDE = ((-93, -88, -80, -72, -66, -60, -57, -53, -48, -44, -40, -36, -32, -28, -24, -20, -16),
++        (-1.8, -2.6, -2.6, -1.9, -.9, 0., .9, 1.1, 1.5, 2.3, 2.5, 3.6, 5., 4.9, 2.9, .6, 0.))
++
++
++# Expressions: brow (inner end, outer end, bow, pinch), then each lid (level, slope to the canthus, arch).
++POSES = {
++    "joy": ((2., -.2, .9, .1), (-.6, -.6, -.4), (.5, -.1, 4.2)),
++    "anger": ((-11.5, 2.6, -2., -2.8), (-3.9, 3.8, .6), (.5, -.2, 2.4)),
++    "sorrow": ((5., -4., -1.3, -.4), (-2.3, -2.4, .1), (0., -.2, 2.2)),
++    "laugh": ((3., -.2, 1.1, .2), (0., 0., 0.), (0., 0., 0.)),
++    "squint": ((1.8, -.1, .6, .1), (-1.9, -.1, -2.6), (.6, 0., 6.6)),
++}
++
++
++def ease(t):
++    t = np.clip(t, 0, 1)
++    return t*t*(3-2*t)
++
++
++def smooth(at, x, y):
++    """Monotone cubic through measured points, without the overshoot of a spline."""
++    x, y = np.asarray(x, float), np.asarray(y, float)
++    h, d = np.diff(x), np.diff(y)/np.diff(x)
++    m = np.r_[d[0], np.where(d[1:]*d[:-1] > 0, 2*d[1:]*d[:-1]/np.where(d[1:]+d[:-1] == 0, 1, d[1:]+d[:-1]), 0), d[-1]]
++    at = np.clip(at, x[0], x[-1])
++    k = np.clip(np.searchsorted(x, at, side="right")-1, 0, len(h)-1)
++    t = (at-x[k])/h[k]
++    return y[k]*(1+2*t)*(1-t)**2+h[k]*m[k]*t*(1-t)**2+y[k+1]*t*t*(3-2*t)+h[k]*m[k+1]*t*t*(t-1)
++
++
++def lash(p):
++    """Redraw the band section by section. Topology and side walls are kept."""
++    q = p[:, :2].astype(float)
++    side = np.sign(q[6, 0])
++    q[:, 0] *= side
++    old = q[6:1448].reshape(206, 7, 2)
++    r = np.arange(206)
++    curve = lambda c: np.column_stack([np.interp(r, ROWS, v) if i == 0 and c is RIM else smooth(r, ROWS, v) for i, v in enumerate(c)])
++    rim, lid = curve(RIM), curve(LID)
++    rim[:, 1] += EYE
++    lid[:, 1] += EYE
++    t = np.linspace(0, 1, 7)[None, :, None]
++    new = rim[:, None]*(1-t)+lid[:, None]*t
++    move = (new-old).reshape(-1, 2)
++    # The side walls and tips repeat rim vertices at another depth.
++    near = np.concatenate([((old.reshape(-1, 2)[None]-v[:, None])**2).sum(2).argmin(1) for v in np.array_split(q, 12)])
++    q += move[near]
++    q[:, 0] *= side
++    return q.T
++
++
++def stroke(p, path, width, order=3):
++    """Lay a thin drawn mark along a new path. Its rows of three keep their order."""
++    q = p[:, :2].reshape(-1, order, 2)
++    s = abs(q[:, 1, 0])
++    s = (s-s.min())/np.ptp(s)
++    x, h = np.asarray(path[0], float), np.asarray(path[1], float)
++    knots = np.r_[0., np.cumsum(np.hypot(np.diff(x), np.diff(h)))]
++    c = np.column_stack((smooth(s*knots[-1], knots, x), smooth(s*knots[-1], knots, h)))
++    d = 1e-3*knots[-1]
++    t = np.column_stack([smooth(np.clip(s*knots[-1]+d, 0, knots[-1]), knots, v)-smooth(np.clip(s*knots[-1]-d, 0, knots[-1]), knots, v) for v in (x, h)])
++    t /= np.linalg.norm(t, axis=1, keepdims=True)
++    n = np.column_stack((-t[:, 1], t[:, 0]))
++    n *= np.sign(n[:, 1:]+1e-9)
++    across = np.sign(q[:, :, 1]-q[:, 1:2, 1])
++    out = c[:, None]+(across*(width(s)/2)[:, None])[..., None]*n[:, None]
++    return out[..., 0].ravel(), EYE+out[..., 1].ravel()
++
++
++def follow(p, path, thick):
++    """A mark with many points: keep its section, scale it, move its middle line."""
++    a, y = abs(p[:, 0]), p[:, 1]
++    lo, hi = a.min(), a.max()
++    mid = np.polyval(np.polyfit(a-45, y, 5), a-45)
++    b = path[0][0]+(path[0][-1]-path[0][0])*(a-lo)/(hi-lo)
++    return b, EYE+smooth(b, *path)+thick*(y-mid)
++
++
++def rest(p, kind, bounds):
++    """Resting place of one part of the eye."""
++    x, y = p[:, :2].T
++    a, sign = abs(x), np.sign(x)
++    if kind == "lash_upper":
++        return lash(p)
++    if kind.startswith("lash_accent"):
++        # Two loose lashes above the long outer one.
++        root, tip = ((60.4, 13.6), (68.2, 13.1)) if kind.endswith("0") else ((64.2, 10.4), (71.8, 9.4))
++        b, h = stroke(p, ((root[0], (root[0]+tip[0])/2, tip[0]), (root[1], (root[1]+tip[1])/2+.75, tip[1])), lambda s: 1.5*(1-s)**.8+.05)
++        return sign*b, h
++    if kind == "lash_lower":
++        b, h = stroke(p, tuple(v[::-1] for v in UNDER), lambda s: .15+.75*np.sin(np.pi*np.clip(s, 0, 1)**1.6)**.8)
++        return sign*b, h
++    if kind == "brow":
++        b, h = follow(p, BROW, .62)
++        return sign*b, h
++    if kind == "lid_crease":
++        b, h = stroke(p, FOLD, lambda s: .16+.72*np.sin(np.pi*s)**.7)
++        return sign*b, h
++    if kind.startswith("highlight"):
++        cx, ch, wide = GLINTS["L" if x.mean() > 0 else "R"][kind[10:]]
++        k = wide/np.ptp(x)
++        return cx+k*(x-x.mean()), EYE+ch+k*1.08*(y-y.mean())
++    xs, upper, lower = bounds
++    if kind == "sclera":
++        t = (y-np.interp(a, xs, lower))/np.maximum(np.interp(a, xs, upper)-np.interp(a, xs, lower), 1e-3)
++        b = LOW[0][0]+(LOW[0][-1]-LOW[0][0])*(a-xs.min())/np.ptp(xs)
++        down = smooth(b, *LOW)
++        # The upper edge stays hidden under the lash. The outer end closes on the lower
++        # line, with its last columns still open enough to face forward.
++        up = smooth(b, LID[0][:16], LID[1][:16])+.9*np.sin(np.pi*np.clip((b-25.3)/39.4, 0, 1))
++        end = ease((64.7-b)/2.6)
++        gap = np.maximum(up-down, .05)*end+.9*np.clip((64.7-b)/.5, 0, 1)*(1-end)
++        return sign*b, EYE+down+np.clip(t, 0, 1)*gap
++    u, v = a-42.65, y-1368.95
++    if kind == "pupil":
++        return sign*(PUPIL[0]+u*PUPIL[2]/3.67), EYE+PUPIL[1]+v*PUPIL[3]/5.15
++    # The shared iris is cut by its lids. Stretch every ray until the rim is a whole ellipse.
++    r = np.hypot(u, v)
++    c, s = u/np.maximum(r, 1e-6), v/np.maximum(r, 1e-6)
++    full = 1/np.hypot(c/13.25, s/17.28)
++    for _ in range(12):
++        full = np.minimum(full, 1/np.hypot(c/13.25, s/17.28))
++        at = 42.65+c*full
++        edge = np.where(s < 0, np.interp(at, xs, lower), np.interp(at, xs, upper))-1368.95
++        full = np.where((edge-s*full)*np.sign(s) < 0, full*.5+.5*edge/np.where(abs(s) < 1e-6, 1e-6, s), full)
++    k = np.clip(r/full, 0, 1)/np.maximum(np.hypot(c/IRIS[2], s/IRIS[3]), 1e-9)
++    return sign*(IRIS[0]+c*k), EYE+IRIS[1]+s*k
++
++
++def eye_parts(lib):
++    for side in "LR":
++        bounds = emotions.limits(lib.by_name[f"eye_{side}_sclera"])
++        for name, part in lib.by_name.items():
++            if name.startswith(f"eye_{side}_") or name == "Iris."+side:
++                yield part, "iris" if name.startswith("Iris.") else name[6:], bounds
++
++
++def seat(face, x, y, height):
++    ids, w = face.anchors(x, y)
++    return np.column_stack((x, y, (face.p[ids, 2]*w).sum(1)+height))
++
++
++def profile(p):
++    """Depth of the face near the mid line, bind mm forward."""
++    x, h, z = p[:, 0], p[:, 1]-EYE, p[:, 2]
++    wide = np.interp(h, [-90, -62, -46, -38, -33, -26, -18], [19, 17, 15, 9, 5.2, 4.4, 5])
++    return smooth(h, *SIDE)*np.exp(-(x/wide)**2)*ease((z-60)/20)
++
++
++def contour(p):
++    """A finer jaw: the drawn outline runs 2 to 4 mm inside the shared one below the mouth."""
++    x, h, z = p[:, 0], p[:, 1]-EYE, p[:, 2]
++    k = np.interp(h, (-93, -90, -84, -78, -72, -66, -60, -54, -48, -42, -36), (.22, .24, .18, .12, .1, .075, .06, .045, .03, .012, 0))
++    return -x*k*ease(z/40)
++
++
++def shapes(lib):
++    """Every moved mark by name. They ride the skull, so nothing floats off the skin."""
++    face = emotions.Surface(lib.by_name["Head"])
++    out = {}
++    for part, kind, bounds in eye_parts(lib):
++        p = part.p.astype(float)
++        x, y = rest(p, kind, bounds)
++        out[part.name] = seat(face, x/WIDTH, y, face.depth(p))
++    # The nose is one short tick and a point of light on its bridge.
++    p = lib.by_name["nose_shade"].p.astype(float)
++    s = (p[:, 0]-p[:, 0].min())/np.ptp(p[:, 0])
++    q = p.reshape(-1, 3, 3)
++    across = np.sign(q[:, :, 1]-q[:, 1:2, 1]).ravel()
++    out["nose_shade"] = seat(face, 2.5-2.*s+across*.42*np.sin(np.pi*np.clip(.12+.88*s, 0, 1))**.8, EYE-31.2-4.6*s, face.depth(p))
++    p = lib.by_name["nose_glint"].p.astype(float)
++    d = (p-p.mean(0))/np.ptp(p, axis=0).max()*2
++    out["nose_glint"] = seat(face, -.5+.62*d[:, 0]*(1-.55*abs(d[:, 1])), EYE-25.6+1.25*d[:, 1], face.depth(p))
++    return out
++
++
++def install(lib, field="justinaFace"):
++    """The resting face as one more layer. Returns the calm shape for the expressions."""
++    calm = shapes(lib)
++    for name, q in calm.items():
++        part = lib.by_name[name]
++        lib.add_fields(part.sl.start, [(field, dict(enumerate((q-part.p).T)))])
++    skin = lib.pos[:lib.face_end].astype(float)
++    push, slim = profile(skin), contour(skin)
++    for name, q in calm.items():
++        push[lib.by_name[name].sl], slim[lib.by_name[name].sl] = profile(q), 0.
++    for side in "LR":
++        for name in ("Ear"+side, "Ear"+side+"_Inner"):
++            slim[lib.by_name[name].sl] = 0.
++    lib.add_fields(0, [(field, {0: slim, 2: push})])
++    return calm
++
++
++def expressions(lib, calm):
++    """Her own eyes in every key. The closed lid keeps the shared curve, where both edges meet."""
++    face = emotions.Surface(lib.by_name["Head"])
++    out = {key: dict(parts) for key, parts in lib.expressions.items()}
++    for part, kind, native in eye_parts(lib):
++        p = calm[part.name]
++        side = part.name[-1] if kind == "iris" else part.name[4]
++        own = emotions.limits(SimpleNamespace(p=calm[f"eye_{side}_sclera"]))
++        height = face.depth(part.p.astype(float))
++        for key in emotions.EYES:
++            if key == "laugh" and kind != "brow":
++                # Close along the shared curve, spread over her own width.
++                q = part.p.astype(float)
++                x, y, z = emotions.eye_target(q, height, kind, native, key)
++                x = np.sign(x)*(25.+(abs(x)-21.1)*.95)/WIDTH
++            else:
++                x, y, z = emotions.eye_target(p, height, kind, own, key, POSES.get(key))
++            ids, w = face.anchors(x, y)
++            out[key][part.name] = ids, np.round(np.column_stack((w[:, :3], z)), 7).astype("<f4")
++    return out
++
++
++def iris(x, y):
++    """Painted iris in display colour. x towards her left and y up, in mm from its centre.
++
++    A dark lid shadow, one cool reflection under it, then green to pale gold.
++    gaze.js draws the same function for a moving eye.
++    """
++    levels = (-12.6, -10.6, -8., -6., -4., -2., 0., 2., 4., 6., 7.6, 9.4, 12.)
++    tones = np.array([(54, 78, 72), (118, 140, 110), (181, 191, 143), (174, 185, 137), (167, 182, 131), (153, 173, 125), (108, 143, 105),
++                      (66, 98, 82), (60, 84, 82), (84, 101, 115), (62, 78, 86), (24, 29, 34), (13, 15, 20)], float)
++    wave = y+.55*np.sin(1.15*x+.4)+.35*np.sin(2.3*x-1.)
++    rgb = np.stack([np.interp(wave, levels, tones[:, i]) for i in range(3)], -1)
++    # Facets: a few soft spokes that leave the lower half clear.
++    turn = np.arctan2(y, x)
++    r = np.hypot(x/IRIS[2], y/IRIS[3])
++    rgb *= (1-.05*ease((np.cos(7*turn+.7)-.2)/.8)*ease((r-.35)/.25)*ease((.9-r)/.12))[..., None]
++    pool = ease((1.16-np.hypot(x/4.6, (y+8.6)/4.4))/.42)[..., None]
++    rgb = rgb*(1-pool)+pool*np.array([230., 220., 174.])
++    ring = ease((r-(.855+.085*ease((-y-2)/8)))/.045)[..., None]
++    low = ease((-y-3)/8)[..., None]
++    rgb = rgb*(1-ring)+ring*(np.array([11., 15., 19.])*(1-low)+low*np.array([48., 66., 60.]))
++    # The window again, low on the side of the light.
++    u, v = .8*(x+8.3)-.6*(y+5.9), .6*(x+8.3)+.8*(y+5.9)
++    spark = ease((1.25-np.hypot(u/.62, v/1.7))/.4)[..., None]
++    return rgb*(1-spark)+spark*np.array([238., 243., 236.])
++
++
++SKIN = np.array([255., 227., 214.])
++SHADOW = np.array([203., 155., 146.])
++INK = np.array([112., 67., 63.])
++# The ear in profile: distance behind the turning axis and height above the irises.
++HELIX = ((-7, 7), (-4, 12.4), (0, 13.6), (6, 10), (10, 3), (10, -6), (6, -15), (0, -21), (-5, -24))
++CONCHA = ((-9, -4), (-6, -6), (-4, -11), (-5, -15), (-9, -20), (-9.5, -23))
++FOLDED = ((-3, 1.5), (2, -1.6), (5, -5), (5, -9.5))
++HOLLOW = ((-7, 7), (-4, 12.4), (0, 13.6), (6, 10), (10, 3), (10, -6), (6, -15), (0, -21), (-5, -24), (-9.5, -23), (-9, -20), (-5, -15), (-4, -11), (-6, -6), (-9, -4))
++# Where the jaw turns under, seen from the side: height, then depth.
++JAW = ((-96, -86, -78, -72, -66, -58, -48, -40, -34, -20, 0, 10), (60, 52, 45, 40, 36, 31, 25, 21, 18, 14, 5, -30))
++
++
++def near(p, line):
++    """Distance to an open line and the position along it, 0 to 1."""
++    q = np.asarray(line, float)
++    best, at = np.full(len(p), 1e9), np.zeros(len(p))
++    for i, (a, b) in enumerate(zip(q[:-1], q[1:])):
++        s = np.clip(((p-a)@(b-a))/((b-a)@(b-a)), 0, 1)
++        d = np.linalg.norm(p-a-s[:, None]*(b-a), axis=1)
++        at = np.where(d < best, (i+s)/(len(q)-1), at)
++        best = np.minimum(best, d)
++    return best, at
++
++
++def inside(p, ring):
++    q, hit = np.asarray(ring, float), np.zeros(len(p), bool)
++    for a, b in zip(q, np.roll(q, -1, axis=0)):
++        if a[1] != b[1]:
++            hit ^= ((a[1] > p[:, 1]) != (b[1] > p[:, 1])) & (p[:, 0] < (b[0]-a[0])*(p[:, 1]-a[1])/(b[1]-a[1])+a[0])
++    return hit
++
++
++def ear(p):
++    u = np.column_stack((-.238*(abs(p[:, 0])-80)+.002*(p[:, 1]-1350)-.8424*p[:, 2]+3.373, 1.0432*(p[:, 1]-1350)-5.78))
++    rim, _ = near(u, HOLLOW+HOLLOW[:1])
++    deep = np.where(inside(u, HOLLOW), ease(rim/1.4), 0.)
++    glow = ease((1.15-np.hypot((u[:, 0]-2.5)/6.2, (u[:, 1]-3.4)/2.8))/.5)
++    rgb = SKIN*(1-.86*(deep*(1-.7*glow))[:, None])+SHADOW*(.86*(deep*(1-.7*glow))[:, None])
++    for line, wide in ((HELIX, 1.25), (CONCHA, 1.9), (FOLDED, 1.15)):
++        d, at = near(u, line)
++        w = wide*np.clip(np.minimum(at/.16, (1-at)/.22), .12, 1)
++        rgb = rgb+(INK-rgb)*ease((w/2+.32-d)/.5)[:, None]
++    return rgb
++
++
++GRID = .4
++
++
++def mask(lib, names, side=0):
++    """Coverage of some locks seen from the front (side 0, over x) or from one side (over z)."""
++    grid = np.zeros((580, 560))
++    for o in lib.items:
++        if not o.name.startswith(names) or ".Thread" in o.name or ".Tie" in o.name:
++            continue
++        v = o.p[np.asarray(o.tri)].astype(float)
++        if side:
++            v = v[(v[:, :, 0]*side).min(1) > 30]
++        across = v[:, :, 2 if side else 0]
++        n = np.clip(np.ceil(np.maximum(np.ptp(across, axis=1), np.ptp(v[:, :, 1], axis=1))/GRID*1.3), 1, 40).astype(int)
++        for k in np.unique(n):
++            i, j = np.meshgrid(np.arange(k+1), np.arange(k+1), indexing="ij")
++            w = np.column_stack((i[i+j <= k], j[i+j <= k]))/k
++            w = np.column_stack((1-w.sum(1), w))
++            a = np.rint((across[n == k]@w.T+112)/GRID).astype(int).ravel()
++            b = np.rint((EYE+116-v[n == k][:, :, 1]@w.T)/GRID).astype(int).ravel()
++            ok = (a >= 0) & (a < 560) & (b >= 0) & (b < 580)
++            grid[b[ok], a[ok]] = 1
++    p = np.pad(grid, 1, mode="edge")
++    return sum(p[1+dj:581+dj, 1+di:561+di]*(1+(di == 0))*(1+(dj == 0)) for di in (-1, 0, 1) for dj in (-1, 0, 1))/16
++
++
++def lookup(grid, across, h):
++    x, y = np.clip((across+112)/GRID, 0, 558.9), np.clip((116-h)/GRID, 0, 578.9)
++    i, j = x.astype(int), y.astype(int)
++    a, b = x-i, y-j
++    return ease(((1-b)*((1-a)*grid[j, i]+a*grid[j, i+1])+b*((1-a)*grid[j+1, i]+a*grid[j+1, i+1])-.25)/.5)
++
++
++def shades(lib):
++    """Cast shadows of the hair on the skin as one function of position."""
++    front = mask(lib, ("fringe.indigo.Fringe", "fringe.indigo.Sweep"))
++    sides = {s: mask(lib, ("fringe.indigo.Cheek", "fringe.indigo.Sweep", "hair.indigo.Under", "hair.indigo.Side."), s) for s in (-1, 1)}
++
++    def at(p):
++        x, h, z = p[:, 0]*WIDTH, p[:, 1]-EYE, p[:, 2]
++        # Close under the blunt centre, longer inside the open notches.
++        out = lookup(front, x-1.4, h+1.8+5.2*ease((h-28)/26))*ease((z-52)/16)
++        for s, grid in sides.items():
++            strip = np.maximum(lookup(grid, z+3., h+.8), lookup(grid, z, h+3.))*(1-lookup(grid, z, h))
++            out = np.where((x*s > 50) & (h > -44), np.maximum(out, strip*ease((x*s-52)/8)*ease((62-z)/14)), out)
++        return out
++    return at
++
++
++def normals(o):
++    p, t = o.p.astype(float), np.asarray(o.tri)
++    n, c = np.zeros_like(p), np.cross(p[t[:, 1]]-p[t[:, 0]], p[t[:, 2]]-p[t[:, 0]])
++    for k in range(3):
++        np.add.at(n, t[:, k], c)
++    return n/(np.linalg.norm(n, axis=1, keepdims=True)+1e-9)
++
++
++def under_jaw(p, n):
++    """Head below the turn of the jaw, and behind it up to the ear."""
++    h, z = p[:, 1]-EYE, p[:, 2]
++    return np.maximum(ease((-n[:, 2]-.02)/.07+.5)*(h < -50), ease((np.interp(h, *JAW)-z)/1.6+.5)*(h < 10))
++
++
++def neck(p):
++    """One flat tone. On her right the light comes back below a slanted edge, on her left behind the ear."""
++    x, h, z = p[:, 0], p[:, 1]-EYE, p[:, 2]
++    lit = np.maximum((-101-1.02*(x+31)-h)/2.4, np.where(x > 0, (6.5-z)/2.4, -9.))
++    return ease(.5-lit)*ease((h+142)/9)*(abs(x) < 75)
++
++
++def colors(lib, calm, tint):
++    """Vertex paint of this portrait, in display colour."""
++    out = {}
++    tint = np.asarray(tint, float)/255
++    for name, q in calm.items():
++        side = 1 if q[:, 0].mean() > 0 else -1
++        x, y, a = q[:, 0]*WIDTH, q[:, 1]-EYE, abs(q[:, 0]*WIDTH)
++        if name.startswith("Iris.") or "_iris_" in name:
++            rgb = iris(x-side*IRIS[0], y-IRIS[1])/tint
++        elif name.endswith("_pupil"):
++            r = np.hypot((a-PUPIL[0])/PUPIL[2], (y-PUPIL[1])/PUPIL[3])
++            rgb = np.array([9., 14., 17.])+ease((r-.72)/.28)[:, None]*[15., 23., 22.]
++        elif name.endswith("_lash_upper"):
++            far = np.maximum(ease((a-63)/11), .7*ease((29-a)/4))[:, None]
++            rgb = np.array([19., 18., 25.])*(1-far)+far*np.array([70., 46., 52.])
++        elif "_lash_accent" in name:
++            rgb = np.broadcast_to([44., 32., 40.], q.shape)
++        elif name.endswith("_lash_lower"):
++            far = ease((a-49)/13)[:, None]
++            rgb = np.array([222., 176., 164.])*(1-far)+far*np.array([104., 62., 62.])
++        elif name.endswith("_lid_crease"):
++            rgb = np.broadcast_to([190., 128., 118.], q.shape)
++        elif name.endswith("_brow"):
++            rgb = np.broadcast_to([60., 68., 100.], q.shape)
++        elif name.endswith("_sclera"):
++            # Shadow of the lid on the white, as a firm band.
++            top = np.interp(a, LID[0][:16], LID[1][:16])
++            s = ease((4.6-(top-y))/1.)[:, None]
++            rgb = np.array([250., 243., 239.])*(1-s)+s*np.array([180., 168., 177.])
++        elif name == "nose_shade":
++            rgb = np.broadcast_to([150., 98., 92.], q.shape)
++        elif name == "nose_glint":
++            rgb = np.broadcast_to([255., 247., 241.], q.shape)
++        else:
++            continue
++        out[name] = rgb
++    for name in ("mouth_line_L", "mouth_line_R"):
++        a = abs(lib.by_name[name].p[:, 0])
++        far = (.35+.65*ease((a-1.5)/8))[:, None]
++        out[name] = np.array([214., 160., 148.])*(1-far)+far*np.array([112., 60., 58.])
++    out["lip_lower_hint"] = np.broadcast_to([240., 200., 187.], lib.by_name["lip_lower_hint"].p.shape)
++    for side in "LR":
++        for name in ("Ear"+side, "Ear"+side+"_Inner"):
++            out[name] = ear(lib.by_name[name].p.astype(float))
++    o = lib.by_name["Head"]
++    p = o.p.astype(float)
++    blush = np.exp(-((abs(p[:, 0])-46)/20)**2-((p[:, 1]-1339)/9.5)**2)*ease((p[:, 2]-43)/37)
++    face = SKIN-blush[:, None]*[1., 13., 13.]
++    dark = np.maximum(under_jaw(p, normals(o)), shades(lib)(p))[:, None]
++    out["Head"] = face*(1-dark)+dark*SHADOW
++    o = lib.by_name["SkinUpper"]
++    dark = neck(o.p.astype(float))[:, None]
++    base = np.where((o.rgb == [255, 225, 203]).all(1)[:, None], SKIN, o.rgb.astype(float))
++    out["SkinUpper"] = base*(1-dark)+dark*(SHADOW-[7., 7., 6.])
++    return {name: np.clip(np.rint(rgb), 0, 255).astype("u1") for name, rgb in out.items()}
+diff --git a/tools/ScarletRenderer/avatar/justina_study.json b/tools/ScarletRenderer/avatar/justina_study.json
+new file mode 100644
+index 0000000..cc810cc
+--- /dev/null
++++ b/tools/ScarletRenderer/avatar/justina_study.json
+@@ -0,0 +1 @@
++{"dome":{"center":[0.0,1415.0,-4.0],"degree":8,"coef":[142.70012928693674,34.63481105971482,531.552562121203,81.1182333378207,958.4294266840717,22.427949605725797,646.2145697436149,-3.2339782035016214,151.77459000113225,-6.870062050796848,-16.43688935004647,43.39069213836396,37.56750579098008,6.672748487329229,8.777354134090684,15.910809316149722,0.9287929090727969,540.8580378195496,-7.074515907664897,1661.170727945387,11.673483959991485,1996.4265338269076,-236.40785602615298,602.0195151855353,-2.6669025658281016,22.710386319785577,-85.17849863193038,6.654441767310012,-38.4996230463463,-6.695862834199066,759.8826758783703,-6.743163473865108,1551.9153623512384,205.09145802520987,811.2128676813957,-1.7206841732891291,8.01804362107,14.861428288021873,17.98402472616892,506.65322250353216,6.998111031525085,545.6287611016185,-1.3575160374235054,0.4991103478700344,124.35007096726531,-5.43162121994484,18.493174834105204,-59.51704752423655,13.239108258098396,1.7783355109208547,-70.13990041336594,6.211147415532655,-11.015620774512966,-3.866654324003364,-15.645084077760039,-17.754957135398655,-0.8416328721422758,-7.873118140818393,-11.84278493819977,-0.09823231538608085,-14.228976884439986,-5.780300256857328,-20.527804311216773,-176.075028868886,124.41975664296345,-49.029609848850335,-7.613846757641624,6.798512164277606,-0.6624554234074105,38.78631756226339,-14.170640442189884,-21.067897851737655,-5.591826124589416,-129.3618945954035,-19.41683097011838,-9.961487924408646,-6.050274550342038,-7.80037252337397,-13.944482350073027,-18.434374137745152,-2.8889130156943197]},"drawn":{"light":[{"p":[[357.75,98.75],[357.25,95.25],[357.37,90.0],[357.63,90.25],[357.88,94.0]],"hole":false},{"p":[[13.5,98.75],[12.88,96.75],[12.25,96.5],[12.25,91.0],[14.0,90.0],[14.37,92.25],[13.87,98.25]],"hole":false},{"p":[[346.5,99.25],[346.12,98.75],[345.25,94.25],[345.0,89.5],[345.38,89.5],[345.87,92.0]],"hole":false},{"p":[[355.5,100.75],[354.25,98.75],[353.75,96.25],[353.5,92.0],[354.62,89.75],[355.5,90.25],[355.87,92.0],[355.87,100.25]],"hole":false},{"p":[[9.13,101.75],[8.75,100.75],[8.5,97.5],[8.12,96.75],[7.38,97.0],[5.25,93.75],[5.0,91.25],[4.63,91.75],[4.75,93.75],[4.5,94.5],[2.5,94.75],[2.25,90.0],[4.12,87.25],[4.88,87.5],[6.0,83.5],[6.5,84.0],[8.37,89.25],[9.0,88.25],[9.13,87.0],[9.38,87.5],[9.38,100.75]],"hole":false},{"p":[[184.25,102.5],[181.25,100.0],[180.12,100.0],[179.5,98.75],[180.25,93.5],[181.37,90.75],[184.5,91.75],[184.88,92.5],[184.88,100.75]],"hole":false},{"p":[[339.75,103.25],[338.25,96.75],[338.0,93.75],[338.88,94.5],[340.38,92.25],[341.5,92.25],[342.12,93.5],[342.25,94.75],[343.0,95.5],[343.37,97.75],[342.75,97.75],[341.38,99.5]],"hole":false},{"p":[[170.38,103.5],[170.0,102.75],[170.0,100.5],[170.75,93.0],[171.5,92.25],[172.5,89.75],[173.37,90.75],[174.25,90.75],[174.62,91.5],[174.62,99.75],[174.38,101.25],[173.5,102.5],[172.62,102.5],[171.75,103.5],[171.0,103.0]],"hole":false},{"p":[[34.87,103.75],[34.75,100.5],[37.0,83.75],[36.88,93.25],[35.62,101.25]],"hole":false},{"p":[[24.25,105.0],[22.0,101.0],[21.0,100.25],[20.13,100.5],[21.25,93.75],[21.63,95.5],[22.37,94.75],[24.25,94.75],[25.62,96.0],[24.87,102.75]],"hole":false},{"p":[[351.88,106.0],[351.5,105.25],[351.63,93.0],[352.12,94.0],[352.37,97.0],[352.37,102.75]],"hole":false},{"p":[[335.38,106.75],[334.75,105.75],[334.0,102.25],[334.0,99.5],[335.0,97.25],[335.0,95.5],[335.25,95.25],[337.12,103.5],[336.75,105.0],[336.12,105.0]],"hole":false},{"p":[[186.87,108.25],[186.0,102.75],[186.0,99.5],[188.25,89.5],[188.37,97.75],[187.62,104.75]],"hole":false},{"p":[[296.0,109.25],[294.5,100.25],[293.75,92.0],[294.13,92.0],[294.87,96.0],[296.12,106.5]],"hole":false},{"p":[[158.75,111.25],[158.25,108.75],[158.25,99.0],[158.75,95.0],[159.13,96.0],[159.62,101.0],[159.38,107.75]],"hole":false},{"p":[[148.5,111.25],[148.5,101.0],[149.13,99.75],[151.0,98.75],[155.87,93.75],[157.12,93.5],[156.88,95.0],[156.88,106.25],[155.5,107.5],[154.75,107.0],[152.62,107.5],[151.13,109.0],[149.0,112.5]],"hole":false},{"p":[[24.37,114.25],[24.25,112.5],[24.75,110.25],[25.0,106.0],[26.5,98.5],[27.12,98.25],[28.0,100.25],[29.63,96.75],[29.87,97.0],[29.87,100.25],[28.37,108.25],[27.88,109.0],[27.12,107.0]],"hole":false},{"p":[[204.37,116.25],[204.0,116.25],[204.0,113.5],[203.5,112.5],[199.0,109.5],[196.13,108.5],[195.5,106.75],[195.75,100.0],[196.25,94.5],[196.63,93.5],[197.88,95.75],[204.62,104.0],[204.37,110.0],[204.62,110.5],[205.75,107.5],[205.87,108.75]],"hole":false},{"p":[[313.37,116.5],[312.0,113.25],[311.0,108.75],[311.12,108.0],[312.63,111.5],[313.62,116.0]],"hole":false},{"p":[[146.37,119.25],[145.75,117.75],[145.25,112.75],[145.38,105.5],[145.87,107.0],[146.63,113.5],[146.63,118.75]],"hole":false},{"p":[[208.37,121.0],[207.75,119.75],[207.75,113.5],[208.75,108.5],[209.75,107.25],[210.38,108.5],[210.38,115.75],[209.62,119.75],[209.0,121.0]],"hole":false},{"p":[[296.63,132.75],[295.75,132.0],[294.5,129.25],[291.88,120.25],[293.12,122.5],[296.12,130.5]],"hole":false},{"p":[[125.12,134.25],[124.25,133.25],[124.0,131.75],[123.75,119.0],[123.5,118.25],[123.75,106.0],[124.13,103.75],[124.62,107.0],[124.88,118.25],[125.62,126.0],[125.62,133.25]],"hole":false},{"p":[[130.5,140.25],[129.25,133.25],[129.0,129.25],[129.25,110.0],[130.25,103.0],[130.5,102.5],[130.87,103.0],[131.37,110.75],[132.62,113.25],[134.5,113.25],[135.75,112.25],[138.87,106.5],[139.38,111.5],[139.38,121.25],[138.5,122.75],[139.13,125.25],[138.12,126.0],[136.37,124.0],[134.75,126.0],[132.12,125.5],[130.62,129.5],[130.87,140.25]],"hole":false},{"p":[[91.0,140.25],[91.0,139.0],[94.0,125.0],[95.37,122.25],[99.37,117.25],[99.88,117.5],[99.88,118.75],[100.88,120.25],[103.87,117.75],[104.5,118.0],[105.5,116.25],[107.0,111.0],[107.62,109.75],[107.87,110.0],[106.13,121.0],[106.13,126.0],[106.37,126.5],[109.25,118.75],[110.12,117.25],[110.62,117.5],[110.62,119.25],[108.12,131.25],[107.0,134.5],[106.25,134.25],[106.25,131.5],[105.75,129.0],[102.87,134.0],[102.25,136.5],[101.5,136.25],[101.25,134.0],[100.75,133.0],[97.75,131.5],[95.37,131.5],[93.87,134.0],[92.38,139.0],[91.5,140.5]],"hole":false},{"p":[[114.0,143.25],[114.75,137.75],[114.88,122.0],[115.75,121.5],[116.37,118.75],[118.37,117.75],[119.75,118.25],[121.63,116.5],[121.63,121.25],[120.87,126.25],[118.63,131.5],[117.62,135.25],[115.88,137.5],[114.88,142.25],[114.25,143.5]],"hole":false},{"p":[[219.37,144.25],[219.25,142.5],[220.0,137.25],[220.0,131.0],[217.75,126.5],[215.87,121.0],[214.62,125.25],[214.0,126.5],[213.75,126.25],[214.0,121.5],[215.5,111.0],[216.37,108.75],[217.38,110.5],[217.88,113.75],[218.63,115.75],[220.12,116.75],[221.5,116.75],[222.75,114.75],[223.5,111.25],[224.5,103.5],[224.88,103.5],[224.62,115.75],[224.37,116.5],[224.62,118.25],[223.87,127.75],[221.87,137.75],[220.87,141.25]],"hole":false},{"p":[[228.25,143.75],[228.25,140.0],[227.75,139.25],[227.75,137.0],[230.0,124.25],[230.12,127.75],[230.87,130.5],[232.25,124.75],[233.5,125.75],[237.5,121.75],[237.88,124.25],[238.5,125.25],[239.62,122.5],[239.13,129.75],[237.37,136.5],[236.87,139.5],[236.87,141.75],[236.25,144.5],[235.38,144.5],[233.62,140.0],[231.25,136.75],[230.38,137.5],[229.13,142.75],[228.5,144.0]],"hole":false},{"p":[[327.75,145.5],[326.5,144.0],[323.25,136.75],[318.25,122.75],[316.0,114.75],[313.5,93.25],[313.0,86.25],[313.25,85.0],[313.88,86.5],[317.12,103.75],[318.12,106.75],[319.25,107.25],[319.5,105.0],[319.87,105.0],[320.62,107.25],[321.0,106.75],[320.75,102.5],[323.12,94.75],[324.5,95.25],[327.12,98.75],[328.0,98.5],[328.62,100.5],[330.38,112.75],[329.25,110.25],[328.25,105.5],[327.5,104.0],[326.88,103.75],[325.87,106.5],[324.38,115.0],[324.38,116.75],[323.88,117.5],[322.25,115.5],[321.38,116.5],[321.38,122.25],[322.12,126.75],[324.38,135.75]],"hole":false},{"p":[[244.62,146.0],[244.25,145.25],[244.0,142.5],[244.25,141.75],[244.25,128.0],[244.75,124.5],[246.5,123.75],[247.12,122.75],[248.37,123.5],[249.13,121.25],[249.5,121.25],[251.38,124.75],[252.5,124.25],[255.13,132.0],[256.12,136.0],[256.88,141.75],[256.25,143.0],[253.37,143.0],[250.25,140.75],[247.12,142.0]],"hole":false},{"p":[[51.75,147.0],[51.75,145.5],[53.5,137.75],[53.75,135.25],[53.5,130.5],[51.12,128.0],[50.0,126.0],[48.88,125.5],[48.38,126.5],[47.37,131.75],[44.37,140.0],[43.0,142.25],[43.25,138.0],[45.0,127.75],[44.5,119.5],[43.75,117.25],[42.87,116.0],[40.0,121.5],[39.5,121.25],[41.5,113.75],[41.62,112.0],[42.5,110.75],[46.12,99.25],[46.87,100.0],[47.87,104.5],[48.12,107.0],[47.87,110.75],[48.12,111.75],[51.62,118.75],[54.63,121.75],[55.5,121.25],[57.5,117.25],[60.37,105.5],[60.62,105.5],[60.62,108.25],[55.62,136.25],[53.88,142.25]],"hole":false},{"p":[[264.25,148.0],[263.0,147.0],[260.5,143.0],[257.75,135.75],[256.25,129.25],[255.75,124.25],[256.25,120.0],[256.63,119.25],[257.12,119.5],[258.37,123.5],[260.87,134.25],[264.38,147.0]],"hole":false},{"p":[[307.88,149.0],[306.25,147.0],[303.75,141.75],[301.75,135.75],[300.5,130.0],[299.87,128.75],[299.13,130.5],[297.75,125.75],[297.25,118.5],[296.75,115.75],[296.88,114.0],[298.37,117.25],[301.0,117.25],[302.25,116.25],[303.0,114.75],[303.88,111.25],[307.88,107.75],[309.38,109.25],[311.12,114.0],[311.63,117.75],[310.13,118.0],[306.12,123.0],[304.62,125.75],[303.12,130.0],[303.12,132.75],[304.25,137.75],[305.62,142.25],[307.63,147.0]],"hole":false},{"p":[[293.37,131.25],[289.38,134.0],[288.25,136.5],[286.38,136.0],[285.5,137.5],[283.5,137.0],[282.88,137.5],[282.63,141.25],[283.12,144.25],[285.62,150.0],[285.87,151.5],[284.38,151.0],[279.75,146.5],[268.88,139.5],[268.37,140.75],[271.63,152.0],[271.5,153.0],[270.87,153.0],[269.38,151.0],[267.25,146.25],[263.25,133.25],[260.5,121.25],[259.75,114.5],[258.75,109.25],[258.25,103.25],[258.88,104.0],[261.38,113.25],[265.13,123.75],[265.75,123.25],[265.75,121.5],[266.25,119.25],[266.25,109.5],[266.5,109.25],[267.63,112.25],[272.63,119.75],[276.38,123.75],[279.62,126.25],[281.5,125.25],[283.37,122.75],[284.5,122.25],[285.87,118.25],[286.25,118.25],[286.88,116.75],[287.5,116.75],[291.63,125.25],[293.37,130.0]],"hole":false},{"p":[[58.5,138.75],[59.0,135.0],[61.5,126.0],[62.5,123.5],[63.0,124.25],[63.63,123.25],[65.75,117.75],[67.38,114.75],[68.12,115.0],[68.38,123.25],[70.25,123.75],[75.25,121.25],[77.5,119.25],[82.25,111.5],[81.88,114.25],[79.88,121.0],[79.88,122.75],[80.75,123.5],[83.0,121.25],[85.0,117.75],[87.5,109.5],[87.62,111.75],[87.13,114.5],[87.13,116.75],[87.5,117.25],[89.5,115.75],[91.25,112.25],[93.25,105.5],[93.87,104.75],[93.38,108.75],[91.13,119.75],[88.87,128.25],[83.38,143.0],[81.88,145.5],[75.75,153.0],[74.75,152.75],[75.0,150.25],[74.0,138.5],[73.5,137.5],[72.13,137.5],[70.75,140.0],[69.38,141.0],[69.25,136.5],[68.75,135.5],[64.75,132.5],[63.12,132.0],[62.0,130.5],[59.63,137.75]],"hole":false},{"p":[[47.75,165.5],[49.12,164.25],[50.0,164.75],[50.0,165.5]],"hole":false}],"glow":[{"p":[[138.37,118.5],[136.25,118.25],[136.25,115.5],[135.87,115.0],[135.38,115.5],[135.0,114.75],[137.88,111.5],[138.63,115.5]],"hole":false},{"p":[[48.5,116.0],[47.5,118.0],[45.62,120.0],[43.5,115.5],[42.63,115.25],[41.75,116.0],[41.62,115.5],[42.87,112.0],[46.5,111.75],[47.87,113.75]],"hole":false},{"p":[[305.25,120.5],[305.0,119.75],[305.25,118.0],[304.25,115.75],[304.25,114.5],[305.62,111.25],[308.0,109.75],[308.37,111.0],[308.37,113.75],[307.88,118.25],[306.5,117.75],[306.25,118.25],[306.38,119.75],[305.75,120.75]],"hole":false},{"p":[[103.87,123.5],[104.0,121.5],[105.5,119.0],[105.62,120.25],[104.63,122.5],[104.63,123.5]],"hole":false},{"p":[[222.75,123.75],[222.25,120.5],[221.13,120.0],[220.87,119.25],[222.5,118.25],[223.5,116.0],[223.12,118.0],[223.37,120.0],[223.12,123.25]],"hole":false},{"p":[[133.87,124.0],[136.88,120.0],[137.12,120.5],[137.0,122.0],[136.13,122.0],[134.5,124.5]],"hole":false},{"p":[[222.12,130.0],[221.5,128.75],[221.5,127.5],[222.0,125.25],[222.38,125.0],[222.62,125.5],[222.62,129.25]],"hole":false},{"p":[[129.88,130.75],[129.75,126.0],[130.0,125.75],[130.38,126.75]],"hole":false},{"p":[[107.0,131.25],[107.25,127.5],[108.75,122.0],[109.12,122.0],[108.12,128.75],[107.62,130.75]],"hole":false},{"p":[[117.25,132.25],[117.5,126.0],[118.0,125.75],[118.87,127.25],[117.62,132.25]],"hole":false},{"p":[[92.25,136.75],[92.5,134.5],[94.25,127.5],[96.62,122.25],[97.0,122.25],[97.0,123.0],[96.0,124.5],[95.62,127.25],[97.13,129.25],[100.0,130.75],[98.87,131.0],[97.25,129.5],[94.88,130.0]],"hole":false},{"p":[[324.25,137.5],[319.75,126.25],[316.75,116.25],[315.75,110.25],[315.25,102.5],[314.25,95.25],[314.38,94.0],[315.62,98.0],[317.12,106.25],[318.37,108.75],[321.25,109.5],[323.37,107.25],[324.87,107.5],[323.88,114.75],[323.37,115.5],[321.75,114.0],[321.12,114.5],[320.62,118.5],[320.62,120.75],[321.38,125.25]],"hole":false},{"p":[[54.0,138.25],[54.5,132.0],[55.5,128.25],[55.75,125.25],[55.5,123.5],[58.0,118.0],[58.38,118.0],[57.37,124.75],[55.88,130.5],[55.13,135.25],[54.37,138.25]],"hole":false},{"p":[[44.12,138.75],[44.0,137.5],[45.0,133.75],[45.5,130.0],[45.88,130.0],[45.88,132.25]],"hole":false},{"p":[[304.25,140.25],[302.5,136.25],[301.5,132.25],[301.25,129.5],[300.0,123.75],[300.0,121.5],[300.38,120.75],[303.12,122.75],[304.38,122.5],[304.13,124.25],[302.37,128.5],[302.37,131.75]],"hole":false},{"p":[[255.87,140.75],[255.38,141.0],[254.75,140.0],[253.12,140.5],[251.25,138.5],[249.37,138.0],[249.75,136.25],[249.37,134.75],[247.12,135.5],[246.5,133.5],[247.5,131.75],[248.12,133.25],[249.0,133.75],[249.37,132.25],[248.12,130.5],[248.25,129.75],[249.75,129.25],[251.25,126.75],[253.0,128.25],[254.37,131.5],[255.87,138.0]],"hole":false},{"p":[[235.62,142.0],[234.37,139.0],[232.25,135.75],[232.0,133.5],[232.5,130.5],[233.5,128.25],[234.62,126.75],[236.0,126.25],[236.38,127.0],[236.38,131.25],[236.12,133.75],[235.62,135.0],[235.62,140.75],[235.87,141.5]],"hole":false},{"p":[[263.12,145.25],[262.37,145.0],[260.75,142.0],[258.25,135.25],[257.5,131.75],[257.25,127.5],[257.63,126.75],[258.88,128.5]],"hole":false},{"p":[[259.75,111.25],[260.62,112.5],[264.62,125.25],[265.62,127.25],[266.5,125.75],[267.25,119.0],[269.5,119.75],[270.0,117.75],[271.12,119.75],[275.13,124.25],[279.38,127.25],[280.75,127.25],[283.88,124.25],[285.5,124.25],[286.88,122.75],[288.0,123.25],[288.75,121.25],[290.62,124.25],[292.63,130.25],[292.0,131.0],[290.87,131.0],[289.75,132.5],[287.88,133.0],[287.63,133.75],[287.88,135.25],[287.63,135.5],[286.5,134.0],[285.87,134.0],[285.0,136.0],[283.88,136.0],[282.5,134.75],[281.88,135.5],[282.12,142.25],[282.88,145.75],[284.38,149.0],[284.13,149.5],[280.75,146.0],[276.12,143.5],[271.0,139.5],[268.12,138.5],[267.75,139.25],[267.88,140.75],[269.87,147.5],[270.38,150.0],[270.13,150.5],[269.0,149.0],[267.25,144.75],[263.0,130.25],[261.5,123.25]],"hole":false},{"p":[[63.0,129.75],[63.0,128.5],[65.0,121.5],[67.13,116.75],[66.88,118.75],[65.88,121.5],[65.88,122.75],[68.12,125.75],[76.25,121.75],[77.5,120.75],[79.63,117.25],[79.88,118.25],[78.63,123.25],[79.38,124.75],[81.25,124.75],[83.87,121.75],[85.0,122.25],[86.88,119.75],[89.25,118.25],[92.0,112.25],[91.13,117.75],[88.63,127.25],[84.12,140.0],[80.25,147.0],[76.25,151.5],[75.75,151.25],[75.75,148.0],[74.75,137.0],[72.62,136.0],[71.37,137.0],[70.25,139.0],[69.5,135.0],[66.75,132.5],[63.63,131.0]],"hole":false}],"deep":[{"p":[[139.13,7.25],[140.75,-2.0],[148.0,-24.75],[150.0,-27.5]],"hole":false},{"p":[[90.12,45.0],[93.75,24.0],[95.25,20.75],[95.37,23.75]],"hole":false},{"p":[[167.0,55.25],[168.5,31.0],[171.25,9.0],[179.75,-23.5],[183.75,-33.25],[176.37,-6.5],[174.88,4.75],[175.5,5.25],[178.37,-1.25],[178.37,2.25],[171.63,38.25]],"hole":false},{"p":[[238.12,55.75],[237.5,55.25],[237.5,46.5],[240.0,-17.75],[239.5,-43.0],[238.37,-51.75],[236.75,-43.25],[235.5,-51.5],[233.25,-58.75],[232.75,-70.5],[232.12,-72.5],[230.87,-68.0],[229.62,-57.5],[229.5,-34.75],[226.75,-60.0],[225.25,-56.0],[224.13,-49.5],[223.25,6.25],[222.5,-1.25],[222.25,-16.0],[221.75,-17.25],[218.5,3.25],[218.0,0.75],[219.25,-37.75],[218.63,-43.0],[212.12,-26.5],[205.87,-5.5],[200.75,15.0],[200.25,13.0],[205.75,-20.0],[210.25,-40.75],[209.75,-42.0],[196.25,-22.0],[188.75,-7.0],[186.87,-7.0],[180.75,7.5],[185.75,-11.5],[192.12,-28.5],[190.38,-29.5],[187.38,-26.25],[188.75,-30.25],[197.62,-44.25],[207.75,-54.75],[213.12,-63.75],[218.0,-68.75],[225.5,-81.0],[225.5,-82.5],[219.0,-79.0],[227.38,-91.0],[227.0,-92.0],[212.12,-92.5],[206.63,-91.0],[195.87,-84.0],[190.87,-79.0],[185.0,-70.25],[183.87,-72.0],[178.63,-56.5],[169.13,-18.75],[168.37,-17.5],[166.88,-19.5],[165.38,-17.25],[161.88,-9.0],[156.63,8.75],[156.75,0.5],[159.25,-15.5],[168.0,-36.25],[173.0,-45.5],[177.25,-57.5],[176.63,-58.5],[168.0,-48.5],[160.38,-29.0],[157.88,-14.75],[152.12,8.5],[145.62,41.75],[146.25,27.5],[148.75,8.0],[152.5,-14.0],[157.75,-32.75],[158.25,-40.5],[161.37,-47.25],[174.0,-63.25],[176.0,-68.0],[168.63,-67.0],[159.13,-63.0],[154.38,-59.0],[146.37,-49.0],[147.5,-54.25],[152.88,-65.0],[152.12,-65.5],[147.88,-61.0],[144.62,-55.25],[139.88,-43.0],[132.5,-7.0],[132.0,-9.25],[132.0,-21.5],[133.25,-48.25],[128.63,-29.5],[125.62,-1.5],[123.0,32.0],[119.5,-33.5],[118.0,-54.0],[116.87,-59.25],[115.88,-55.0],[115.88,-44.25],[113.38,-9.75],[112.62,-5.75],[112.0,-6.25],[112.0,-13.0],[114.5,-32.25],[114.5,-39.5],[113.87,-42.75],[112.62,-32.75],[112.0,-32.25],[112.0,-58.5],[113.5,-64.75],[114.25,-72.25],[115.25,-94.5],[116.0,-95.25],[116.37,-94.0],[116.13,-76.25],[119.37,-64.75],[119.88,-66.75],[125.0,-69.75],[125.62,-72.25],[126.75,-72.25],[127.38,-74.75],[129.5,-75.25],[129.88,-77.25],[131.25,-77.75],[131.88,-79.75],[134.0,-80.25],[134.75,-82.25],[137.25,-83.25],[138.12,-85.25],[141.0,-85.75],[141.88,-88.0],[144.5,-88.75],[145.12,-90.75],[148.63,-93.75],[175.5,-95.75],[185.25,-93.25],[185.5,-91.75],[192.75,-90.75],[202.12,-96.25],[218.0,-96.75],[221.37,-100.25],[248.0,-100.25],[247.37,-86.75],[245.62,-77.0],[246.12,-73.25],[248.12,-72.0],[248.12,-19.25],[246.38,-1.0],[246.38,13.25],[244.62,4.75]],"hole":false},{"p":[[266.5,58.25],[257.5,23.25],[257.88,19.75],[260.25,19.75],[261.63,23.5],[265.62,48.5]],"hole":false},{"p":[[309.5,71.75],[308.5,67.25],[306.0,43.25],[305.5,25.0],[308.62,34.0],[310.62,45.0],[310.62,61.75]],"hole":false},{"p":[[292.0,87.5],[288.75,70.5],[285.5,62.25],[278.62,49.5],[274.38,44.0],[273.88,45.25],[278.12,66.5],[278.88,73.25],[268.75,37.75],[266.0,24.75],[265.62,19.75],[279.5,19.75],[280.13,23.25],[282.0,25.25],[283.37,29.75],[285.87,32.25],[287.37,30.75],[288.12,31.5],[290.38,53.5]],"hole":false},{"p":[[288.0,53.75],[287.0,47.5],[283.88,41.0],[279.75,36.0],[277.37,36.5],[278.37,39.75],[287.37,54.75]],"hole":true},{"p":[[71.88,97.75],[78.75,64.0],[84.25,41.0],[83.38,40.5],[69.38,67.25],[66.13,75.0],[64.12,82.75],[63.75,73.0],[65.0,24.5],[65.88,24.5],[66.37,28.25],[67.25,29.25],[70.88,23.75],[74.75,23.75],[76.37,25.25],[79.75,23.75],[80.62,19.75],[91.75,19.75],[91.62,23.75]],"hole":false},{"p":[[66.62,53.25],[67.75,54.25],[70.88,48.75],[76.25,43.25],[81.37,33.25],[76.13,35.5],[71.37,40.5],[67.62,47.5]],"hole":true},{"p":[[67.13,62.25],[68.38,61.75],[72.38,53.75],[73.87,48.75],[72.62,49.0],[68.87,55.25]],"hole":true},{"p":[[15.75,99.5],[15.75,83.5],[16.75,83.25],[20.62,67.5],[19.62,78.75]],"hole":false},{"p":[[331.25,102.75],[329.75,97.25],[326.5,69.0],[320.0,27.25],[320.38,23.75],[324.0,23.75],[324.87,25.5],[329.13,48.0],[329.62,54.75],[328.88,58.75],[326.63,55.75],[326.12,57.25],[331.38,99.5]],"hole":false},{"p":[[342.37,142.5],[347.37,146.75],[352.5,147.75],[354.87,149.75],[346.12,150.0]],"hole":false},{"p":[[165.75,150.0],[161.75,149.75],[161.5,127.5],[162.0,120.5],[163.25,116.0],[164.62,140.75]],"hole":false},{"p":[[10.12,150.0],[17.25,145.75],[21.88,139.75],[27.0,126.75],[29.25,118.25],[32.75,101.25],[35.5,77.25],[35.75,70.5],[34.75,67.75],[36.0,55.25],[36.25,46.5],[34.38,46.0],[34.25,44.5],[37.0,32.0],[39.25,25.0],[40.75,23.75],[41.12,30.25],[39.87,41.5],[38.12,71.25],[32.13,111.75],[29.12,122.5],[27.88,129.75],[24.87,139.75],[20.5,150.0]],"hole":false}],"lines":[{"p":[[29.13,164.0],[35.88,156.38],[41.02,148.75],[45.23,141.12],[47.82,133.5]],"w":0.78},{"p":[[151.81,164.0],[148.92,158.33],[146.52,152.67],[145.23,147.0]],"w":0.79},{"p":[[197.98,164.0],[201.91,159.0],[204.32,154.0],[205.69,149.0]],"w":1.02},{"p":[[341.15,164.0],[333.89,156.7],[328.37,149.4],[324.51,142.1],[321.52,134.8],[319.33,127.5]],"w":0.78},{"p":[[180.98,163.0],[184.4,154.75],[186.39,146.5],[187.61,138.25],[188.47,130.0]],"w":0.9},{"p":[[166.91,162.0],[164.97,154.98],[164.24,147.95],[163.95,140.93],[163.75,133.91],[163.75,126.89],[163.75,119.86],[163.76,112.84],[164.12,105.82],[164.5,98.8],[164.5,91.77],[164.76,84.75],[165.13,77.73],[165.63,70.7],[166.32,63.68],[167.08,56.66],[167.84,49.64],[168.59,42.61],[169.34,35.59],[170.2,28.57],[170.86,21.55],[171.41,14.52],[171.46,7.5]],"w":0.72},{"p":[[12.47,156.5],[15.91,149.22],[22.19,141.94],[25.38,134.67],[27.71,127.39],[29.41,120.11],[31.03,112.83],[32.39,105.56],[33.62,98.28],[34.72,91.0],[35.62,83.72],[36.42,76.44],[37.25,69.17],[38.0,61.89],[38.46,54.61],[36.24,47.33],[37.7,40.06],[38.9,32.78],[40.49,25.5]],"w":0.89},{"p":[[355.35,156.0],[347.42,148.75],[342.01,141.5],[338.81,134.25],[336.34,127.0],[334.38,119.75],[332.95,112.5],[331.63,105.25],[330.43,98.0],[329.41,90.75],[328.59,83.5],[327.74,76.25],[326.78,69.0],[325.76,61.75],[324.78,54.5],[323.89,47.25],[322.92,40.0],[321.87,32.75],[321.0,25.5]],"w":0.95},{"p":[[77.18,154.5],[81.91,147.25],[85.59,140.0],[88.45,132.75],[90.65,125.5],[92.34,118.25],[93.66,111.0]],"w":0.62},{"p":[[169.45,154.5],[168.92,149.83],[168.29,145.17],[167.83,140.5]],"w":0.6},{"p":[[11.47,150.0],[14.96,144.33],[17.36,138.67],[19.0,133.0]],"w":0.75},{"p":[[162.25,149.5],[162.02,141.3],[161.81,133.1],[161.75,124.9],[161.77,116.7],[162.0,108.5]],"w":0.73},{"p":[[353.5,149.5],[349.84,144.5],[347.1,139.5],[345.64,134.5]],"w":0.68},{"p":[[358.73,149.0],[355.62,141.8],[353.49,134.6],[351.94,127.4],[350.71,120.2],[349.95,113.0]],"w":0.91},{"p":[[264.8,145.0],[262.88,137.17],[261.02,129.33],[259.37,121.5]],"w":0.65},{"p":[[9.24,144.5],[11.04,136.95],[12.47,129.4],[13.55,121.85],[14.36,114.3],[15.03,106.75],[15.78,99.2],[16.48,91.65],[17.48,84.1],[19.42,76.55],[20.81,69.0]],"w":0.8},{"p":[[144.0,135.0],[143.73,129.5],[143.34,124.0],[142.94,118.5]],"w":0.55},{"p":[[59.68,122.0],[60.72,114.5],[61.8,107.0],[62.61,99.5],[63.24,92.0],[63.61,84.5],[64.19,77.0],[64.61,69.5],[65.09,62.0],[66.71,54.5],[69.36,47.0],[68.97,39.5],[76.27,32.0],[84.64,24.5]],"w":0.74},{"p":[[210.93,121.0],[211.72,113.57],[212.07,106.13],[212.78,98.7],[213.46,91.27],[213.87,83.83],[214.4,76.4],[214.93,68.97],[215.43,61.53],[215.97,54.1],[216.55,46.67],[217.13,39.23],[217.71,31.8],[218.32,24.37],[218.9,16.93],[219.25,9.5]],"w":0.75},{"p":[[67.63,113.0],[69.79,105.96],[71.58,98.92],[73.28,91.88],[74.92,84.85],[76.5,77.81],[78.11,70.77],[79.86,63.73],[81.77,56.69],[83.65,49.65],[85.53,42.62],[87.37,35.58],[89.18,28.54],[89.92,21.5]],"w":0.93},{"p":[[294.95,112.0],[294.02,104.62],[293.06,97.25],[292.35,89.88],[291.72,82.5],[290.92,75.12],[289.85,67.75],[288.1,60.38],[286.11,53.0],[283.72,45.62],[283.0,38.25],[279.63,30.88],[272.67,23.5]],"w":0.77},{"p":[[287.92,111.5],[286.08,104.0],[284.42,96.5],[282.48,89.0],[280.69,81.5],[279.04,74.0],[277.5,66.5],[275.68,59.0],[273.02,51.5],[271.19,44.0],[269.43,36.5],[267.91,29.0],[267.66,21.5]],"w":0.78},{"p":[[349.39,108.5],[348.84,100.75],[348.23,93.0],[347.57,85.25],[346.37,77.5]],"w":0.85},{"p":[[313.64,106.0],[312.28,98.68],[311.33,91.36],[310.51,84.05],[309.77,76.73],[309.14,69.41],[308.61,62.09],[307.93,54.77],[307.27,47.45],[306.72,40.14],[306.17,32.82],[305.48,25.5]],"w":0.79},{"p":[[143.0,105.5],[142.87,98.21],[142.77,90.93],[143.1,83.64],[143.49,76.36],[144.03,69.07],[144.51,61.79],[144.95,54.5]],"w":0.59},{"p":[[10.88,101.5],[11.0,94.42],[11.0,87.33],[11.0,80.25],[11.0,73.17],[11.0,66.08],[11.15,59.0]],"w":0.72},{"p":[[350.25,91.5],[350.25,84.25],[350.25,77.0],[350.25,69.75],[350.06,62.5]],"w":0.8},{"p":[[271.89,84.5],[270.68,77.5],[269.29,70.5],[267.72,63.5],[266.21,56.5],[264.95,49.5],[263.82,42.5],[262.67,35.5],[261.09,28.5],[259.58,21.5]],"w":0.75},{"p":[[31.86,84.0],[33.1,75.75],[34.49,67.5],[35.84,59.25],[36.97,51.0]],"w":0.71},{"p":[[333.95,83.0],[332.14,74.62],[330.04,66.25],[328.22,57.88],[326.39,49.5]],"w":0.87},{"p":[[14.13,81.5],[14.25,73.67],[14.25,65.83],[14.02,58.0]],"w":0.71},{"p":[[23.36,81.5],[23.87,76.0],[24.57,70.5],[25.32,65.0]],"w":0.82},{"p":[[342.2,78.5],[341.71,71.5],[340.95,64.5],[340.21,57.5]],"w":0.68},{"p":[[84.18,75.5],[85.52,67.79],[87.23,60.07],[88.83,52.36],[90.24,44.64],[91.84,36.93],[93.49,29.21],[95.06,21.5]],"w":0.72},{"p":[[192.76,74.5],[193.29,67.5],[193.86,60.5],[194.53,53.5],[195.41,46.5],[196.25,39.5],[197.11,32.5],[197.97,25.5],[198.84,18.5],[199.82,11.5],[200.67,4.5]],"w":0.78},{"p":[[353.12,74.5],[352.85,66.38],[352.62,58.25],[352.0,50.12],[352.0,42.0]],"w":0.81},{"p":[[356.75,72.0],[356.53,65.0],[356.24,58.0],[355.81,51.0],[355.07,44.0]],"w":0.76},{"p":[[66.94,70.0],[70.23,62.2],[74.51,54.4],[78.12,46.6],[81.67,38.8],[85.92,31.0]],"w":0.91},{"p":[[253.41,70.0],[252.5,62.93],[251.46,55.86],[250.48,48.79],[249.49,41.71],[248.45,34.64],[247.54,27.57],[246.8,20.5],[246.23,13.43],[245.85,6.36],[245.91,-0.71],[246.0,-7.79],[246.22,-14.86],[246.46,-21.93],[245.95,-29.0]],"w":0.71},{"p":[[338.66,69.5],[337.91,63.33],[337.03,57.17],[336.36,51.0]],"w":0.86},{"p":[[31.8,65.5],[32.77,60.67],[33.98,55.83],[35.11,51.0]],"w":0.58},{"p":[[99.09,64.5],[99.97,57.33],[101.23,50.17],[102.5,43.0],[103.69,35.83],[104.76,28.67],[105.55,21.5]],"w":1.03},{"p":[[237.52,63.5],[237.79,56.21],[238.4,48.93],[239.05,41.64],[239.88,34.36],[240.74,27.07],[241.5,19.79],[242.22,12.5],[243.03,5.21],[243.0,-2.07],[242.75,-9.36],[242.66,-16.64],[242.5,-23.93],[242.51,-31.21],[243.11,-38.5]],"w":0.8},{"p":[[28.19,63.0],[29.08,58.0],[30.11,53.0],[30.66,48.0]],"w":0.82},{"p":[[102.48,62.0],[104.12,53.9],[105.62,45.8],[106.97,37.7],[108.32,29.6],[109.36,21.5]],"w":0.85},{"p":[[249.12,62.0],[247.82,54.4],[246.48,46.8],[245.32,39.2],[244.14,31.6],[243.33,24.0]],"w":0.7},{"p":[[330.7,61.5],[329.63,54.3],[328.34,47.1],[326.91,39.9],[325.55,32.7],[324.43,25.5]],"w":0.77},{"p":[[42.8,57.5],[43.24,49.5],[43.75,41.5],[44.28,33.5],[44.56,25.5]],"w":0.79},{"p":[[122.75,55.5],[123.0,48.14],[123.0,40.79],[123.0,33.43],[122.94,26.07],[122.46,18.71],[122.01,11.36],[121.83,4.0]],"w":0.57},{"p":[[7.5,53.5],[7.34,48.67],[7.19,43.83],[7.01,39.0]],"w":0.78},{"p":[[144.15,50.5],[145.06,42.83],[146.22,35.17],[147.36,27.5],[148.49,19.83],[149.8,12.17],[151.03,4.5],[152.4,-3.17],[152.76,-10.83],[153.84,-18.5]],"w":0.72},{"p":[[172.59,48.5],[173.49,41.3],[174.62,34.1],[176.09,26.9],[177.77,19.7],[179.57,12.5],[181.47,5.3],[183.29,-1.9],[185.42,-9.1],[187.68,-16.3],[189.75,-23.5]],"w":0.64},{"p":[[302.89,48.5],[302.52,40.83],[302.15,33.17],[301.69,25.5]],"w":0.74},{"p":[[47.01,47.5],[47.55,40.17],[48.03,32.83],[48.59,25.5]],"w":0.57},{"p":[[224.0,47.5],[223.97,40.5],[223.53,33.5],[223.3,26.5],[223.25,19.5],[223.25,12.5],[223.25,5.5],[223.25,-1.5],[223.05,-8.5],[223.0,-15.5],[223.0,-22.5],[222.83,-29.5]],"w":0.63},{"p":[[212.77,47.0],[213.17,39.0],[213.45,31.0],[213.5,23.0],[213.75,15.0],[213.52,7.0]],"w":0.64},{"p":[[333.06,47.0],[331.85,41.33],[330.37,35.67],[327.98,30.0]],"w":0.66},{"p":[[320.97,43.5],[320.34,37.5],[319.5,31.5],[318.74,25.5]],"w":0.68},{"p":[[171.34,37.5],[172.26,30.35],[173.3,23.2],[174.54,16.05],[175.99,8.9],[177.75,1.75],[179.79,-5.4],[182.02,-12.55],[184.55,-19.7],[187.55,-26.85],[190.46,-34.0]],"w":1.05},{"p":[[201.8,37.0],[202.64,29.0],[203.59,21.0],[204.59,13.0],[205.81,5.0],[207.25,-3.0]],"w":0.66},{"p":[[133.36,35.5],[134.63,28.4],[136.09,21.3],[137.43,14.2],[139.04,7.1],[140.84,0.0],[142.87,-7.1],[144.98,-14.2],[147.38,-21.3],[150.46,-28.4],[153.64,-35.5]],"w":0.61},{"p":[[199.39,29.0],[200.29,21.45],[201.23,13.91],[202.44,6.36],[203.7,-1.18],[205.11,-8.73],[206.82,-16.27],[209.18,-23.82],[211.15,-31.36],[212.23,-38.91],[214.07,-46.45],[216.52,-54.0]],"w":0.79},{"p":[[245.12,26.5],[244.9,22.17],[244.58,17.83],[244.27,13.5]],"w":0.56},{"p":[[156.09,14.5],[157.05,7.0],[158.28,-0.5],[158.93,-8.0],[160.12,-15.5],[161.57,-23.0]],"w":0.59},{"p":[[217.52,13.0],[218.01,5.58],[218.54,-1.83],[219.19,-9.25],[219.74,-16.67],[220.4,-24.08],[220.97,-31.5],[221.88,-38.92],[222.45,-46.33],[223.22,-53.75],[224.71,-61.17],[226.13,-68.58],[227.92,-76.0]],"w":0.73},{"p":[[173.68,8.0],[174.8,0.57],[176.22,-6.86],[177.81,-14.29],[179.87,-21.71],[182.1,-29.14],[184.83,-36.57],[187.28,-44.0]],"w":0.71},{"p":[[125.0,6.5],[125.4,-1.12],[125.73,-8.75],[126.34,-16.38],[126.94,-24.0],[127.66,-31.62],[128.87,-39.25],[130.33,-46.88],[131.75,-54.5]],"w":0.68},{"p":[[172.77,4.0],[173.27,-4.1],[173.74,-12.2],[174.27,-20.3],[175.11,-28.4],[176.11,-36.5]],"w":0.62},{"p":[[208.65,-3.5],[209.88,-10.67],[211.4,-17.83],[212.84,-25.0]],"w":0.63},{"p":[[112.75,-6.5],[113.04,-13.83],[113.7,-21.17],[114.35,-28.5],[114.88,-35.83],[115.24,-43.17],[115.19,-50.5]],"w":0.9},{"p":[[121.73,-7.0],[121.49,-14.43],[121.24,-21.86],[120.81,-29.29],[120.29,-36.71],[119.74,-44.14],[119.3,-51.57],[118.98,-59.0]],"w":0.7},{"p":[[167.59,-10.5],[168.19,-15.33],[169.14,-20.17],[169.76,-25.0]],"w":0.56},{"p":[[154.91,-15.0],[156.29,-22.83],[158.11,-30.67],[159.8,-38.5]],"w":0.68},{"p":[[230.74,-19.0],[230.2,-26.75],[229.61,-34.5],[229.02,-42.25],[228.61,-50.0],[228.54,-57.75],[229.05,-65.5]],"w":0.69},{"p":[[163.9,-22.0],[165.09,-26.67],[166.74,-31.33],[167.88,-36.0]],"w":0.54},{"p":[[192.29,-22.5],[193.48,-26.33],[195.36,-30.17],[196.92,-34.0]],"w":0.57},{"p":[[137.94,-24.5],[139.77,-31.92],[142.59,-39.33],[145.23,-46.75],[148.94,-54.17],[154.03,-61.58],[158.3,-69.0]],"w":0.68},{"p":[[201.63,-28.5],[204.84,-37.67],[210.1,-46.83],[214.05,-56.0]],"w":0.65},{"p":[[191.65,-30.5],[195.02,-37.69],[200.76,-44.88],[206.24,-52.06],[212.05,-59.25],[218.02,-66.44],[223.19,-73.62],[229.02,-80.81],[233.07,-88.0]],"w":1.09},{"p":[[172.9,-32.5],[170.87,-40.43],[167.15,-48.36],[172.55,-56.29],[178.39,-64.21],[181.85,-72.14],[184.84,-80.07],[189.41,-88.0]],"w":0.75},{"p":[[112.75,-34.5],[112.75,-42.67],[112.75,-50.83],[112.75,-59.0]],"w":0.71},{"p":[[155.59,-35.0],[157.32,-38.83],[159.56,-42.67],[161.02,-46.5]],"w":0.76},{"p":[[237.18,-35.5],[237.05,-40.17],[236.76,-44.83],[236.63,-49.5]],"w":0.55},{"p":[[133.86,-36.0],[135.02,-43.43],[136.37,-50.86],[138.16,-58.29],[140.41,-65.71],[143.3,-73.14],[148.24,-80.57],[166.77,-88.0]],"w":0.85},{"p":[[247.25,-40.5],[247.25,-47.83],[247.1,-55.17],[247.25,-62.5]],"w":0.59},{"p":[[240.25,-45.5],[240.15,-54.5],[240.25,-63.5],[240.19,-72.5]],"w":0.66},{"p":[[179.02,-46.0],[181.14,-53.0],[184.27,-60.0],[188.48,-67.0],[195.77,-74.0],[205.36,-81.0],[216.26,-88.0]],"w":0.78},{"p":[[242.51,-53.5],[242.97,-60.0],[243.01,-66.5],[243.0,-73.0]],"w":0.6},{"p":[[145.67,-58.5],[147.32,-62.5],[150.12,-66.5],[152.69,-70.5]],"w":0.6},{"p":[[133.89,-61.5],[136.76,-70.33],[141.61,-79.17],[148.79,-88.0]],"w":0.63},{"p":[[183.22,-64.5],[185.33,-72.33],[190.69,-80.17],[198.97,-88.0]],"w":0.69},{"p":[[208.05,-71.0],[214.99,-76.67],[221.87,-82.33],[227.03,-88.0]],"w":0.78}]}}
+\ No newline at end of file
+diff --git a/tools/ScarletRenderer/avatar/panels.py b/tools/ScarletRenderer/avatar/panels.py
+new file mode 100644
+index 0000000..2583730
+--- /dev/null
++++ b/tools/ScarletRenderer/avatar/panels.py
+@@ -0,0 +1,263 @@
++"""Hair as overlapping panels on one measured dome. Bind mm, Y up, +X wearer's left.
++
++A lock is a strip with a painted outside, a thin rolled edge and a plain inside.
++On the head its section follows the dome, so the silhouette stays one curve and
++only a few overlaps read as lines. Off the head it hangs by its own frame.
++Numpy only: Blender rebuilds the same pieces.
++"""
++import numpy as np
++
++from letizia import norm, resample
++from parts import Piece
++
++# Columns of a station. la and lb lift the edges towards smaller and larger azimuth.
++X, Y, Z, W, T, ANGLE, HOLD, LA, LB = range(9)
++AXIS = 10.
++
++
++class Dome:
++    """Star-shaped envelope: radius from a centre as a polynomial of the direction."""
++
++    def __init__(self, data):
++        self.center = np.array(data["center"], float)
++        self.coef = np.array(data["coef"], float)
++        n = data["degree"]
++        self.powers = [(a, b, m-a-b) for m in (n, n-1) for a in range(m+1) for b in range(m+1-a)]
++
++    def radius(self, d):
++        flat = d.reshape(-1, 3)
++        p = [np.cumprod(np.column_stack([np.ones(len(flat))]+[flat[:, i]]*8), axis=1) for i in range(3)]
++        out = np.zeros(len(flat))
++        for c, (a, b, e) in zip(self.coef, self.powers):
++            out += c*p[0][:, a]*p[1][:, b]*p[2][:, e]
++        return out.reshape(d.shape[:-1])
++
++    def on(self, p, lift=0.):
++        """Radial projection, then lift in mm."""
++        d = norm(np.asarray(p, float)-self.center)
++        return self.center+d*(self.radius(d)+lift)[..., None]
++
++    def height(self, p):
++        q = np.asarray(p, float)-self.center
++        n = np.linalg.norm(q, axis=-1)
++        return n-self.radius(q/np.maximum(n, 1e-9)[..., None])
++
++    def at(self, azimuth, y):
++        """Azimuth in degrees about the head axis: 0 front, 90 her left, 180 back."""
++        a, r = np.radians(azimuth), 90.
++        side = np.array([np.sin(a), 0., np.cos(a)])
++        base = np.array([0., y, AXIS])
++        for _ in range(16):
++            r -= .7*float(self.height(base+r*side))
++        return base+r*side
++
++    def over(self, x, z):
++        y = 1550.
++        for _ in range(26):
++            y -= .7*float(self.height(np.array([x, y, z])))
++        return np.array([x, y, z])
++
++
++def frames(dome, q):
++    """Across and outward for every ring: the dome while held, then the given azimuth."""
++    p, hold = q[:, :3], np.clip(q[:, HOLD], 0, 1)[:, None]
++    t = norm(np.gradient(p, axis=0))
++    a = np.radians(q[:, ANGLE])
++    free = np.column_stack((np.sin(a), np.zeros(len(a)), np.cos(a)))
++    n = norm(hold*norm(p-dome.center)+(1-hold)*free)
++    w = np.cross(n, t)
++    # A root heading straight out of the crown has no reliable side. Carry it back.
++    good = np.linalg.norm(w, axis=1) > .25
++    first = int(np.argmax(good))
++    w[:first] = w[first]
++    for j in range(1, len(w)):
++        prev = w[j-1]-t[j]*(w[j-1]@t[j])
++        if w[j]@prev < 0:
++            w[j] *= -1
++        w[j] = norm(norm(w[j])+.35*norm(prev))
++    w = norm(w-t*(w*t).sum(1, keepdims=True))
++    return t, w, np.cross(t, w)
++
++
++def open_folds(p, made, room=.55):
++    """Every section must keep advancing. Pull a crowded inner edge to its axis."""
++    axis = made["axis"][:, None]
++    for _ in range(6):
++        step = np.diff(p, axis=0)
++        t = norm(np.diff(made["axis"], axis=0))[:, None]
++        short = (step*t).sum(2) < room
++        if not short.any():
++            break
++        bad = np.zeros(p.shape[:2])
++        bad[:-1] += short
++        bad[1:] += short
++        for _ in range(3):
++            bad = np.maximum(bad, np.pad(bad, ((1, 1), (0, 0)))[:-2]*.8)
++            bad = np.maximum(bad, np.pad(bad, ((1, 1), (0, 0)))[2:]*.8)
++        p = p+(axis-p)*(.22*np.clip(bad, 0, 1))[..., None]
++    return p
++
++
++def columns(width):
++    """Parameters across the outside, +1 to -1, then back along the inside."""
++    top = int(np.clip(np.ceil(2*width/1.55), 8, 46))+1
++    low = max(3, top//5)
++    v = np.linspace(1, -1, top)
++    v = .72*v+.28*np.sin(np.pi/2*v)
++    back = np.linspace(-1, 1, low+2)[1:-1]
++    return np.r_[v, back], np.r_[np.ones(top, bool), np.zeros(low, bool)]
++
++
++def build(dome, track):
++    """Rings of one lock and, per vertex, its place on the strip in mm."""
++    step = track.get("step", 4.2)
++    q = resample(track["keys"], step)
++    u, outside = columns(q[:, W].max())
++    p, width, thick = q[:, :3], q[:, W], q[:, T]
++    t, w, n = frames(dome, q)
++    arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
++    s = arc[:, None]*np.ones(len(u))
++    if "ends" in track:
++        # Cut the end into points: every column stops at its own length.
++        cut = np.interp(u, *np.array(sorted(track["ends"]), float).T)
++        reach = track.get("reach", 46.)
++        s = s-cut*np.clip((s-(arc[-1]-reach))/reach, 0, 1)
++    pick = lambda v: np.stack([np.interp(s, arc, v[:, i]) for i in range(v.shape[1])], -1)
++    c, across, out = pick(p), norm(pick(w)), norm(pick(n))
++    size = np.interp(s, arc, width)
++    crown = np.interp(s, arc, thick)
++    hold = np.clip(np.interp(s, arc, q[:, HOLD]), 0, 1)
++    lift = np.interp(s, arc, q[:, LA])*(1-u)/2+np.interp(s, arc, q[:, LB])*(1+u)/2
++    flat = c+(u*size)[..., None]*across
++    # The outside drops to a thin edge. The inside follows it a little below.
++    arch = np.where(outside, crown*(1-abs(u)**3.2), -.42*crown*(1-u*u)-.12)-crown*.5
++    camber = track.get("camber", .16)*size*u*u*(1-hold)
++    free = flat+(arch+lift-camber)[..., None]*out
++    held = dome.on(flat, arch+lift) if hold.max() > 0 else flat
++    ring = hold[..., None]*held+(1-hold[..., None])*free
++    # Leaving the head changes the frame. Fair each column along the strand,
++    # and longer where a wide lock turns its face as it lifts off.
++    for _ in range(track.get("fair", 10)):
++        ring[1:-1] += .25*(ring[2:]+ring[:-2]-2*ring[1:-1])
++    ring = open_folds(ring, dict(axis=p))
++    return dict(points=ring, u=u, outside=outside, along=s, width=size, axis=p, arc=arc, hold=hold)
++
++
++def spline(x, y, at):
++    """Natural cubic through the rows of y. Extrapolation is never asked for."""
++    x, y, at = np.asarray(x, float), np.asarray(y, float), np.asarray(at, float)
++    n, h = len(x), np.diff(x)
++    A = np.eye(n)
++    r = np.zeros_like(y)
++    for i in range(1, n-1):
++        A[i, i-1:i+2] = h[i-1], 2*(h[i-1]+h[i]), h[i]
++        r[i] = 6*((y[i+1]-y[i])/h[i]-(y[i]-y[i-1])/h[i-1])
++    m = np.linalg.solve(A, r.reshape(n, -1)).reshape(y.shape)
++    k = np.clip(np.searchsorted(x, at, side="right")-1, 0, n-2)
++    shape = (-1,)+(1,)*(y.ndim-1)
++    b = ((at-x[k])/h[k]).reshape(shape)
++    a, g = 1-b, (h[k]**2/6).reshape(shape)
++    return a*y[k]+b*y[k+1]+((a**3-a)*m[k]+(b**3-b)*m[k+1])*g
++
++
++def even(points, count, near=9.):
++    """Stations at equal arc length on a smooth curve through the given points."""
++    p = [np.asarray(points[0], float)]
++    for q in points[1:-1]:
++        if np.linalg.norm(q-p[-1]) > near:
++            p.append(np.asarray(q, float))
++    if np.linalg.norm(points[-1]-p[-1]) < near and len(p) > 2:
++        p.pop()
++    p = np.array(p+[np.asarray(points[-1], float)])
++    knots = np.r_[0., np.cumsum(np.sqrt(np.linalg.norm(np.diff(p, axis=0), axis=1)))]
++    fine = spline(knots, p, np.linspace(0, knots[-1], 500))
++    arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(fine, axis=0), axis=1))]
++    at = np.linspace(0, arc[-1], count)
++    return np.stack([np.interp(at, arc, fine[:, i]) for i in range(3)], -1)
++
++
++def lanes(rows, count=26, fair=3):
++    """Bring neighbouring strands to matching stations and fair both directions."""
++    g = np.array([even(r, count) for r in rows])
++    for _ in range(fair):
++        g[:, 1:-1] += .25*(g[:, 2:]+g[:, :-2]-2*g[:, 1:-1])
++        g[1:-1] += .25*(g[2:]+g[:-2]-2*g[1:-1])
++    return g
++
++
++def loft(dome, track):
++    """A broad panel whose columns are the strands themselves, so it cannot fold.
++
++    strands[across][along] runs from the smaller to the larger azimuth. thick,
++    lift, edge and hold are given per station.
++    """
++    g = np.array(track["strands"], float)
++    count, stations = g.shape[:2]
++    wide = np.linalg.norm(np.diff(g, axis=0), axis=2).sum(0)/2
++    u, outside = columns(wide.max())
++    middle = g[count//2]
++    knots = np.r_[0., np.cumsum(np.linalg.norm(np.diff(middle, axis=0), axis=1))]
++    rows = int(np.ceil(knots[-1]/track.get("step", 4.2)))+1
++    at = np.linspace(0, knots[-1], rows)
++    flat = spline(knots, spline(np.linspace(-1, 1, count), g, u).transpose(1, 0, 2), at)
++    per = lambda key: np.interp(at, knots, track[key])[:, None]
++    hold, thick = per("hold"), per("thick")
++    p = flat
++    top = int(outside.sum())
++    skin = p[:, :top]
++    n = norm(np.cross(np.gradient(skin, axis=0), np.gradient(skin, axis=1)))
++    # Facing outwards: away from the head while held, as wound when free.
++    n *= np.sign((n*norm(skin-dome.center)).sum(2)[rows//4:rows//2].mean())
++    n = np.concatenate((n, np.stack([np.stack([np.interp(u[top:], u[top-1::-1], n[j, ::-1, i]) for i in range(3)], -1)
++                                     for j in range(rows)])), axis=1)
++    out = norm(hold[..., None]*norm(p-dome.center)+(1-hold[..., None])*n)
++    arch = np.where(outside, thick*(1-abs(u)**3.2), -.42*thick*(1-u*u)-.12)-thick*.5
++    # Overlaps: an edge may dive under its neighbour or ride over it.
++    dip = np.interp(u, np.linspace(-1, 1, len(track["edge"])), track["edge"])
++    p = p+(arch+per("lift")+dip*np.clip(at/60, 0, 1)[:, None])[..., None]*out
++    along = np.concatenate((np.zeros((1, len(u))), np.cumsum(np.linalg.norm(np.diff(flat, axis=0), axis=2), axis=0)))
++    width = np.interp(at, knots, wide)[:, None]*np.ones(len(u))
++    return dict(points=p, u=u, outside=outside, along=along, width=width, axis=spline(knots, middle, at),
++                arc=at, hold=hold*np.ones(len(u)))
++
++
++def faces(rows, n):
++    i = np.arange((rows-1)*n).reshape(-1, n)
++    j = np.roll(i, -1, axis=1)
++    return np.stack((i, j, j+n, i, j+n, i+n), axis=-1).reshape(-1, 3)
++
++
++def tube(track):
++    """A plaited strand: a closed section whose broad side faces out of the plait."""
++    q = np.array(track["keys"], float)
++    p, n = q[:, :3], 30
++    t = norm(np.gradient(p, axis=0))
++    a = np.radians(q[:, ANGLE])
++    out = np.column_stack((np.sin(a), np.zeros(len(a)), np.cos(a)))
++    out = norm(out-t*(out*t).sum(1, keepdims=True))
++    across = np.cross(out, t)
++    u = np.linspace(1, -1, n, endpoint=False)
++    c, s = np.sin(np.pi*u), np.cos(np.pi*u)
++    # Fuller than an ellipse at the shoulders, so the stitch reads as a bundle.
++    c, s = np.sign(c)*abs(c)**.88, np.sign(s)*abs(s)**.94
++    from letizia import safe_bend
++    ring = safe_bend(p, (c*q[:, W:W+1])[..., None]*across[:, None]+(s*q[:, T:T+1])[..., None]*out[:, None])
++    arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
++    full = np.ones(ring.shape[:2])
++    return dict(points=ring, u=u, outside=np.ones(n, bool), along=arc[:, None]*full,
++                width=q[:, W:W+1]*full, axis=p, arc=arc, hold=0*full)
++
++
++def piece(style, track, made):
++    """Close both ends to a centre point so every lock is watertight."""
++    ring = made["points"]
++    rows, n = ring.shape[:2]
++    edge, last = np.arange(n), rows*n
++    a = np.c_[edge, np.full(n, last), np.roll(edge, -1)]
++    b = np.c_[last-n+edge, last-n+np.roll(edge, -1), np.full(n, last+1)]
++    o = Piece(track["slot"]+"."+style+"."+track["id"],
++              np.vstack((ring.reshape(-1, 3), ring[0].mean(0), ring[-1].mean(0))),
++              np.vstack((faces(rows, n), a, b)), 200, "accent" if track.get("silk") else "hair",
++              track["slot"], style, "head")
++    o.guide, o.parent_guide, o.rings = track["id"], track.get("parent"), (rows, n)
++    return o
+diff --git a/tools/ScarletRenderer/avatar/portraits.py b/tools/ScarletRenderer/avatar/portraits.py
+index 6d52540..37d539e 100644
+--- a/tools/ScarletRenderer/avatar/portraits.py
++++ b/tools/ScarletRenderer/avatar/portraits.py
+@@ -11,6 +11,7 @@ from parts import TINT
+ 
+ STYLES = {"Justina": "indigo", "Eris": "aurora"}
+ PROFILES = ("justina_v1", "eris_v1")
++IRIS_TINT = (0xf2, 0xff, 0xd6)
+ 
+ 
+ def catalog(base):
+@@ -32,8 +33,8 @@ def dress(source):
+         r["parts"]["extra"] = "wire"
+         r["face"].update(faceWidth=-1.65, jaw=-1.1, chin=-.25, upper=.65, lower=1.25,
+                          cheeks=1.3, cheekDepth=1.15, jawArc=2.45, underJaw=.8, soft=.62,
+-                         spacing=.55, eyeWidth=6.8, eyeHeight=-10., tilt=.15, round=.57,
+-                         brow=2.2, lash=.92, nose=1.2, mouth=.6, lipWidth=21,
++                         spacing=0., eyeWidth=0., eyeHeight=0., tilt=0., round=0.,
++                         brow=0., lash=0., nose=0., mouth=.6, lipWidth=21,
+                          opening=14, rim=.78, earLength=-3., lobe=.6, root=.79)
+         r["colors"].update(hair="#a0b6df", iris="#f2ffd6", accent="#2855a6", trim="#574846")
+     else:
+@@ -55,12 +56,23 @@ def face_fields(lib, revision):
+         lib.add_fields(0, [("justinaFace",{1:edge*2.35}),("erisFace",{1:-edge*.24})])
+         return
+     lib.add_fields(0, [("justinaFace",{1:edge*2.95}),("erisFace",{1:edge*.28})])
++    if revision >= 3:
++        # A wider, slightly deeper smile line than the slider reaches.
++        lib.add_fields(0, [("justinaFace",{0:np.sign(x)*edge*1.2,1:edge*.7})])
++        import justina_face
++        lib.justina_calm = justina_face.install(lib)
++    if revision >= 3:
++        for side, s in (("L", 1), ("R", -1)):
++            for name in ("Ear"+side, "Ear"+side+"_Inner"):
++                item = lib.by_name[name]
++                x, y, z = item.p.astype(float).T
++                lib.add_fields(item.sl.start, [("justinaFace", {0: s*(3.6+.26*np.maximum(0, abs(x)-80)), 1: 12.1+.14*(y-1348), 2: -.13*(z-19)})])
+     # Keep both reflections high on the iris and leave room for the pupil.
+     for side in "LR":
+         for spot in ("main","small"):
+             item = lib.by_name[f"eye_{side}_highlight_{spot}"]
+             delta = (item.p.mean(axis=0)-item.p).astype(float)
+-            for field, size in (("justinaFace",.46), ("erisFace",.51)):
++            for field, size in ((("justinaFace",.46),) if revision < 3 else ())+(("erisFace",.51),):
+                 offset = (.55,.2,0) if spot=="main" else (1.2,1.,0)
+                 move = (1-(size if spot=="main" else .85))*delta+offset
+                 lib.add_fields(item.sl.start,[(field,dict(enumerate(move.T)))])
+@@ -68,6 +80,9 @@ def face_fields(lib, revision):
+ 
+ def colors(lib, profile, revision):
+     green = profile == "justina_v1"
++    if green and revision >= 3:
++        import justina_face
++        return justina_face.colors(lib, lib.justina_calm, IRIS_TINT)
+     paint = {}
+     for o in lib.items:
+         name = o.name
+@@ -121,19 +136,28 @@ def seat_branches(locks):
+ 
+ 
+ def design():
+-    import indigo, aurora
+-    data = dict(revision=2, styles={})
++    import json, pathlib
++    import indigo, aurora, braid, panels
++    data = dict(revision=3, styles={}, **json.loads(pathlib.Path(__file__).with_name("justina_study.json").read_text("utf8")))
+     for module in (indigo, aurora):
+         locks = []
+         def add(name, keys, slot="hair", value=1., parent=None, **extras):
+             if any(l["id"]==name for l in locks) or (parent and not any(l["id"]==parent for l in locks)):
+                 raise ValueError("Duplicate or unbound hair guide "+name)
+             knots = np.round(np.asarray(keys,dtype=float),4)
+-            if knots.shape[1]!=6 or not np.isfinite(knots).all():
++            if extras.get("bow", True) is not True:
++                raise ValueError("bow marks a ribbon, it is not a measure: "+name)
++            if knots.shape[1]!=(9 if sheeted else 6) or not np.isfinite(knots).all():
+                 raise ValueError("Invalid lock")
+             locks.append(dict(id=name, slot=slot, keys=knots.tolist(), value=value, parent=parent, **extras))
+-        module.trace(add)
+-        seat_branches(locks)
++        sheeted = module is indigo
++        if sheeted:
++            braid.trace(panels.Dome(data["dome"]), add)
++            sheeted = False
++            indigo.bow(add)
++        else:
++            module.trace(add)
++            seat_branches(locks)
+         data["styles"][module.STYLE] = locks
+     return data
+ 
+@@ -259,10 +283,42 @@ def vault(o):
+     y+=t*t*(3-2*t)*(17-25*r2-4*np.exp(-(x/9)**2))
+ 
+ 
++def crown(p):
++    """Bind mm. The fringe springs up in front of the whorl, the back behind it."""
++    x, y, z = p[..., 0], p[..., 1], p[..., 2]
++    t = np.clip((y-1512)/28, 0, 1)
++    valley = 6.6*np.exp(-((z-26)/10)**2-(x/46)**2)
++    part = 3.6*np.exp(-((x-6)/5.5)**2)*np.clip((92-abs(z-4))/40, 0, 1)
++    p[..., 1] = y+t*t*(3-2*t)*(1.2*np.exp(-((z+12)/30)**2)-np.maximum(valley, part))
++
++
++def sheets(style, data, locks):
++    """Broad panels on the measured dome, from revision 3."""
++    import panels
++    dome = panels.Dome(data["dome"])
++    for track in locks:
++        if track.get("bow"):
++            yield track, None, None
++            continue
++        make = panels.loft if "strands" in track else panels.build
++        made = panels.tube(track) if track.get("tube") else make(dome, track)
++        if not track.get("tube"):
++            crown(made["points"])
++        yield track, made, panels.piece(style, track, made)
++
++
++def painting(data):
++    """The strand sheet of revision 3: picture and coordinates by part name."""
++    import strand_paint
++    import panels
++    locks = [row for row in sheets("indigo", data, data["styles"]["indigo"]) if row[1]]
++    return strand_paint.sheet(locks, panels.Dome(data["dome"]), data["drawn"])
++
++
+ def pieces(data):
+-    if data["revision"] not in (1,2) or set(data["styles"])!=set(STYLES.values()):
++    if data["revision"] not in (1,2,3) or set(data["styles"])!=set(STYLES.values()):
+         raise ValueError("Unknown portrait guide revision")
+-    refined = data["revision"] == 2
++    refined = data["revision"] >= 2
+     for style,locks in data["styles"].items():
+         cap = letizia.crown()
+         letizia.seat(cap)
+@@ -277,8 +333,23 @@ def pieces(data):
+         vault(cap)
+         cap.name,cap.option = "hair."+style+".Crown",style
+         cap.rgb[:] = dye(style,cap.p[:,1],.91,0.,np.zeros(len(cap.p)),cap.rgb[:,1]/230)
++        if data["revision"] >= 3 and style == "indigo":
++            # Only a dark lining now. Sink it under the panels.
++            cap.p[:] = cap.p-(cap.p-[0,1412,2])*.055
++            cap.rgb[:] = [84,92,120]
+         yield cap
+-        for i,track in enumerate(locks):
++        drawn = data["revision"] >= 3 and style == "indigo"
++        if drawn:
++            import strand_paint
++            image, places = painting(data)
++        for i,(track,made,o) in enumerate(sheets(style,data,locks) if drawn else ((t,None,None) for t in locks)):
++            if made:
++                # Vertex colour is the same picture before the hair tint, sampled once.
++                uv = places[o.name]
++                look = strand_paint.sample(image,uv)/strand_paint.TINT*uv[:,2:3]
++                o.rgb[:] = np.clip(np.rint(look*255),0,255).astype("u1")
++                yield o
++                continue
+             o = letizia.lock(track,i)
+             if track.get("bowLoop"):
+                 from indigo import roll_bow
+@@ -301,7 +372,7 @@ def pieces(data):
+                     o.rgb[:]=np.clip(135+o.rgb.astype(float)*.67,0,255)
+             yield o
+     from indigo import spectacles
+-    yield spectacles(refined)
++    yield spectacles(refined, data["revision"] >= 3)
+ 
+ 
+ def outerwear_fields(lib, data):
+diff --git a/tools/ScarletRenderer/avatar/strand_paint.py b/tools/ScarletRenderer/avatar/strand_paint.py
+new file mode 100644
+index 0000000..2e40bcd
+--- /dev/null
++++ b/tools/ScarletRenderer/avatar/strand_paint.py
+@@ -0,0 +1,377 @@
++"""Painted colour of Justina's hair: one strip per lock, along the strand.
++
++Flat tones as on the sheet. The light, its brighter core and the flow lines are
++outlines lifted from the drawing and kept as numbers on the dome (azimuth,
++height), so neighbouring locks share one broken band from every side. Shadows
++come from the shape itself: a lock darkens where another one lies above it.
++Numpy only, so Blender and the renderer read the same picture.
++"""
++import base64
++import struct
++import zlib
++
++import numpy as np
++
++from letizia import norm
++
++SIZE = 4096
++PX = 5.2            # texels per mm at full density
++PAD = 4
++# Display colours read from the sheet and from four views of the turn.
++BASE = np.array([88., 105., 143.])
++DEEP = np.array([68., 84., 121.])
++SHADE = np.array([49., 63., 97.])
++LINE = np.array([31., 42., 70.])
++SHEEN = np.array([160., 165., 196.])
++GLOW = np.array([188., 188., 212.])
++TINT = np.array([160., 182., 223.])     # the hair colour these tones are drawn for, #a0b6df
++EYE = 1369.
++STEP = .1, .25                          # degrees and mm per cell of the drawn maps
++TOP, LOW = 186., -104.
++
++
++def ease(t):
++    t = np.clip(t, 0., 1.)
++    return t*t*(3-2*t)
++
++
++class Dice:
++    """Small seeded generator with the same numbers on every machine."""
++
++    def __init__(self, text):
++        self.state = zlib.crc32(text.encode()) or 1
++
++    def __call__(self, lo=0., hi=1.):
++        x = self.state
++        x ^= (x << 13) & 0xffffffff
++        x ^= x >> 17
++        x ^= (x << 5) & 0xffffffff
++        self.state = x
++        return lo+(hi-lo)*x/4294967296.
++
++
++def fill(cells, path):
++    """Exact area coverage of one closed outline, by signed accumulation."""
++    rows, cols = cells.shape
++    acc = np.zeros((rows, cols+2))
++    q = np.asarray(path, float)
++    for (x0, y0), (x1, y1) in zip(q, np.roll(q, -1, axis=0)):
++        if y0 == y1:
++            continue
++        sign = 1. if y0 < y1 else -1.
++        if y0 > y1:
++            x0, y0, x1, y1 = x1, y1, x0, y0
++        slope = (x1-x0)/(y1-y0)
++        for r in range(max(0, int(y0)), min(rows, int(np.ceil(y1)))):
++            a, b = max(y0, r), min(y1, r+1)
++            if b <= a:
++                continue
++            m = np.clip(x0+slope*((a+b)/2-y0), 0, cols-1e-3)
++            i = int(m)
++            part = sign*(b-a)
++            acc[r, i] += part*(1-(m-i))
++            acc[r, i+1] += part*(m-i)
++    return np.clip(abs(np.cumsum(acc, axis=1)[:, :cols]), 0, 1)
++
++
++class Drawn:
++    """Lifted outlines as coverage maps over the dome."""
++
++    def __init__(self, data):
++        self.wide, self.rows = int(360/STEP[0]), int((TOP-LOW)/STEP[1])
++        cell = lambda p: np.array([(a/STEP[0], (TOP-h)/STEP[1]) for a, h in p])
++        self.maps = {}
++        for kind in ("light", "glow", "deep"):
++            total = np.zeros((self.rows, 2*self.wide))
++            for shape in data[kind]:
++                p = cell(shape["p"])
++                x0, x1 = int(p[:, 0].min())-2, int(np.ceil(p[:, 0].max()))+3
++                x0 = max(0, x0)
++                area = np.zeros((self.rows, min(2*self.wide, x1)-x0))
++                cover = fill(area, p-[x0, 0])
++                view = total[:, x0:x0+area.shape[1]]
++                view[:] = view*(1-cover) if shape["hole"] else np.maximum(view, cover)
++            self.maps[kind] = np.maximum(total[:, :self.wide], total[:, self.wide:])
++        ink = np.zeros((self.rows, self.wide))
++        for line in data["lines"]:
++            p = cell(line["p"])
++            r = np.arange(max(0, int(p[0, 1])), min(self.rows, int(p[-1, 1])+1))
++            t = (r+.5-p[0, 1])/(p[-1, 1]-p[0, 1])
++            width = line["w"]*np.clip(np.minimum(t/.16, (1-t)/.34), 0, 1)**.75
++            at = np.interp(r+.5, p[:, 1], p[:, 0])
++            c = (np.round(at).astype(int)[:, None]+np.arange(-12, 13)[None])
++            d = abs(c+.5-at[:, None])*STEP[0]*2.25
++            cover = np.clip((width[:, None]/2+.14-d)/.28, 0, 1)*np.clip(width[:, None]/.35, 0, 1)
++            np.maximum.at(ink, (np.repeat(r[:, None], 25, 1), c % self.wide), cover)
++        self.maps["ink"] = ink
++
++    def __call__(self, kind, azimuth, height):
++        return wrap_sample(self.maps[kind], azimuth/STEP[0]-.5, (TOP-height)/STEP[1]-.5)
++
++
++def wrap_sample(m, x, y):
++    """Bilinear, periodic across."""
++    rows, wide = m.shape
++    y = np.clip(y, 0, rows-1.001)
++    i, j = np.floor(x).astype(int), y.astype(int)
++    a, b = x-i, y-j
++    i0, i1 = i % wide, (i+1) % wide
++    return (1-b)*((1-a)*m[j, i0]+a*m[j, i1])+b*((1-a)*m[j+1, i0]+a*m[j+1, i1])
++
++
++def smooth(m, size, wrap=False):
++    k = np.hanning(2*size+3)[1:-1]
++    k /= k.sum()
++    p = np.pad(m, ((size, size), (0, 0)), mode="edge")
++    m = sum(w*p[i:i+m.shape[0]] for i, w in enumerate(k))
++    p = np.pad(m, ((0, 0), (size, size)), mode="wrap" if wrap else "edge")
++    return sum(w*p[:, i:i+m.shape[1]] for i, w in enumerate(k))
++
++
++def relief(points, wide, rows):
++    """Outermost value per cell. points: (column, row, value) in cell units."""
++    m = np.full((rows, wide), -99.)
++    for x, y, v in points:
++        # Four samples between neighbouring vertices leave no holes.
++        for a in np.linspace(0, 1, 5)[:-1]:
++            q = [z[:-1]*(1-a)+z[1:]*a for z in (x, y, v)]
++            for b in np.linspace(0, 1, 3)[:-1]:
++                s = [z[:, :-1]*(1-b)+z[:, 1:]*b for z in q]
++                r = np.round(s[1]).astype(int)
++                ok = (r >= 0) & (r < rows)
++                np.maximum.at(m, (r[ok], np.round(s[0]).astype(int)[ok] % wide), s[2][ok])
++    return m
++
++
++def spread(values, made, h, w):
++    """Resample per-vertex columns of the outside onto the texels of the strip."""
++    top = int(made["outside"].sum())
++    s, u = made["along"][:, :top], made["u"][:top]
++    length = float(s.max())
++    coarse = np.linspace(0, length, max(2, h//6))
++    per = np.stack([np.interp(coarse, s[:, i], values[:, i]) for i in range(top)], 1)
++    at = np.interp(-(np.arange(w)+.5)/w*2+1, -u, np.arange(top))
++    i = np.minimum(at.astype(int), top-2)
++    per = per[:, i]*(1-(at-i))+per[:, i+1]*(at-i)
++    y = (np.arange(h)+.5)/h*(len(coarse)-1)
++    j = np.minimum(y.astype(int), len(coarse)-2)
++    f = (y-j)[:, None]
++    return per[j]*(1-f)+per[j+1]*f
++
++
++def density(track):
++    """Share of the sheet by how close a lock is ever seen."""
++    name = track["id"]
++    if track.get("depth"):
++        return .3
++    return 1.2 if track["slot"] == "fringe" else 1.15 if track.get("plait") or name.startswith("Tail") else .92 if name.startswith("Side") else .86
++
++
++def extent(track, made, scale):
++    top, k = int(made["outside"].sum()), PX*scale*density(track)
++    return max(24, int(float(made["along"][:, :top].max())*k)), max(10, int(np.ceil(2*float(made["width"].max())*k)))
++
++
++def flow(dice, h, w, K, count, long, thick, along=(0., 1.)):
++    """A few tapering lines that follow the strand."""
++    out = np.zeros((h, w))
++    x, y = np.arange(w)[None]+.5, np.arange(h)[:, None]+.5
++    for j in range(count):
++        at = np.clip((j+dice(.12, .88))/count, .06, .94)*w
++        size = dice(*long)*h
++        a = (along[0]+(along[1]-along[0])*dice())*max(1., h-size)
++        t = (y-a)/size
++        width = dice(*thick)*K*np.clip(np.minimum(t/.14, (1-t)/.4), 0, 1)**.75
++        d = abs(x-at-dice(-.05, .05)*w*np.sin(np.pi*np.clip(t, 0, 1)))
++        out = np.maximum(out, np.clip(width/2+.5-d, 0, 1)*np.clip(width/.8, 0, 1))
++    return out
++
++
++def strip(track, made, scale, context):
++    """Paint one lock. Rows follow the strand, columns run across it."""
++    dice, K = Dice(track["id"]), PX*scale*density(track)
++    h, w = extent(track, made, scale)
++    img = np.empty((h, w, 3))
++    img[:] = BASE
++
++    def lay(rgb, a):
++        img[:] = img*(1-a[..., None])+np.asarray(rgb, float)*a[..., None]
++
++    if track.get("depth"):
++        img[:] = SHADE*.86
++        return img
++    U = ((np.arange(w)+.5)/w*2-1)[None]
++    s = (np.arange(h)[:, None]+.5)/K
++    length = h/K
++    end = ease((s-(length-min(length*.3, 46)))/min(length*.3, 46))
++    if track.get("fine"):
++        lay(DEEP, .5*end*np.ones((1, w)))
++        return img
++    if track.get("plait"):
++        phase = np.interp(s[:, 0], made["arc"], np.array(track["stitch"]))
++        edge, cover = (spread(made[k], made, h, w) for k in ("edge", "cover"))
++        lay(DEEP, .9*ease((7.2-cover)/4.4))
++        lay(LINE*1.15, .75*flow(dice, h, w, K, 34, (.06, .13), (.32, .62))*ease((edge-.6)/1.2))
++        lay(SHADE, .95*ease((3.3-cover)/2.3))
++        # On top a strand runs from its outer turn to the middle, .5 to 1 pi.
++        lit = np.zeros((h, w))
++        for k in range(int(phase[0]/np.pi)-1, int(phase[-1]/np.pi)+1):
++            for at, off, size, wide in ((.58, .09, dice(17, 25), dice(1.3, 1.9)), (.68, -.05, dice(8, 13), dice(.6, .95))):
++                c = np.interp((k+at+dice(-.03, .03))*np.pi, phase, np.arange(h), left=np.nan, right=np.nan)
++                if np.isfinite(c):
++                    x = w*(.5+(off+dice(-.03, .03))*(1 if k % 2 == 0 else -1))
++                    v = (np.arange(h)[:, None]-c)/(size*K)+.5
++                    body = wide*K*np.clip(np.minimum(v/.3, (1-v)/.55), 0, 1)**.8
++                    lit = np.maximum(lit, np.clip(body/2+.5-abs(np.arange(w)[None]+.5-x-.012*w*np.sin(6*v)), 0, 1)*(body > .3))
++        lay(SHEEN*.97, lit*ease((edge-1.4)/.8)*ease((cover-2.5)/2))
++        # The seam of two strands is drawn, as on the sheet.
++        lay(LINE, ease((1.12-edge)/.5))
++        return img*(1+(track.get("tone", 1.)-1)*.6)
++    if made["held"]:
++        spot = [spread(made[k], made, h, w) for k in ("px", "py", "pz")]
++        azimuth = np.degrees(np.arctan2(spot[0], spot[2]-10)) % 360
++        height = spot[1]-EYE
++        # Below the ears and off the head the drawn map no longer applies.
++        on = ease((spread(made["hold"][:, :int(made["outside"].sum())], made, h, w)-.25)/.5)
++        drawn = context["drawn"]
++        lay(DEEP, .8*on*drawn("deep", azimuth, height))
++        lay(SHEEN, on*drawn("light", azimuth, height))
++        lay(GLOW, on*drawn("glow", azimuth, height))
++        lay(LINE, .82*on*drawn("ink", azimuth, height))
++        above = context["relief"]
++        lift = spread(made["lift"], made, h, w)
++        over = lambda up: wrap_sample(above, azimuth/1.5, (TOP-(height+up))/2.)-lift
++        lay(DEEP, .85*ease((over(4.5)-1.7)/.9)*np.clip(on+.2, 0, 1))
++        lay(SHADE, .85*ease((over(1.6)-2.1)/.8)*np.clip(on+.2, 0, 1))
++        free = 1-on
++    else:
++        free = np.ones((h, w))
++    # Hanging parts: long quiet planes, a darker rear side and a few lines.
++    side = 1. if dice() < .5 else -1.
++    if track["id"].startswith("Cheek"):
++        side = -1. if track["id"].endswith("L") else 1.
++    lay(DEEP, .8*free*ease((U*-side-.34-.16*np.sin(s/47+1.3*side)-.10*np.sin(s/19))/.05))
++    count = max(1, int(float(made["width"].max())/7.5))
++    lay(LINE, .8*np.maximum(free, .0)*flow(dice, h, w, K, count, (.22, .5), (.34, .62), (.25, 1.)))
++    lay(DEEP, .5*end*free)
++    if track["slot"] == "fringe" and not track["id"].startswith("Cheek"):
++        # A short shadow follows the cut of each lock, never a band across them.
++        lay(DEEP, .7*ease((s-(length-7.5-3.2*np.cos(2.3*U+3*dice())))/1.6)*ease((1.05-abs(U))/.3))
++    if "sink" in track:
++        # The gathered hair passes under the first stitch of the plait.
++        lay(SHADE, ease((s-length*track["sink"][0])/(length*track["sink"][1]))*np.ones((1, w)))
++    return img*(1+(track.get("tone", 1.)-1)*.6)
++
++
++def section(track):
++    """Axis, tangent, two directions and half sizes of a plaited strand."""
++    q = np.array(track["keys"], float)
++    t = norm(np.gradient(q[:, :3], axis=0))
++    a = np.radians(q[:, 5])
++    out = np.column_stack((np.sin(a), np.zeros(len(a)), np.cos(a)))
++    out = norm(out-t*(out*t).sum(1, keepdims=True))
++    return q[:, :3], t, np.cross(out, t), out, q[:, 3], q[:, 4]
++
++
++def gap(point, other):
++    """Distance in mm from ring points to another strand, negative inside it."""
++    p, t, across, out, wide, deep = other
++    best = np.full(point.shape[:2], 99.)
++    for k in range(-6, 7):
++        j = np.clip(np.arange(len(p))+k, 0, len(p)-1)
++        v = point-p[j][:, None]
++        x, y = (v*across[j][:, None]).sum(2), (v*out[j][:, None]).sum(2)
++        r = np.maximum(np.hypot(x/wide[j][:, None], y/deep[j][:, None]), 1e-6)
++        ahead = abs((v*t[j][:, None]).sum(2))
++        best = np.minimum(best, np.where(ahead < 3.4, np.hypot(x, y)*(1-1/r), 99.))
++    return best
++
++
++def study(locks, dome):
++    """Per-vertex position, height above the dome and shadow inputs of each lock."""
++    cloud = []
++    for track, made, _ in locks:
++        top = int(made["outside"].sum())
++        p = made["points"][:, :top]
++        made["px"], made["py"], made["pz"] = p[..., 0], p[..., 1], p[..., 2]
++        made["held"] = bool(made["hold"].max() > 0) and not track.get("plait")
++        if made["held"]:
++            made["lift"] = dome.height(p)
++            if not track.get("fine") and not track.get("depth"):
++                az = np.unwrap(np.degrees(np.arctan2(p[..., 0], p[..., 2]-10)), period=360, axis=1)
++                keep = np.where(made["hold"][:, :top] > .3, made["lift"], -99.)
++                cloud.append((az/1.5, (TOP-(p[..., 1]-EYE))/2., keep))
++    out = smooth(relief(cloud, 240, int((TOP-LOW)/2)+1), 1, True)
++    strands = [(track, made, section(track)) for track, made, _ in locks if track.get("plait")]
++    for track, made, own in strands:
++        around = norm(made["points"]-np.array(track["spine"])[:, None])
++        near = lambda q: np.min([gap(q, o) for _, m, o in strands if m is not made], axis=0)
++        made["edge"], made["cover"] = near(made["points"]), near(made["points"]+5*around)
++    return out
++
++
++def pack(sizes):
++    """Shelf packing, tallest first. Long strips lie down."""
++    order = sorted(range(len(sizes)), key=lambda i: -min(sizes[i]))
++    x = y = shelf = 0
++    out = [None]*len(sizes)
++    for i in order:
++        h, w = sizes[i]
++        lay = h > w
++        a, b = (h, w) if lay else (w, h)
++        if x+a+2*PAD > SIZE:
++            x, y, shelf = 0, y+shelf, 0
++        if a+2*PAD > SIZE or y+b+2*PAD > SIZE:
++            raise ValueError("Hair strips exceed the sheet")
++        out[i] = (x+PAD, y+PAD, lay)
++        x += a+2*PAD
++        shelf = max(shelf, b+2*PAD)
++    return out
++
++
++def png(rgb):
++    h, w = rgb.shape[:2]
++    left = np.zeros_like(rgb)
++    left[:, 1:] = rgb[:, :-1]
++    raw = np.concatenate((np.ones((h, 1), "u1"), (rgb-left).reshape(h, -1)), axis=1).tobytes()
++    chunk = lambda kind, body: struct.pack(">I", len(body))+kind+body+struct.pack(">I", zlib.crc32(kind+body))
++    return b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR", struct.pack(">2I5B", w, h, 8, 2, 0, 0, 0))+chunk(b"IDAT", zlib.compress(raw, 9))+chunk(b"IEND", b"")
++
++
++def sheet(locks, dome, drawn):
++    """locks: (track, made, piece). Returns the picture and one UV row per vertex."""
++    context = dict(relief=study(locks, dome), drawn=Drawn(drawn))
++    for scale in np.arange(1.3, .3, -.05):
++        # The densest sheet that fits. Sizes are known before anything is drawn.
++        try:
++            seats = pack([extent(t, m, scale) for t, m, _ in locks])
++            break
++        except ValueError:
++            continue
++    image = np.empty((SIZE, SIZE, 3), "u1")
++    image[:] = BASE.astype("u1")
++    grids = {}
++    for (track, made, part), (x0, y0, lay) in zip(locks, seats):
++        art = np.rint(np.clip(strip(track, made, scale, context), 0, 255)).astype("u1")
++        h, w = art.shape[:2]
++        edge = np.pad(art, ((PAD, PAD), (PAD, PAD), (0, 0)), mode="edge")
++        if lay:
++            edge = edge.transpose(1, 0, 2)
++        image[y0-PAD:y0-PAD+edge.shape[0], x0-PAD:x0-PAD+edge.shape[1]] = edge
++        u, s = made["u"], made["along"]
++        length = float(s[:, :int(made["outside"].sum())].max())
++        across = np.broadcast_to((u+1)/2*(w-1)+.5, s.shape)
++        down = np.clip(s/length, 0, 1)*(h-1)+.5
++        a, b = (down, across) if lay else (across, down)
++        uv = np.stack(((x0+a)/SIZE, 1-(y0+b)/SIZE, np.broadcast_to(np.where(made["outside"], 1., .6), s.shape)), -1)
++        grids[part.name] = np.vstack((uv.reshape(-1, 3), uv[0].mean(0), uv[-1].mean(0))).astype("<f4")
++    return image, grids
++
++
++def sample(image, uv):
++    """Bilinear lookup at the vertices, for renderers that only read vertex colour."""
++    x, y = np.clip(uv[:, 0]*SIZE-.5, 0, SIZE-1), np.clip((1-uv[:, 1])*SIZE-.5, 0, SIZE-1)
++    i, j = np.minimum(x.astype(int), SIZE-2), np.minimum(y.astype(int), SIZE-2)
++    a, b = (x-i)[:, None], (y-j)[:, None]
++    f = lambda p, q: image[p, q].astype(float)
++    return (1-b)*((1-a)*f(j, i)+a*f(j, i+1))+b*((1-a)*f(j+1, i)+a*f(j+1, i+1))
+diff --git a/tools/ScarletRenderer/avatar/studio.py b/tools/ScarletRenderer/avatar/studio.py
+index 9e3b78b..d13c51e 100644
+--- a/tools/ScarletRenderer/avatar/studio.py
++++ b/tools/ScarletRenderer/avatar/studio.py
+@@ -461,6 +461,15 @@ def create(
+                                      for o in lib.outerwear}
+     if paint_packet is not None:
+         data["mesh"]["hairPaint"] = paint_packet
++    strand_png = None
++    if studies and studies["revision"] >= 3:
++        import portraits as profiles
++        import strand_paint
++        from bob_paint import packed
++        image, places = profiles.painting(studies)
++        strand_png = strand_paint.png(image)
++        data["mesh"]["strandPaint"] = dict(size=strand_paint.SIZE, png=base64.b64encode(strand_png).decode("ascii"), tint="#a0b6df",
++                                           grids={name: packed(uv) for name, uv in places.items()})
+     if uniform:
+         label = {
+             1: "アルヴィナ・制服",
+@@ -646,6 +655,9 @@ def create(
+     if studies:
+         out.dump("Portraits.json", studies)
+         files.append("Portraits.json")
++    if strand_png is not None:
++        out.write("StrandPaint.png", strand_png)
++        files.append("StrandPaint.png")
+     out.seal(
+         files,
+         kind="kit",
+diff --git a/tools/ScarletRenderer/avatar/viewer.js b/tools/ScarletRenderer/avatar/viewer.js
+index d0fd241..be1cad7 100644
+--- a/tools/ScarletRenderer/avatar/viewer.js
++++ b/tools/ScarletRenderer/avatar/viewer.js
+@@ -1068,6 +1068,8 @@ async function start(){
+  layout(location=7) in vec3 ground;
+  layout(location=8) in vec4 fabricUV;
+  layout(location=9) in vec3 napUV;
++ layout(location=10) in vec3 strandUV;
++ out vec3 strandCoord;
+  uniform highp sampler2D posedPoints,posedNormals;
+  uniform bool gpuPose;
+  ${GpuPose.address}
+@@ -1095,6 +1097,7 @@ async function start(){
+   hairCoord=lockPaint;
+   fabricCoord=fabricUV;
+   napCoord=napUV;
++  strandCoord=strandUV;
+   fabricGain=colors[int(tint)]*fabricUV.z;
+   innerAmount=1.-tint;
+   if(lockPaint.x>0.)rgb=ground*colors[int(tint)];
+@@ -1110,6 +1113,9 @@ async function start(){
+  in vec3 fabricGain;
+  uniform sampler2D fabricMap;
+  uniform sampler2D napMap;
++ uniform sampler2D strandMap;
++ uniform vec3 strandTint;
++ in vec3 strandCoord;
+  in vec3 napCoord;
+  uniform bool fabricOn;
+  in float innerAmount;
+@@ -1143,6 +1149,8 @@ async function start(){
+      float light=max(0.,dot(normal,normalize(baseLight.xyz)));
+      vec3 color=rgb*mix(baseLight.w,1.,light);
+      #ifndef UNTEXTURED
++     // One painted strip per lock. The picture is in display colour for its own tint.
++     if(strandCoord.z>0.)color=clamp(texture(strandMap,strandCoord.xy).rgb*strandCoord.z*colors[1]/strandTint,0.,1.)*mix(baseLight.w,1.,light);
+      if(paintOn && hairCoord.x>0.){
+        vec2 st=hairCoord.xy;
+        float dye=innerAmount;
+@@ -1313,11 +1321,11 @@ async function start(){
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    }
+  }
+- async function atlas(packet,unit,key){
++ async function atlas(packet,unit,key,size=2048){
+    const img=new Image();
+    img.src="data:image/png;base64,"+packet.png;
+    await img.decode();
+-   if(img.naturalWidth!==2048||img.naturalHeight!==2048)throw Error(key+" の画像サイズを確認してください。");
++   if(img.naturalWidth!==size||img.naturalHeight!==size)throw Error(key+" の画像サイズを確認してください。");
+    gl.activeTexture(gl.TEXTURE0+unit);
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+@@ -1341,6 +1349,26 @@ async function start(){
+    attribute(6,4,coords);attribute(7,3,ground,gl.UNSIGNED_BYTE,true);
+    await atlas(M.hairPaint,1,"hairMap");
+  }
++ if(M.strandPaint){
++   const coords=new Float32Array(3*arm.length);
++   for(const part of M.items){
++     const packed=M.strandPaint.grids[part.name];
++     if(!packed)continue;
++     const uv=new Float32Array(await unpack(packed));
++     if(uv.length!==3*part.count)throw Error("髪の塗りの頂点数が一致しません。");
++     coords.set(uv,3*part.start);
++   }
++   attribute(10,3,coords);
++   // The pose and wind solvers rebind units 0 to 13 and from 14 up. Stay clear of both.
++   const unit=gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS)-1;
++   await atlas(M.strandPaint,unit,"strandMap",M.strandPaint.size);
++   const ext=gl.getExtension("EXT_texture_filter_anisotropic");
++   gl.activeTexture(gl.TEXTURE0+unit);
++   if(ext)gl.texParameterf(gl.TEXTURE_2D,ext.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
++   gl.activeTexture(gl.TEXTURE0);
++   const code=parseInt(M.strandPaint.tint.slice(1),16);
++   gl.uniform3f(loc("strandTint"),(code>>16)/255,((code>>8)&255)/255,(code&255)/255);
++ }
+  if(M.fabric){
+    const coords=new Float32Array(4*arm.length);
+    for(const part of M.items){
+@@ -1437,7 +1465,7 @@ async function start(){
+    gl.useProgram(program);
+  }
+  const irisRanges=M.sculpt?.png?M.sculpt.grids.map(g=>[g.start,g.start+data[g.uv].byteLength/8]):[];
+- const mapped=o=>M.hairPaint?.grids?.[o.name]||M.fabric?.grids?.[o.name]||M.coatWeave?.[o.name]||
++ const mapped=o=>M.strandPaint?.grids?.[o.name]||M.hairPaint?.grids?.[o.name]||M.fabric?.grids?.[o.name]||M.coatWeave?.[o.name]||
+    M.coatNap?.grids?.[o.name]||irisRanges.some(([a,b])=>a<o.start+o.count&&b>o.start);
+  const eyes=eyeLayout&&Gaze.renderer(gl,shader,projection,GpuPose.address,eyeLayout,M,base,bones,!!gpu,meshes,positions);
+  const gazeSurfaces=[];
+@@ -1513,7 +1541,7 @@ async function start(){
+          const inkFaces=((r.id==="Alvina"||r.portrait)&&o.lipInkFaces)||o.inkFaces;
+          if(inkFaces){
+            for(const [lo,hi] of inkFaces)appendRange(outlines,a+lo,hi-lo,true);
+-         }else appendRange(outlines,a,count,head);
++         }else appendRange(outlines,a,count,o.option==="indigo"&&M.strandPaint&&!/\.Tie\./.test(o.name)?2:head);
+        }
+        // Preserve the sculpt's soft face normals. Ears and body follow the pose.
+        if(o.normalFaces)normalRanges.push({faces:o.normalFaces});
+@@ -1900,6 +1928,7 @@ async function start(){
+      }
+      for(const {start,count,kind:head} of outlines){
+        gl.uniform1f(edge("ink"),shade.width*scale*(head?gain:1));
++       gl.uniform3fv(edge("inkColor"),head===2?[.115,.15,.255]:shade.ink);
+        gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,start*4);
+      }
+      if(edgeProgram)gl.useProgram(program);

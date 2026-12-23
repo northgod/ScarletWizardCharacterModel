@@ -1,0 +1,359 @@
+{
+  "avatar_r124": {
+    "meta": {
+      "run": "avatar_r124",
+      "schema": "scarlet-avatar/1",
+      "outputs": {},
+      "kind": "kit",
+      "contour": true,
+      "shading": {
+        "light": [
+          -0.45,
+          0.56,
+          0.76
+        ],
+        "ambient": 0.963,
+        "surfaceMix": 0.18,
+        "ink": [
+          0.26,
+          0.12,
+          0.17
+        ],
+        "width": 0.64
+      },
+      "hair_set": "carmine",
+      "hair_revision": 13,
+      "alvina_hair": true,
+      "template": "anime-v002.rig-v009.b9472ac13f1a",
+      "anime_iris": true,
+      "source": "project",
+      "sculpt": null,
+      "include": [],
+      "geometry": "a86201f98d6d7c597459451a347d1a48fb5c4568536df9eeec40eed3c3520f9f"
+    },
+    "files": {},
+    "hair": "Attachment.json"
+  },
+  "avatar_r127": {
+    "meta": {
+      "run": "avatar_r127",
+      "schema": "scarlet-avatar/1",
+      "outputs": {
+        "wig.png": "f815255437d3ff8150583c9a34cffea36dac7d85cc0e2e64c22237ef35b3d581",
+        "frames.json": "fa1105e9bf3856ca4b10544e44053668a86dd029c2ffc9f0e4be6d1ca0323816"
+      },
+      "kind": "wig-sheet",
+      "template": "anime-v002.rig-v009.b9472ac13f1a",
+      "source": "avatar_r117"
+    },
+    "files": {
+      "wig.png": "wig.png",
+      "frames.json": "frames.json"
+    }
+  },
+  "avatar_r254": {
+    "meta": {
+      "run": "avatar_r254",
+      "schema": "scarlet-avatar/1",
+      "outputs": {
+        "paint.png": "261f43e0a36f3085c04784c60589005fe4b4d7df4473792db468e10f4a48a38b"
+      },
+      "kind": "hair_texture",
+      "template": "anime-v002.rig-v009.b9472ac13f1a",
+      "model": "google/nano-banana-3/text-to-image",
+      "provider": "WaveSpeed",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "source": "text"
+    },
+    "files": {
+      "paint.png": "HairSource.png"
+    }
+  },
+  "avatar_r256": {
+    "meta": {
+      "run": "avatar_r256",
+      "schema": "scarlet-avatar/1",
+      "outputs": {
+        "template.bin": "b9472ac13f1a7bb24dc7f9a66b27115fa8ecb91a8b16610aa911e3e7fd6a96ce",
+        "characters.json": "10043eee82a1767523bde9907cada076790ce00ae817faa849de83fc565e3cf9",
+        "IrisSource.png": "794680111a2d422ef898a304de530f23dcf97d10e62f7876470086a50f1e09d8",
+        "IrisRecord.json": "9e03bf4b6e19c053c1acffcb91fb76617a7670359a635eb996a2f4f873f6dba0",
+        "IrisUV.bin": "11b62e225b0ec6004cc8053c8671d35064400de2df02c5575df12eed2295f7b4",
+        "IrisRGB.bin": "74995407b6a41efc6fb796894f74d71ef3025f03d930765fd3b3e07da3703cfd",
+        "wig.json": "9de86b51c7ced2c5c7fcde6e7a6a683aaaff0759867243f6eac38b35a451edc4"
+      },
+      "kind": "kit",
+      "contour": true,
+      "shading": {
+        "light": [
+          -0.45,
+          0.56,
+          0.76
+        ],
+        "ambient": 0.963,
+        "surfaceMix": 0.18,
+        "ink": [
+          0.26,
+          0.12,
+          0.17
+        ],
+        "width": 0.64
+      },
+      "hair_set": "carmine",
+      "hair_revision": 13,
+      "alvina_hair": true,
+      "template": "anime-v002.rig-v009.b9472ac13f1a",
+      "anime_iris": true,
+      "source": "project",
+      "sculpt": null,
+      "include": [],
+      "geometry": "12d9f0bb89a652f9f056652cd304daaa3b7c0a2fcb42ce18da8156fcfd9c0517"
+    },
+    "files": {
+      "template.bin": "shared",
+      "characters.json": "shared",
+      "IrisSource.png": "shared",
+      "IrisRecord.json": "shared",
+      "IrisUV.bin": "shared",
+      "IrisRGB.bin": "shared",
+      "wig.json": "RidgeGuides.json"
+    },
+    "hair": "Ridges.json"
+  },
+  "avatar_r258": {
+    "meta": {
+      "run": "avatar_r258",
+      "schema": "scarlet-avatar/1",
+      "outputs": {
+        "characters.json": "10043eee82a1767523bde9907cada076790ce00ae817faa849de83fc565e3cf9"
+      },
+      "kind": "kit",
+      "contour": true,
+      "shading": {
+        "light": [
+          -0.45,
+          0.56,
+          0.76
+        ],
+        "ambient": 0.963,
+        "surfaceMix": 0.18,
+        "ink": [
+          0.26,
+          0.12,
+          0.17
+        ],
+        "width": 0.64
+      },
+      "hair_set": "carmine",
+      "hair_revision": 13,
+      "alvina_hair": true,
+      "template": "anime-v002.rig-v009.b9472ac13f1a",
+      "anime_iris": true,
+      "source": "project",
+      "sculpt": null,
+      "include": [],
+      "geometry": "94906fdaa5067e6379cd5647cf04ae79751cdf89d0b28265e17dec1b4d4e8f63"
+    },
+    "files": {
+      "characters.json": "shared"
+    }
+  },
+  "avatar_r272": {
+    "meta": {
+      "run": "avatar_r272",
+      "schema": "scarlet-avatar/1",
+      "outputs": {
+        "paint.png": "0076d8f8e0fad0db81396a16eca2f38ac3960cd3c9f9b8f8930d82d6fea6a1fd"
+      },
+      "kind": "uniform_texture",
+      "template": "anime-v002.rig-v009.b9472ac13f1a",
+      "model": "google/nano-banana-3/text-to-image",
+      "route": "WaveSpeed",
+      "entry": "paint.png"
+    },
+    "files": {
+      "paint.png": "UniformSource.png"
+    }
+  },
+  "avatar_r336": {
+    "meta": {
+      "run": "avatar_r336",
+      "schema": "scarlet-avatar/1",
+      "outputs": {
+        "template.bin": "b9472ac13f1a7bb24dc7f9a66b27115fa8ecb91a8b16610aa911e3e7fd6a96ce",
+        "characters.json": "d4158ca0ddb84a846662241775bf1fbe52563c25b108d9c4f21c5eb25ba0c663",
+        "IrisSource.png": "794680111a2d422ef898a304de530f23dcf97d10e62f7876470086a50f1e09d8",
+        "IrisRecord.json": "9e03bf4b6e19c053c1acffcb91fb76617a7670359a635eb996a2f4f873f6dba0",
+        "IrisUV.bin": "11b62e225b0ec6004cc8053c8671d35064400de2df02c5575df12eed2295f7b4",
+        "IrisRGB.bin": "74995407b6a41efc6fb796894f74d71ef3025f03d930765fd3b3e07da3703cfd",
+        "wig.json": "0fe7b31224d5cadd95b3994156121c283df9621883cabeab0b8f9df114a4fce6",
+        "UniformSource.png": "0076d8f8e0fad0db81396a16eca2f38ac3960cd3c9f9b8f8930d82d6fea6a1fd"
+      },
+      "kind": "kit",
+      "contour": true,
+      "shading": {
+        "light": [
+          -0.45,
+          0.56,
+          0.76
+        ],
+        "ambient": 0.963,
+        "surfaceMix": 0.18,
+        "ink": [
+          0.26,
+          0.12,
+          0.17
+        ],
+        "width": 0.64
+      },
+      "hair_set": "carmine",
+      "hair_revision": 13,
+      "alvina_hair": true,
+      "template": "anime-v002.rig-v009.b9472ac13f1a",
+      "anime_iris": true,
+      "source": "avatar_r328",
+      "sculpt": null,
+      "include": [],
+      "geometry": "f49a5fc08f27945ad26e9fa763cb47c67fb885443b4535a09cdac96983af9653",
+      "uniform": 3,
+      "posture": true,
+      "motion": 12,
+      "fabric_source": "avatar_r272"
+    },
+    "files": {
+      "template.bin": "shared",
+      "characters.json": "UniformRoster.json",
+      "IrisSource.png": "shared",
+      "IrisRecord.json": "shared",
+      "IrisUV.bin": "shared",
+      "IrisRGB.bin": "shared",
+      "wig.json": "PaintedGuides.json",
+      "UniformSource.png": "UniformSource.png"
+    },
+    "hair": "Painted.json",
+    "fabric": "Fabric336.json"
+  },
+  "avatar_r349": {
+    "meta": {
+      "run": "avatar_r349",
+      "schema": "scarlet-avatar/1",
+      "outputs": {
+        "template.bin": "b9472ac13f1a7bb24dc7f9a66b27115fa8ecb91a8b16610aa911e3e7fd6a96ce",
+        "characters.json": "d4158ca0ddb84a846662241775bf1fbe52563c25b108d9c4f21c5eb25ba0c663",
+        "IrisSource.png": "794680111a2d422ef898a304de530f23dcf97d10e62f7876470086a50f1e09d8",
+        "IrisRecord.json": "9e03bf4b6e19c053c1acffcb91fb76617a7670359a635eb996a2f4f873f6dba0",
+        "IrisUV.bin": "11b62e225b0ec6004cc8053c8671d35064400de2df02c5575df12eed2295f7b4",
+        "IrisRGB.bin": "74995407b6a41efc6fb796894f74d71ef3025f03d930765fd3b3e07da3703cfd",
+        "wig.json": "0fe7b31224d5cadd95b3994156121c283df9621883cabeab0b8f9df114a4fce6",
+        "UniformSource.png": "0076d8f8e0fad0db81396a16eca2f38ac3960cd3c9f9b8f8930d82d6fea6a1fd"
+      },
+      "kind": "kit",
+      "contour": true,
+      "shading": {
+        "light": [
+          -0.45,
+          0.56,
+          0.76
+        ],
+        "ambient": 0.963,
+        "surfaceMix": 0.18,
+        "ink": [
+          0.26,
+          0.12,
+          0.17
+        ],
+        "width": 0.64
+      },
+      "hair_set": "carmine",
+      "hair_revision": 13,
+      "alvina_hair": true,
+      "template": "anime-v002.rig-v009.b9472ac13f1a",
+      "anime_iris": true,
+      "source": "avatar_r345",
+      "sculpt": null,
+      "include": [],
+      "geometry": "68d66055fcf55e49eb57d37a515648ed02e67bc7c5dbd57365981a5861f23e63",
+      "uniform": 3,
+      "posture": true,
+      "motion": 14,
+      "physics": 1,
+      "fabric_source": "avatar_r272"
+    },
+    "files": {
+      "template.bin": "shared",
+      "characters.json": "UniformRoster.json",
+      "IrisSource.png": "shared",
+      "IrisRecord.json": "shared",
+      "IrisUV.bin": "shared",
+      "IrisRGB.bin": "shared",
+      "wig.json": "PaintedGuides.json",
+      "UniformSource.png": "UniformSource.png"
+    },
+    "hair": "Painted.json",
+    "fabric": "Fabric336.json"
+  },
+  "avatar_r360": {
+    "meta": {
+      "run": "avatar_r360",
+      "schema": "scarlet-avatar/1",
+      "outputs": {
+        "template.bin": "b9472ac13f1a7bb24dc7f9a66b27115fa8ecb91a8b16610aa911e3e7fd6a96ce",
+        "characters.json": "d4158ca0ddb84a846662241775bf1fbe52563c25b108d9c4f21c5eb25ba0c663",
+        "IrisSource.png": "794680111a2d422ef898a304de530f23dcf97d10e62f7876470086a50f1e09d8",
+        "IrisRecord.json": "9e03bf4b6e19c053c1acffcb91fb76617a7670359a635eb996a2f4f873f6dba0",
+        "IrisUV.bin": "11b62e225b0ec6004cc8053c8671d35064400de2df02c5575df12eed2295f7b4",
+        "IrisRGB.bin": "74995407b6a41efc6fb796894f74d71ef3025f03d930765fd3b3e07da3703cfd",
+        "wig.json": "0fe7b31224d5cadd95b3994156121c283df9621883cabeab0b8f9df114a4fce6",
+        "UniformSource.png": "0076d8f8e0fad0db81396a16eca2f38ac3960cd3c9f9b8f8930d82d6fea6a1fd"
+      },
+      "kind": "kit",
+      "contour": true,
+      "shading": {
+        "light": [
+          -0.45,
+          0.56,
+          0.76
+        ],
+        "ambient": 0.963,
+        "surfaceMix": 0.18,
+        "ink": [
+          0.26,
+          0.12,
+          0.17
+        ],
+        "width": 0.64
+      },
+      "hair_set": "carmine",
+      "hair_revision": 13,
+      "alvina_hair": true,
+      "template": "anime-v002.rig-v009.b9472ac13f1a",
+      "anime_iris": true,
+      "source": "avatar_r357",
+      "sculpt": null,
+      "include": [],
+      "geometry": "423db662bf5106a8b9efdeaeeee580ee4f1f619633df790b8c156010b67e475c",
+      "uniform": 3,
+      "posture": true,
+      "motion": 14,
+      "physics": 1,
+      "wind_study": 1,
+      "drape": 3,
+      "fabric_source": "avatar_r272"
+    },
+    "files": {
+      "template.bin": "shared",
+      "characters.json": "UniformRoster.json",
+      "IrisSource.png": "shared",
+      "IrisRecord.json": "shared",
+      "IrisUV.bin": "shared",
+      "IrisRGB.bin": "shared",
+      "wig.json": "PaintedGuides.json",
+      "UniformSource.png": "UniformSource.png"
+    },
+    "hair": "Painted.json",
+    "fabric": "Fabric360.json"
+  }
+}

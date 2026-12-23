@@ -1,0 +1,1488 @@
+diff --git a/tools/ScarletRenderer/avatar/anime.py b/tools/ScarletRenderer/avatar/anime.py
+index aec0017..6a3b460 100644
+--- a/tools/ScarletRenderer/avatar/anime.py
++++ b/tools/ScarletRenderer/avatar/anime.py
+@@ -369,7 +369,7 @@ class AnimeLibrary(k.Library):
+     def __init__(self, raw, *, stored_hair=None, uniform=False, posture=False, motion=False,
+                  drape=0, uniform_surface=False, coat=False, ornaments=False, sew_collar=False,
+                  speech=False, expressions=False, tissue_form=False, eye_controls=False, mouth_guides=None,
+-                 mouth_revision=1, long_hair=None, portraits=None):
++                 mouth_revision=1, long_hair=None, portraits=None, natural=False):
+         self.shared_shading = self.contour = True
+         self.sculpt = None
+         self.slots = {key: [label, options.copy()] for key, (label, options) in k.SLOTS.items()}
+@@ -542,13 +542,18 @@ class AnimeLibrary(k.Library):
+         self.layers = []
+         self.add_fields(0, face_layers(self.pos[: self.face_end], self.items))
+         self.letizia_colors = {}
++        self.portrait_colors = {}
+         if long_hair:
+             letizia.profile_fields(self)
+             self.letizia_colors = letizia.portrait_colors(self)
+-        self.portrait_colors = {}
++            if natural:
++                import letizia_face
++                calm = letizia_face.install(self)
++                tint = bytes.fromhex(letizia_face.IRIS[1:])
++                self.portrait_colors[letizia_face.NATURAL] = letizia_face.colors(self, list(tint), self.letizia_colors)
+         if portraits is not None:
+             studies.face_fields(self)
+-            self.portrait_colors = {name: studies.colors(self, name) for name in studies.PROFILES}
++            self.portrait_colors.update({name: studies.colors(self, name) for name in studies.PROFILES})
+         hanging = None
+         if drape >= 4:
+             span = self.by_name["bottom.academy.KnifePleats"].sl
+@@ -579,6 +584,7 @@ class AnimeLibrary(k.Library):
+             import emotions
+             require(speech, "Expressions need a speech kit")
+             self.expressions = emotions.prepare(self)
++        self.portrait_expressions = letizia_face.expressions(self, calm) if natural else None
+         self.mouth_poses = None
+         self.mouth_ink = None
+         if mouth_guides is not None:
+@@ -656,7 +662,8 @@ class AnimeLibrary(k.Library):
+                   mouth_guides=kit.json("Mouth.json") if info.get("mouthDesign") else None,
+                   mouth_revision=info.get("mouthDesign", 0),
+                   long_hair=kit.json("LetiziaHair.json") if info.get("letiziaHair") else None,
+-                  portraits=kit.json("Portraits.json") if info.get("portraits") else None)
++                  portraits=kit.json("Portraits.json") if info.get("portraits") else None,
++                  natural=info.get("letiziaFace", 1) >= 2)
+         lib.live_sleeves = info.get("live_sleeves", 0)
+         if info.get("coat_finish"):
+             lib.finish_coat(info["coat_finish"])
+@@ -680,6 +687,8 @@ class AnimeLibrary(k.Library):
+         if self.expressions:
+             import emotions
+             geometry = emotions.digest(geometry, self.expressions)
++            if self.portrait_expressions:
++                geometry = emotions.digest(geometry, self.portrait_expressions)
+             if self.mouth_poses:
+                 geometry = emotions.digest(geometry, self.mouth_poses)
+         if self.motion_revision >= 5:
+@@ -792,6 +801,10 @@ class AnimeLibrary(k.Library):
+                 rgb[self.by_name[name].sl] = color
+             data["streams"][data["rgb"]] = packed(rgb)
+             data["coatNap"] = coat_wool.packet(self.outerwear)
++        lit = [o for o in self.items if hasattr(o, "light")]
++        if lit:
++            from bob_paint import packed
++            data["hairLight"] = [[o.sl.start, *map(packed, o.light)] for o in lit]
+         data["anime"] = True
+         if self.tissue:
+             import tissue
+diff --git a/tools/ScarletRenderer/avatar/emotions.py b/tools/ScarletRenderer/avatar/emotions.py
+index 515a283..b1fac19 100644
+--- a/tools/ScarletRenderer/avatar/emotions.py
++++ b/tools/ScarletRenderer/avatar/emotions.py
+@@ -12,12 +12,15 @@ EYES = (*LABELS, "squint")
+ KEYS = (*EYES, "bite", "seal")
+ 
+ 
+-def controls(values):
+-    """Keep the mouth's emotional set while speech takes over the aperture."""
+-    raw = {k: values.get(k, 0.) for k in LABELS}
++def controls(values, natural=False):
++    """Keep the mouth's emotional set while speech takes over the aperture.
++
++    Letizia's own portrait adds grit, and is angry with her lips closed.
++    """
++    raw = {k: values.get(k, 0.) for k in (*LABELS, *(["grit"] if natural else []))}
+     amount = sum(raw.values())
+     weights = {k: v/max(1., amount) for k, v in raw.items()}
+-    joy, anger, sorrow, laugh = weights.values()
++    joy, anger, sorrow, laugh = (weights[k] for k in LABELS)
+     mood = values.get("mood", 0.) + .88*joy - .54*anger - sorrow + laugh
+     weights["smile"] = min(1., max(0., mood))
+     weights["frown"] = min(1., max(0., -mood))
+@@ -27,7 +30,7 @@ def controls(values):
+         weights[k] = values.get(k, 0.)/max(1., total)
+     weights["aa"] += .66*laugh*rest
+     weights["ee"] += .28*laugh*rest
+-    weights["bite"] = anger*rest
++    weights["bite"] = 0. if natural else anger*rest
+     # Quadratic in-between only on the way from open eyes to a full laugh.
+     weights["squint"] = 2*raw["laugh"]*max(0., 1.-amount)
+     weights["laugh"] -= .5*weights["squint"]
+@@ -82,7 +85,8 @@ def limits(sclera):
+         np.r_[sclera.p[0, 1], grid[:, -1, 1], sclera.p[-1, 1]])
+ 
+ 
+-def eye_target(p, height, kind, limits, key):
++def eye_target(p, height, kind, limits, key, pose=None):
++    """A portrait may pass its own (brow, upper lid, lower lid) instead of a shared key."""
+     # Curves follow the base of the lashes. Negative u is the tear duct.
+     x, y = p[:, :2].T
+     u = (abs(x)-45.)/21.
+@@ -96,7 +100,7 @@ def eye_target(p, height, kind, limits, key):
+         # for anger, preserving the stroke's original taper.
+         t = np.clip((abs(x)-22.3)/51., 0., 1.)
+         inward = (1-t)**1.35
+-        a, b, curve, dx = {
++        a, b, curve, dx = pose[0] if pose else {
+             "joy": (2.7, -.8, .5, .2), "anger": (-19., 2., -3.8, -3.8),
+             "sorrow": (9., -10., -6., -1.4), "laugh": (4.8, -.3, 1., .35),
+             "squint": (2.8, -.1, .7, .2),
+@@ -107,7 +111,7 @@ def eye_target(p, height, kind, limits, key):
+     top = np.interp(abs(x), xs, upper)
+     bottom = np.interp(abs(x), xs, lower)
+     # Signed millimetres read from the four aligned reference faces.
+-    top_move, bottom_move = {
++    top_move, bottom_move = [m[0] + m[1]*v + m[2]*arch for m in pose[1:]] if pose else {
+         "joy": (.15*arch - 1.2*v, 4.35*arch - .25*v),
+         "anger": (-6.4 + 6.1*v + 1.4*arch, 3.6*arch - .65*v),
+         "sorrow": (-4.8 - 4.2*v, 6.5*arch - .65*v),
+@@ -219,12 +223,19 @@ def prepare(lib):
+     return target
+ 
+ 
++def drawings(lib, recipe):
++    """The keys this face uses: its own portrait's, or the shared set."""
++    from letizia_face import NATURAL
++    own = getattr(lib, "portrait_expressions", None)
++    return own if own and recipe.get("portrait") == NATURAL else lib.expressions
++
++
+ def deltas(lib, recipe, positions):
+     # Convert anchors on this character into ordinary relative shape keys.
+     scale, gain, _ = lib.rig.frame(recipe["body"])
+     h = positions[lib.by_name["Head"].sl]
+     result = {}
+-    for key, parts in lib.expressions.items():
++    for key, parts in drawings(lib, recipe).items():
+         groups = result[key] = {}
+         for name, (idx, data) in parts.items():
+             if idx.ndim == 1:
+@@ -240,11 +251,23 @@ def deltas(lib, recipe, positions):
+ 
+ def packet(lib):
+     from bob_paint import packed
+-    fields = []
+-    for key, parts in lib.expressions.items():
+-        for name, (ids, data) in parts.items():
+-            fields.append([key, lib.by_name[name].sl.start, ids.ndim, packed(ids), packed(data)])
+-    return dict(labels=LABELS, fields=fields, head=lib.by_name["Head"].sl.start)
++
++    def row(groups, key, name):
++        pair = groups[key][name]
++        return [key, lib.by_name[name].sl.start, pair[0].ndim, *map(packed, pair)]
++
++    shared = [(key, name) for key, parts in lib.expressions.items() for name in parts]
++    data = dict(labels=LABELS, fields=[row(lib.expressions, *k) for k in shared],
++                head=lib.by_name["Head"].sl.start)
++    own = getattr(lib, "portrait_expressions", None)
++    if own:
++        from letizia_face import LABELS as extra
++        keep = [i for i, (key, name) in enumerate(shared)
++                if own.get(key, {}).get(name) is lib.expressions[key][name]]
++        kept = {shared[i] for i in keep}
++        data["portrait"] = dict(labels=extra, keep=keep, fields=[
++            row(own, key, name) for key, parts in own.items() for name in parts if (key, name) not in kept])
++    return data
+ 
+ 
+ def digest(geometry, fields):
+diff --git a/tools/ScarletRenderer/avatar/gaze.js b/tools/ScarletRenderer/avatar/gaze.js
+index 3717455..672d99c 100644
+--- a/tools/ScarletRenderer/avatar/gaze.js
++++ b/tools/ScarletRenderer/avatar/gaze.js
+@@ -3,6 +3,8 @@
+ "use strict";
+ const Gaze=(()=>{
+  const columns=71,rows=31;
++ // letizia_face.GLINTS as x, y and radius, before her lids are lowered: main, then small.
++ const GLINTS={"L":[[-2.4,5.06,1.65],[1.8,4.11,0.85]],"R":[[1.6,5.28,1.7],[-7.1,-8.51,0.9]]};
+  const neutral=()=>({enabled:false,track:false,x:0,y:0,near:0,blink:0});
+  const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
+  function layout(mesh){
+@@ -45,7 +47,7 @@ const Gaze=(()=>{
+  function lids(weights,laughter,blink){
+    const b=clamp(blink,0,1),open=1-b,close=laughter+(1-laughter)*b;
+    const half=2*b*open*(1-laughter);
+-   return {joy:weights.joy*open,anger:weights.anger*open,sorrow:weights.sorrow*open,
++   return {joy:weights.joy*open,anger:weights.anger*open,sorrow:weights.sorrow*open,grit:(weights.grit||0)*open,
+      laugh:weights.laugh*open+b-.5*half,squint:weights.squint*open+half,
+      seal:clamp((close-.9)*10,0,1)};
+  }
+@@ -131,12 +133,27 @@ const Gaze=(()=>{
+  uniform int layer;
+  uniform bool painted,spots,amber;
+  uniform int irisStyle;
++ uniform vec3 glint,spark;
+  uniform vec2 center;
+  uniform vec3 dye;
+  uniform sampler2D irisMap;
+  out vec4 result;
+  // v002 colourable iris. Continue the exposed parts of the original fifteen
+  // bands, inner limbus, crescent and pupil past the neutral lid cut.
++ // letizia_face.iris: a dark upper half cut against one warm lower field.
++ float soft(float t){t=clamp(t,0.,1.);return t*t*(3.-2.*t);}
++ vec3 resolve(vec2 q){
++   float r=length(q),x=(abs(q.x)-.47)/.2,c=q.x/.2;
++   float edge=.06+.17*exp(-x*x)-.10*exp(-c*c)+.022*cos(11.*q.x);
++   vec3 top=vec3(66.,50.,56.)-clamp(q.y-.3,0.,1.)*vec3(26.,24.,22.);
++   vec3 warm=vec3(226.,143.,84.)+clamp((-.05-q.y)/.75,0.,1.)*vec3(22.,38.,42.);
++   vec3 color=mix(top,warm,soft((edge+.055-q.y)/.11));
++   float seam=(q.y-edge-.05)/.09;
++   color-=exp(-seam*seam)*clamp(1.1-r,0.,1.)*vec3(18.,26.,30.);
++   color=mix(color,vec3(255.,216.,159.),soft((1.12-length(vec2(q.x/.56,(q.y+.66)/.33)))/.34));
++   vec3 rim=mix(vec3(27.,16.,18.),vec3(96.,52.,38.),soft((-.35-q.y)/.5));
++   return mix(color,rim,soft((r-.80-.10*clamp(-q.y,0.,1.))/.08));
++ }
+  vec3 pigment(vec2 uv){
+    vec2 mm=uv*vec2(13.235,17.284);
+    float r=length(uv);
+@@ -146,7 +163,9 @@ const Gaze=(()=>{
+    if(r>.90)light=67.;
+    if(r<.90&&mm.y< -10.1)light=141.;
+    if(length((mm-vec2(0.,-10.18))/vec2(6.73,2.28))<1.)light=255.;
+-   if(length((mm+vec2(0.,.47))/vec2(3.67,5.15))<1.)return vec3(35.,15.,11.)/255.;
++   float hole=length((mm+vec2(0.,.47))/vec2(3.67,5.15));
++   if(hole<1.)return (irisStyle==3?mix(vec3(66.,40.,31.),vec3(18.,10.,11.),soft((hole-.62)/.2)):vec3(35.,15.,11.))/255.;
++   if(irisStyle==3)return dye*min(resolve(mm/vec2(13.2,15.2)+vec2(0.,.0276))/vec3(255.,217.,160.),vec3(1.));
+    if(irisStyle>0){
+      bool green=irisStyle==1;
+      float t=clamp(.42-.68*mm.y/15.2,0.,1.);
+@@ -188,6 +207,7 @@ const Gaze=(()=>{
+      float size=amber?.69:painted?.78:1.;
+      vec2 small=amber?vec2(1.69,7.):vec2(.59,6.4);
+      float d=min(length(q-vec2(-4.74,7.34))/3.67,length(q-small)/1.375);
++     if(irisStyle==3)d=size*min(length(q-glint.xy)/glint.z,length(q-spark.xy)/spark.z);
+      if(!spots||d>size||dot(disc,disc)>1.)discard;
+      color=vec3(1.);
+    }else{
+@@ -204,7 +224,7 @@ const Gaze=(()=>{
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+    const loc=Object.fromEntries(["camera","frame","angles","posedPoints","forward",
+-     "layer","painted","spots","amber","irisStyle","center","inverseBasis","dye","irisMap"].map(k=>[k,gl.getUniformLocation(program,k)]));
++     "layer","painted","spots","amber","irisStyle","glint","spark","center","inverseBasis","dye","irisMap"].map(k=>[k,gl.getUniformLocation(program,k)]));
+    // Index locally and supply absolute pose IDs explicitly. An indexed subdraw
+    // with a nonzero first vertex can rebase gl_VertexID on some ANGLE paths.
+    const eyes=model.sheets.map(o=>{
+@@ -227,7 +247,7 @@ const Gaze=(()=>{
+      gl.vertexAttribPointer(1,4,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(1);
+      gl.bindVertexArray(null);
+      const lash=meshes.find(part=>part.name===o.name.replace("sclera","lash_upper"));
+-     return {o,lash,vao,buffer,count:tri.length,coords:new Float32Array(4*o.count),bone:bones?.[4*o.start]};
++     return {o,lash,vao,buffer,side:o.name[4],count:tri.length,coords:new Float32Array(4*o.count),bone:bones?.[4*o.start]};
+    });
+    let closed=false,relief=1;
+    function fit(rest,p,v,seal){
+@@ -246,13 +266,14 @@ const Gaze=(()=>{
+      gl.uniform3fv(loc.camera,camera);gl.uniform4fv(loc.frame,frame);gl.uniform2fv(loc.angles,angles);
+      gl.uniform1i(loc.painted,+painted);gl.uniform1i(loc.spots,+spots);gl.uniform3fv(loc.dye,dye);
+      gl.uniform1i(loc.amber,+amber);
+-     gl.uniform1i(loc.irisStyle,portrait==="justina_v1"?1:portrait==="eris_v1"?2:0);
++     gl.uniform1i(loc.irisStyle,portrait==="justina_v1"?1:portrait==="eris_v1"?2:portrait==="letizia_v2"?3:0);
+      const target=state.track?{...state,...follow(angles,matrices,eyes[0].bone)}:state;
+      for(const e of eyes){
+        const {center,inverse}=aim(target,e.x*scale),j=e.bone*12;
+        const d=scale*relief;
+        gl.uniform3f(loc.forward,d*(matrices?.[j+2]??0),d*(matrices?.[j+6]??0),d*(1+(matrices?.[j+10]??0)));
+        gl.uniform2fv(loc.center,center);gl.uniformMatrix2fv(loc.inverseBasis,false,inverse);
++       if(portrait==="letizia_v2"){gl.uniform3fv(loc.glint,GLINTS[e.side][0]);gl.uniform3fv(loc.spark,GLINTS[e.side][1])}
+        gl.bindVertexArray(e.vao);
+        for(let layer=0;layer<3;layer++){
+          if(layer===2&&!spots)continue;
+diff --git a/tools/ScarletRenderer/avatar/kit.py b/tools/ScarletRenderer/avatar/kit.py
+index 87f5591..7059996 100644
+--- a/tools/ScarletRenderer/avatar/kit.py
++++ b/tools/ScarletRenderer/avatar/kit.py
+@@ -311,7 +311,8 @@ def validate(r):
+             import footwear
+             footwear.validate(r["footControl"], slots["shoes"][1])
+         if "portrait" in r:
+-            require(r["portrait"] in ("letizia_v1", *portraits.PROFILES), "Unknown face profile")
++            from letizia_face import PORTRAITS
++            require(r["portrait"] in (*PORTRAITS, *portraits.PROFILES), "Unknown face profile")
+     optional = "iris" if anime else "sculpt"
+     require(
+         isinstance(r, dict)
+@@ -550,7 +551,8 @@ def alvina_highlights(r):
+ def coefficients(r):
+     v = r["face"] | r["body"]
+     v["alvinaHighlights"] = alvina_highlights(r)
+-    v["letiziaPortrait"] = r.get("portrait") == "letizia_v1"
++    v["letiziaPortrait"] = r.get("portrait") in ("letizia_v1", "letizia_v2")
++    v["letiziaNatural"] = r.get("portrait") == "letizia_v2"
+     v["justinaFace"] = r.get("portrait") == "justina_v1"
+     v["erisFace"] = r.get("portrait") == "eris_v1"
+     v["coatCut"] = r["parts"].get("outer") == "academic_coat"
+diff --git a/tools/ScarletRenderer/avatar/letizia.py b/tools/ScarletRenderer/avatar/letizia.py
+index bc45faf..feba201 100644
+--- a/tools/ScarletRenderer/avatar/letizia.py
++++ b/tools/ScarletRenderer/avatar/letizia.py
+@@ -6,9 +6,11 @@ or non-Blender Python dependencies are needed to reconstruct a saved style.
+ """
+ import numpy as np
+ 
++from letizia_face import IRIS, NATURAL, ease
+ from parts import Piece
+ 
+ STYLE = "apricot"
++HAIR = "#ffe9cc"
+ 
+ 
+ def catalog(base):
+@@ -30,9 +32,9 @@ def dress(old):
+         opening=16, rim=.81, earLength=-3.4, lobe=.65, root=.75,
+     )
+     r["parts"].update(OUTFIT, hair=STYLE, fringe=STYLE, extra="none", outer="none")
+-    r["colors"].update(hair="#ffdfba", iris="#ffc970", top="#ffffff",
++    r["colors"].update(hair=HAIR, iris=IRIS, top="#ffffff",
+                        bottom="#ffffff", accent="#ac173b")
+-    r.update(tights=True, iris=False, portrait="letizia_v1")
++    r.update(tights=True, iris=False, portrait=NATURAL)
+     return r
+ 
+ 
+@@ -173,15 +175,86 @@ def rolled_frame(p, start, end):
+     return w, np.cross(t, w)
+ 
+ 
++def shards(u, t, seed, count):
++    """Signed height of the drawn light: one body across the lock, ragged at both ends.
++
++    Neighbouring strands reach unequal lengths and a few slits part them along
++    the flow. viewer.js (drawn) cuts the same shape per pixel.
++    """
++    def h(x):
++        return np.modf(np.sin(12.9898*x+4.1414)*43.7585+100)[0]
++
++    x = (u*.5+.5)*count+.37*seed
++    k, rim = np.floor(x), np.floor(x+.5)
++    point = 1-abs(2*(x-k)-1)
++    middle = (k+.5-.37*seed)/count*2-1
++    env = 1-ease((abs(middle-.2*np.sin(1.3*seed+1))-.38)/.5)
++    body = env*(.17+.12*h(seed+2))
++    up = body+env*point*(.1+.75*h(k+1.9*seed))
++    down = body+env*point*(.08+.75*h(1.3*k+2.7*seed+2))
++    v = t-.3*np.sin(2.4*seed)*middle-.22*(h(2.9*k+seed+6)-.5)
++    height = np.minimum(v+up, down-v)
++    height = height-.9*(h(4.3*rim+seed+3) >= .45)*(1-ease((abs(x-rim)-.03)/.09))
++    height = np.where(env < .3, -1., height)
++    return height-1.2*ease((abs(u)-.78)/.16)
++
++
++def cel(track, index, p, rings, u, v, ridge):
++    """Drawn hair: one flat tone, a few flow lines, cream shards cut hard.
++
++    Every lock takes its light at its own height, so no band runs round the head.
++    Returned in display colour over the hair dye. Shape is never touched here.
++    """
++    rng = np.random.default_rng(7919+index)
++    y, z = rings[:, :, 1], rings[:, :, 2]
++    along = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
++    s = (along/along[-1])[:, None]
++    wide = float(np.ptp(rings, axis=1).max())
++    # Flat face, a narrow turn into the side tone, a brown return underneath.
++    side = np.clip(.9*abs(u)**9+.30*np.clip(-v, 0, 1)+.10*ridge-.06*v, 0, 1)
++    side = side+(1-side)*np.clip(3.2*(1-track["value"]), 0, .5)
++    tone = np.broadcast_to(side, y.shape)[..., None]
++    rgb = np.array([250, 199, 157])*(1-tone)+tone*np.array([190, 131, 101])
++    if "hollow" in track:
++        # The inside of the hair beside the neck, behind the face opening.
++        deep = np.clip((1412-y)/52, 0, 1)*np.clip((52-z)/46, 0, 1)*np.clip((y-1120)/90, 0, 1)
++        rgb = rgb*(1-(track["hollow"]*deep)[..., None]*[.62, .80, .86])
++    if "recess" in track:
++        fall = np.clip((1230-y)/180, 0, 1)
++        rgb *= (1-1.2*track["recess"]*fall**2*(3-2*fall))[..., None]
++    # Thin lines and pointed light are finer than the mesh. Hand the viewer each
++    # lock's own coordinates and let it draw them per pixel (viewer.js, drawn).
++    # Vertex paint keeps a soft trace for renderers with vertex colour alone.
++    # Broad locks only: on a narrow one the light reads as a stray chip.
++    marks = []
++    if wide > 24 and p[:, 1].max() > 1478 and p[:, 1].min() < 1440:
++        marks.append((along[np.argmin(abs(p[:, 1]-1462-rng.uniform(-13, 13)))], 1.))
++    # Below the shoulder only the two large front curls catch a second light.
++    if track["id"].startswith("FrontSpiral") and not track["parent"]:
++        marks += [(along[-1]*(at+rng.uniform(-.03, .03)), .55) for at in (.47, .74)]
++    strands = 0 if wide < 9 else int(np.clip(np.rint(wide/5), 2, 9))
++    t = np.full(len(p), 2.)
++    if marks and strands:
++        d = np.array([(along-at)/(size*np.clip(.6*wide, 9, 21)) for at, size in marks])
++        t = np.clip(d[abs(d).argmin(0), np.arange(len(p))], -2, 2)
++    code = (index % 16)*16+strands if strands else 0
++    top = np.broadcast_to(v > 0, y.shape)
++    at = np.stack(np.broadcast_arrays(u, t[:, None]/2, s, min(1, wide/64)), -1)
++    kind = np.stack((np.where(top, code, 0), top & (abs(t) < 2)[:, None], 0*y, 0*y), -1)
++    lit = .3*ease(shards(u, t[:, None], index % 16, max(strands, 1))/.25)*kind[..., 1]
++    rgb = rgb*(1-lit[..., None])+lit[..., None]*np.array([255, 233, 200])
++    return np.clip(rgb, 0, 255)/np.array(list(bytes.fromhex(HAIR[1:]))), (np.rint(127*at).astype("i1"), kind.astype("u1"))
++
++
+ def lock(track, index):
+-    q = resample(track["keys"], step=2.6 if "roll" in track else 5.2)
++    q = resample(track["keys"], step=track.get("step", 2.6 if "roll" in track else 5.2))
+     p = q[:, :3]
+     if "roll" in track:
+         w, normal = rolled_frame(p, *track["roll"])
+     else:
+         w, normal = frame(p, q[:, 5])
+     width, depth = q[:, 3:5].T
+-    n = 32 if width.max() >= 10 else 16
++    n = track.get("sides", 32 if width.max() >= 10 else 16)
+     theta = np.arange(n) * (2*np.pi/n)
+     u, v = np.cos(theta), np.sin(theta)
+     # Slightly flatter edges than an ellipse. Three unequal longitudinal ridges.
+@@ -213,6 +286,10 @@ def lock(track, index):
+     pigment -= (np.exp(-((u-.38*np.sin(phase)-.12*s)/.081)**2)*
+                 (.43-.4*np.cos(s*16+phase)))[...,None]*[.072,.109,.104]
+     pigment += glint[:,:,None]*[.12,.25,.35]
++    if track.get("cel"):
++        pigment, light = cel(track, index, p, rings, u, v, ridge)
++    elif "cel" in track:
++        pigment = pigment*[255, 223, 186]/np.array(list(bytes.fromhex(HAIR[1:])))
+     pigment = np.clip(np.rint(pigment*255),0,255)
+     faces = grid_faces(len(p), n)
+     # Close both ends to single centers. All paths narrow to an actual tip.
+@@ -224,6 +301,8 @@ def lock(track, index):
+                 np.vstack((rings.reshape(-1,3),p[0],p[-1])),
+                 np.vstack((faces,a,b)), np.vstack((pigment.reshape(-1,3),pigment[[0,-1],:].mean(1))),
+                 "hair", track["slot"], STYLE, "head")
++    if track.get("cel"):
++        obj.light = [np.vstack((a.reshape(-1, 4), np.zeros((2, 4), a.dtype))) for a in light]
+     obj.guide = track["id"]
+     obj.parent_guide = track["parent"]
+     obj.rings = (len(p),n)
+@@ -243,7 +322,7 @@ def lock(track, index):
+     return obj
+ 
+ 
+-def crown():
++def crown(light=False):
+     # Scalp underpainting, cut away above the brows and in front of the ears.
+     n = 128
+     a = -2*np.pi*np.arange(n)[None,:]/n
+@@ -256,6 +335,8 @@ def crown():
+     z = 5+117*radial*np.cos(a)
+     c = .80+.08*np.sin(a*16)**2+.085*(1-u)
+     col = np.clip(np.stack([c+.089,c,c-.04],axis=-1)*255,0,255)
++    if light:
++        col = np.clip(col*[255, 223, 186]/np.array(list(bytes.fromhex(HAIR[1:]))), 0, 255)
+     r = np.stack((x,y,z),axis=-1).reshape(-1,3)
+     # Close the whorl with a fan. The hairline below is the intentional open seam.
+     tip = np.c_[np.arange(n),np.full(n,len(r)),np.roll(np.arange(n),-1)]
+@@ -267,7 +348,7 @@ def crown():
+ def pieces(data):
+     if data["revision"] not in (1, 2):
+         raise ValueError("Unsupported Letizia guide revision")
+-    cap = crown()
++    cap = crown(any(t.get("cel") for t in data["locks"]))
+     seat(cap)
+     if data["revision"] >= 2:
+         occiput(cap)
+@@ -381,7 +462,7 @@ def design():
+         (47,248,25,4.4,1.8,0),(28,260,31,.34,.18,0)],"fringe")
+     locks[-1]["roll"] = [.34,.87]
+     add("Bangs.Core", [(-6,306,39,5,3,0),(-9,328,87,29,10,-4),
+-        (-13,379,120,37,10,-6),(-12,442,129,34,10,-5),
++        (-11,379,120,33,10,-5),(-9,442,129,29,10,-4),
+         (-5,495,125,23.5,8,-1),(6,524,119,12,5,3),(27,545,112,.35,.22,5)],"fringe")
+     add("Bangs.Wisp", [(-26,339,91,6,4,-10),(-39,383,113,15,6,-13),
+         (-45,442,124,13,6,-15),(-41,491,121,9.5,4.6,-13),
+@@ -610,15 +691,33 @@ def design():
+              (406,1096,-142,12,7,139),(414,1158,-129,7,5,156),
+              (389,1191,-137,.5,.22,162)],sign,.91,"Outer")
+ 
++    # Finer companions last: the order seeds each lock's ridges, and the long
++    # curls must keep theirs. They cross the edge of both openings on the brow.
++    add("Bangs.Reed.R", [(-22,352,108,2.6,1.6,-11),(-41,398,121,4.6,2.2,-15),(-54,446,123,6,2.7,-18),
++        (-60,486,118,4.6,2.1,-19),(-57,517,112,2.6,1.4,-17),(-46,540,107,.3,.18,-14)], "fringe", .985, "Bangs.Core")
++    add("Bangs.Reed.L", [(18,356,110,2.6,1.6,12),(33,402,121,4.8,2.3,15),(43,450,123,6.2,2.8,18),
++        (46,490,118,4.8,2.2,19),(42,520,112,2.6,1.4,16),(30,541,108,.3,.18,12)], "fringe", .985, "Bangs.Fork")
++    add("Sweep.Thread.L", [(52,352,102,2.8,1.4,22),(68,400,112,4.8,2.2,28),(78,446,116,5,2.3,31),
++        (89,482,112,3.4,1.6,34),(98,508,106,1.8,1,35),(106,524,99,.25,.17,34)], "fringe", 1, "Sweep.L")
++
+     # Sink the roots into the whorl. Branches emerge from inside the parent
+     # cross-section rather than exposing a cut face at a new position.
+     paths = {}
+     recess = {"Lining": .12, "Lining.Return": .095, "Undercurl": .12,
+               "Nape": .14, "Nape.Wave": .12, "Veil": .11, "Fall.Seed": .07}
++    hollow = {"Lining": .31, "Lining.Return": .28, "Veil": .30, "Nape": .33, "Undercurl": .27,
++              "Nape.Wave": .27, "Back": .14, "Cascade": .12, "Outer": .10}
+     for track in locks:
+         family = track["id"].rsplit(".",1)[0]
+         if family in recess:
+             track["recess"] = recess[family]
++        if family in hollow:
++            track["hollow"] = hollow[family]
++        track["cel"] = int(track["id"] != "Loop")
++        if track["slot"] == "fringe" and "roll" not in track:
++            track["step"] = 2.6
++            if family in ("Bangs", "Sweep", "Frame") and track["id"] in ("Bangs.Core", "Bangs.Fork", "Sweep.L", "Sweep.R", "Frame.L", "Frame.R"):
++                track["sides"] = 48
+         a = np.asarray(track["keys"],float)
+         if track["parent"]:
+             trunk = paths[track["parent"]]
+diff --git a/tools/ScarletRenderer/avatar/letizia_face.py b/tools/ScarletRenderer/avatar/letizia_face.py
+new file mode 100644
+index 0000000..5ee63d3
+--- /dev/null
++++ b/tools/ScarletRenderer/avatar/letizia_face.py
+@@ -0,0 +1,275 @@
++"""Letizia at ease, the face her friends know. Bind-space millimetres.
++
++The drawings are not to scale. Keep their traits instead of their measurements:
++a level upper lid running out into one long lash, brows close to the eye, and a
++quiet mouth. Resolve lives in the eyes; the lips never harden with them.
++"""
++from types import SimpleNamespace
++
++import numpy as np
++
++import emotions
++import speech
++from body import ramp
++
++NATURAL = "letizia_v2"
++PORTRAITS = ("letizia_v1", NATURAL)
++IRIS = "#ffd9a0"
++LABELS = {"grit": "負けん気"}
++# Outer rim of the upper lash: section, then its shift towards the temple and up.
++LASH = ((96, 108, 120, 132, 138, 144, 150, 153, 155, 157, 159, 161, 164, 168, 176, 190),
++        (0., .5, 1., 1.4, 1.6, 2.1, 3.4, 4.2, 3.3, 2.2, 1.4, .9, .5, .25, .1, 0.),
++        (0., .4, .75, .9, .4, -.35, -1., -1.3, -1.3, -1.15, -1., -.85, -.6, -.35, -.1, 0.))
++
++# White reflections: offset from the pupil towards her left and up, then width.
++# Small, close to the pupil and unlike in the two eyes, as drawn. gaze.js keeps a copy.
++GLINTS = {"L": {"main": (-2.4, 5., 3.3), "small": (1.8, 4.2, 1.7)},
++          "R": {"main": (1.6, 5.2, 3.4), "small": (-7.1, -7.9, 1.8)}}
++
++# brow: inner end, outer end, bow, pinch / each lid: level, slope to the canthus, arch
++EYES = {
++    "joy": ((2.4, .8, .8, .2), (.5, -.3, .2), (.2, -.2, 2.9)),
++    "anger": ((-14., 3.6, -3.2, -3.4), (-4.2, 5., .8), (0., -.5, 2.3)),
++    "sorrow": ((6.6, -2.8, -1.4, -1.2), (-.5, -1.8, .1), (0., -.2, 1.5)),
++    "grit": ((-12.5, 3.8, -3., -3.4), (-1.4, 2.4, .6), (.5, .2, 2.1)),
++}
++BROWS = {"laugh": (4., 1., 1., .35), "squint": (2.4, .6, .7, .2)}
++# cheek: up, out, sideways / mouth: spread, corner and centre rise, extra on her left
++MOUTHS = {
++    "joy": ((1.5, .9, .5), (1.5, .4, .3, 0.)),
++    "anger": ((.3, .3, -.4), (-3.3, -.6, 0., 0.)),
++    "sorrow": ((.5, .4, -.2), (-.7, -2.2, .55, 0.)),
++    "laugh": ((3.35, 1.8, .95), (2.2, .4, 0., 0.)),
++    "squint": ((1.9, 1., .57), (1.1, .2, 0., 0.)),
++    "grit": ((1.1, .6, .3), (1.1, 1.7, -.35, .9)),
++}
++
++
++def ease(t):
++    t = np.clip(t, 0, 1)
++    return t*t*(3-2*t)
++
++
++def lids(u):
++    """Rest offsets of both lids. u runs from the tear duct to the canthus."""
++    v = np.clip(u, -1.15, 1.15)
++    arch = np.maximum(0, 1-v*v)
++    return .8*v-1.2*arch, .3*arch+.15*v
++
++
++def lash(p):
++    """Draw the outer tip of the upper lash longer, as one flick.
++
++    Only the outer rim moves, smoothly along the 206 sections of the original
++    band. The edge against the white stays put and no face is added or lost.
++    """
++    q = p[:, :2].astype(float)
++    side = np.sign(q[6, 0])
++    q[:, 0] *= side
++    old = q[6:1448].reshape(206, 7, 2)
++    at, *offsets = LASH
++    soft = np.array([1, 2, 3, 2, 1])/9
++    push = np.column_stack([np.convolve(np.pad(np.interp(np.arange(206), at, d), 2, mode="edge"), soft, "valid")
++                            for d in offsets])
++    move = (push[:, None]*np.linspace(1, 0, 7)[None, :, None]).reshape(-1, 2)
++    # The side walls repeat the rim vertices at another depth.
++    near = [np.argmin(((old.reshape(-1, 2)-v)**2).sum(1)) for v in q]
++    q += move[near]
++    q[:, 0] *= side
++    return q.T
++
++
++def underline(p, bounds):
++    """Draw the short outer stroke out into one fine line that carries the iris."""
++    q = p[:, :2].reshape(-1, 3, 2)
++    a = abs(q[:, 1, 0])
++    s = ((a-a.min())/np.ptp(a))[:, None]
++    across = np.sign(q[:, :, 1]-q[:, 1:2, 1])
++    a = 37.5+21.3*s
++    edge = np.interp(a[:, 0], bounds[0], bounds[2])[:, None]
++    y = edge-.42-.55*s**2+across*(.03+.34*np.clip(np.sin(np.pi*s**1.3), 0, 1)**.8)
++    return np.repeat(a, 3, axis=1).ravel(), y.ravel()
++
++
++def rest(p, kind, bounds):
++    """Lower and level the upper lid without squashing the pupil below it."""
++    x, y = p[:, :2].T
++    a, sign = abs(x), np.sign(x)
++    if kind == "brow":
++        # A finer stroke, closer to the eye, nearly level. No frown.
++        t = np.clip((a-22.3)/51, 0, 1)
++        mid = np.polyval(np.polyfit(a-45, y, 5), a-45)
++        drop = np.polyval(np.polyfit([0, .35, .7, 1], [-2., -4.3, -4.8, -4.1], 3), t)
++        return x-sign*.6*(1-t)**2, mid+.76*(y-mid)+drop
++    top, low = lids((a-45)/21)
++    if kind.startswith("lash_accent"):
++        root = a.min()
++        return x+sign*.18*(a-root), y+top+.9+.12*(a-root)
++    if kind == "lash_upper":
++        x, now = lash(p)
++        return x, now+top+(low-top)*ease((1378-y)/21)
++    if kind == "lash_lower":
++        a, y = underline(p, bounds)
++        return sign*a, y+lids((a-45)/21)[1]
++    if kind == "lid_crease":
++        return x, y+.86*top
++    if kind.startswith("highlight"):
++        right, up, width = GLINTS["L" if x.mean() > 0 else "R"][kind[10:]]
++        size = width/np.ptp(x)
++        return sign*42.65+right+size*(x-x.mean()), 1368.95+up+size*(y-y.mean())
++    xs, upper, lower = bounds
++    up, down = np.interp(a, xs, upper), np.interp(a, xs, lower)
++    gap = np.maximum(up-down, .001)
++    t, tie = (y-down)/gap, ease(gap/19)
++    return x, y+tie*(top*ease((t-.45)/.55)+low*(1-ease(t/.4)))+(1-tie)*(top+low)/2
++
++
++def eye_parts(lib):
++    for side in "LR":
++        bounds = emotions.limits(lib.by_name[f"eye_{side}_sclera"])
++        for name, part in lib.by_name.items():
++            if name.startswith(f"eye_{side}_") or name == "Iris."+side:
++                yield part, "iris" if name.startswith("Iris.") else name[6:], bounds
++
++
++def seat(face, x, y, height):
++    ids, w = face.anchors(x, y)
++    return np.column_stack((x, y, (face.p[ids, 2]*w).sum(1)+height))
++
++
++def shapes(lib):
++    """The resting eyes. Marks ride the skull, so nothing floats off the skin."""
++    face = emotions.Surface(lib.by_name["Head"])
++    return {part.name: seat(face, *rest(part.p.astype(float), kind, bounds), face.depth(part.p.astype(float)))
++            for part, kind, bounds in eye_parts(lib)}
++
++
++def closed_lips(p):
++    """Ease the posed smile of the first portrait and let the lips widen."""
++    x, y, z = p.T
++    fall = np.exp(-((y-1314)/10)**4-((abs(x)-9)/13)**4)*np.clip((z-84)/16, 0, 1)
++    return np.column_stack((np.sign(x)*1.1*np.minimum(abs(x)/11, 1)*fall,
++                            -.25*np.minimum((x/12)**2, 1.1)*fall, np.zeros(len(p))))
++
++
++def lips(p, key):
++    x, y, z = p.T
++    spread, rise, middle, left = MOUTHS[key][1]
++    side = np.clip(x/11.4, -1, 1)
++    gate = ramp(abs(y-speech.Y), 16, 1)*ramp(abs(x), 28, 12)*ramp(z, 80, 97)
++    lift = (rise+left*(side > 0))*side**2+middle*np.exp(-(x/3.8)**2)
++    return gate[:, None]*np.column_stack((side*(spread+.6*left*(side > 0)), lift, -.34*abs(spread)*side**2))
++
++
++def worn(lib, part):
++    """What the first portrait already moves on this part. The new layer comes on top."""
++    d = np.zeros((len(part.p), 3))
++    for key, axis, start, field, *_ in lib.layers:
++        lo, hi = max(start, part.sl.start), min(start+len(field), part.sl.stop)
++        if key == "letiziaPortrait" and lo < hi:
++            d[lo-part.sl.start:hi-part.sl.start, axis] += field[lo-start:hi-start]
++    return d
++
++
++def install(lib):
++    """The resting face, one more layer over the first portrait."""
++    calm = shapes(lib)
++    for name, q in calm.items():
++        part = lib.by_name[name]
++        lib.add_fields(part.sl.start, [("letiziaNatural", dict(enumerate((q-part.p-worn(lib, part)).T)))])
++    lib.add_fields(0, [("letiziaNatural", dict(enumerate(closed_lips(lib.pos[:lib.face_end].astype(float)).T)))])
++    return calm
++
++
++def expressions(lib, calm):
++    """Her own drawings, key by key. Closed lids stay shared: both edges must meet."""
++    face = emotions.Surface(lib.by_name["Head"])
++    out = {key: dict(lib.expressions[key]) for key in ("laugh", "squint", "seal")}
++    out |= {key: {} for key in EYES}
++    for part, kind, _ in eye_parts(lib):
++        p = calm[part.name]
++        side = part.name[-1] if kind == "iris" else part.name[4]
++        bounds = emotions.limits(SimpleNamespace(p=calm[f"eye_{side}_sclera"]))
++        for key in MOUTHS:
++            # Marks that moved at rest also need their own way through a closing eye.
++            moved = kind == "lash_lower" or kind.startswith("highlight")
++            if key not in EYES and kind != "brow" and not moved:
++                continue
++            pose = EYES.get(key) or (None if moved else (BROWS[key], (0., 0., 0.), (0., 0., 0.)))
++            x, y, z = emotions.eye_target(p, face.depth(p), kind, bounds, key, pose)
++            ids, w = face.anchors(x, y)
++            out[key][part.name] = ids, np.round(np.column_stack((w[:, :3], z)), 7).astype("<f4")
++    head = lib.by_name["Head"]
++    x, y, z = head.p.astype(float).T
++    pad = np.exp(-((abs(x)-46)/20)**2-((y-1341)/13)**2)
++    pad *= ramp(z, 34, 76)*ramp(y, 1356, 1340)*ramp(y, 1317, 1332)*ramp(abs(x), 14, 26)
++    pad[pad < .0001] = 0
++    stages = np.array([1, .98, .86, .64, .35, .12])[:, None, None]
++    for key, ((up, far, wide), _) in MOUTHS.items():
++        d = lips(head.p.astype(float), key)
++        cheek = np.column_stack((wide*np.sign(x), np.full(len(x), up), np.full(len(x), far)))
++        fields = {"Head": d+pad[:, None]*cheek, "Oral.Cavity": (stages*d[speech.contour(head)]).reshape(-1, 3)}
++        for name in ("mouth_line_L", "mouth_line_R", "lip_lower_hint"):
++            fields[name] = lips(lib.by_name[name].p.astype(float), key)
++        for name, delta in fields.items():
++            out[key].pop(name, None)
++            ids = np.flatnonzero(np.any(abs(delta) > 1e-6, axis=1))
++            if len(ids):
++                out[key][name] = ids.astype("<u4"), np.round(delta[ids], 7).astype("<f4")
++    return out
++
++
++def iris(x, y):
++    """Painted iris in display colour. x, y are fractions of the limbus radii.
++
++    A dark upper half cut against one warm lower field carries the gaze, so the
++    lids can stay open. gaze.js draws the same function for a moving eye.
++    """
++    r = np.hypot(x, y)
++    edge = .06+.17*np.exp(-((abs(x)-.47)/.2)**2)-.10*np.exp(-(x/.2)**2)+.022*np.cos(11*x)
++    warm = ease((edge+.055-y)/.11)[:, None]
++    top = np.array([66, 50, 56])-np.clip(y-.3, 0, 1)[:, None]*[26, 24, 22]
++    amber = np.array([226, 143, 84])+np.clip((-.05-y)/.75, 0, 1)[:, None]*[22, 38, 42]
++    rgb = top*(1-warm)+amber*warm
++    # The brown rim where the two fields meet, then the pool of light below the pupil.
++    rgb -= (np.exp(-((y-edge-.05)/.09)**2)*np.clip(1.1-r, 0, 1))[:, None]*[18, 26, 30]
++    pool = ease((1.12-np.hypot(x/.56, (y+.66)/.33))/.34)[:, None]
++    rgb = rgb*(1-pool)+pool*np.array([255, 216, 159])
++    # A nearly black limbus, thinner and warmer where the light leaves the eye.
++    ring = ease((r-.80-.10*np.clip(-y, 0, 1))/.08)[:, None]
++    low = ease((-.35-y)/.5)[:, None]
++    return rgb*(1-ring)+ring*(np.array([27, 16, 18])*(1-low)+low*np.array([96, 52, 38]))
++
++
++def colors(lib, tint, shared):
++    """Vertex paint for this portrait. shared supplies everything not redrawn here."""
++    out = dict(shared)
++    for part in lib.items:
++        name = part.name
++        x, y, _ = part.p.astype(float).T
++        a = abs(x)
++        if name.startswith("Iris.") or "_iris_" in name:
++            rgb = iris((a-42.6)/13.2, (y-1369)/15.2)/(np.asarray(tint)/255)
++        elif name.endswith("_pupil"):
++            r = np.hypot((a-42.65)/3.67, (y-1368.95)/5.15)
++            rim = ease((r-.62)/.2)[:, None]
++            rgb = np.array([66, 40, 31])*(1-rim)+rim*np.array([18, 10, 11])
++        elif name.endswith("_lash_upper"):
++            # Almost black over the iris, warm brown where the flick leaves the eye.
++            out_ = ease((a-57)/11)[:, None]
++            rgb = np.array([36, 18, 22])*(1-out_)+out_*np.array([112, 56, 42])
++        elif name.endswith("_lash_lower"):
++            # Dissolves towards the nose.
++            t = ease((a-a.min())/np.ptp(a)/.45)[:, None]
++            rgb = np.array([190, 126, 102])*(1-t)+t*np.array([82, 40, 33])
++        elif name.startswith("mouth_line"):
++            # Pressed at the corner, dissolving towards the middle of the lips.
++            t = (.72*ease((a-1.)/8.)+.28*ease((a-8.6)/1.6))[:, None]
++            rgb = np.array([232, 172, 150])*(1-t)+t*np.array([96, 44, 38])
++        elif name == "lip_lower_hint":
++            t = ease(1-a/4.4)[:, None]
++            rgb = np.array([255, 224, 202])*(1-t)+t*np.array([255, 243, 232])
++        else:
++            continue
++        out[name] = np.clip(np.rint(rgb), 0, 255).astype("u1")
++    return out
+diff --git a/tools/ScarletRenderer/avatar/pose.js b/tools/ScarletRenderer/avatar/pose.js
+index fa6485c..f23a98f 100644
+--- a/tools/ScarletRenderer/avatar/pose.js
++++ b/tools/ScarletRenderer/avatar/pose.js
+@@ -3,9 +3,15 @@
+ // No viewer, camera or playback state lives here.
+ if(typeof module!=="undefined"&&module.exports)module.exports={
+  transitionPose,gaitPose,bindGait,poseBody,webShape,singleShape,bendShape,
+- contactKernel,packSkin,poseSamples,skinSamples,fitShape
++ contactKernel,packSkin,poseSamples,skinSamples,fitShape,expressionRows
+ };
+ 
++// The drawings one face uses: the shared set, or the set kept with its portrait.
++function expressionRows(expressions,portrait){
++ const own=portrait==="letizia_v2"&&expressions?.portrait;
++ return own?[...own.keep.map(i=>expressions.fields[i]),...own.fields]:expressions?.fields??[];
++}
++
+ function fitShape(p,v,expression,{M,r,tuck,tightsFit,footbeds,layers,meshes,speechKeys,
+                    expressionFields,restingFace,baseView=false,blink=0,eyeLayout,eyes}){
+    const mouth=typeof MouthDesign==="undefined"?require("./mouth.js"):MouthDesign;
+@@ -37,12 +43,13 @@ function fitShape(p,v,expression,{M,r,tuck,tightsFit,footbeds,layers,meshes,spee
+      let mood=expression.mood||0,laughter=0;
+      if(M.expressions){
+        const {joy=0,anger=0,sorrow=0,laugh=0}=expression;
+-       const intensity=joy+anger+sorrow+laugh;
++       const grit=v.letiziaNatural?expression.grit||0:0;
++      const intensity=joy+anger+sorrow+laugh+grit;
+        if(intensity||blink){
+          const sum=Math.max(1,intensity),squint=2*laugh*Math.max(0,1-intensity);
+          laughter=laugh/sum;
+          mood+= (.88*joy-.54*anger-sorrow+laugh)/sum;
+-         const weights={joy:joy/sum,anger:anger/sum,sorrow:sorrow/sum,
++         const weights={joy:joy/sum,anger:anger/sum,sorrow:sorrow/sum,grit:grit/sum,
+            laugh:laughter-.5*squint,squint,bite:pose?0:anger*rest/sum,seal:Math.max(0,(laughter-.9)*10)};
+          const eyelids=blink?lids.lids(weights,laughter,blink):weights;
+          restingFace.set(p.subarray(0,restingFace.length));
+diff --git a/tools/ScarletRenderer/avatar/speech_blender.py b/tools/ScarletRenderer/avatar/speech_blender.py
+index 9405616..ba3e6e8 100644
+--- a/tools/ScarletRenderer/avatar/speech_blender.py
++++ b/tools/ScarletRenderer/avatar/speech_blender.py
+@@ -6,20 +6,21 @@ import numpy as np
+ from geometry import to_blender
+ import bridge
+ import emotions
++from letizia_face import LABELS as OWN
+ import mouth_design
+ import speech
+ from workspace import require
+ 
+ 
+ def channel(key):
+-    return ("Face_" if key in emotions.KEYS else "Mouth_") + key
++    return ("Face_" if key in (*emotions.KEYS, *OWN) else "Mouth_") + key
+ 
+ 
+-def formula(key, expressive):
++def formula(key, expressive, own=()):
+     # Simple expressions remain usable with auto-run disabled. The built-in
+     # names mirror emotions.controls; only bind the properties actually read.
+     vowels = "+".join(speech.CUES)
+-    feelings = "+".join(emotions.LABELS)
++    feelings = "+".join((*emotions.LABELS, *own))
+     norm = f"max(1,{feelings})"
+     rest = f"max(0,1-({vowels}))"
+     if key in speech.MOODS:
+@@ -49,6 +50,10 @@ def designed(lib, recipe):
+     return bool(getattr(lib, "mouth_poses", None) and recipe["id"] == "Alvina")
+ 
+ 
++def own_labels(lib, recipe):
++    return OWN if lib.expressions and emotions.drawings(lib, recipe) is not lib.expressions else {}
++
++
+ def shapes(lib, recipe, positions):
+     active = {o.name for o in lib.selected(recipe)}
+     fields = {key: {name: (ids, speech.scaled(lib, recipe, d)) for name, (ids, d) in groups.items()}
+@@ -65,7 +70,7 @@ def shapes(lib, recipe, positions):
+ def install(rig, lib, recipe, positions):
+     labels = dict(zip(speech.CUES, speech.LABELS, strict=True), mood="口角　下げる ↔ 笑顔")
+     if lib.expressions:
+-        labels.update(emotions.LABELS)
++        labels.update(emotions.LABELS | own_labels(lib, recipe))
+     if designed(lib, recipe):
+         labels["design"] = "設計図の口を使う"
+     for key, label in labels.items():
+@@ -77,7 +82,7 @@ def install(rig, lib, recipe, positions):
+         rig[prop] = 0.
+         rig.id_properties_ui(prop).update(description=label, min=-1. if key == "mood" else 0., max=1.)
+     for key, groups in shapes(lib, recipe, positions).items():
+-        expression = formula(key, bool(lib.expressions))
++        expression = formula(key, bool(lib.expressions), own_labels(lib, recipe))
+         if designed(lib, recipe):
+             expression = mouth_design.driver(key, expression)
+         for name, (ids, delta) in groups.items():
+@@ -109,11 +114,14 @@ def verify(rig, lib, recipe, positions):
+     fields = shapes(lib, recipe, positions)
+     names = {name for groups in fields.values() for name in groups}
+     controls = (*speech.CUES, "mood")
++    own = own_labels(lib, recipe)
+     cases = [{k: 1.} for k in controls] + [{"mood": -1.}, {"aa": .8, "ee": .6, "mood": .7}]
+     if lib.expressions:
+-        controls += tuple(emotions.LABELS)
+-        cases += [{e: 1.} for e in emotions.LABELS]
+-        cases += [{e: 1., c: 1.} for e in emotions.LABELS for c in speech.CUES]
++        feelings = (*emotions.LABELS, *own)
++        controls += feelings
++        cases += [{e: 1.} for e in feelings]
++        cases += [{e: 1., c: 1.} for e in feelings for c in speech.CUES]
++        cases += [{"grit": .7, "joy": .6, "ee": .3}, {"grit": .4, "laugh": .5}] if own else []
+         cases += [{"laugh": .5}, {"laugh": .95}, {"anger": .6, "joy": .8, "ee": .4, "mood": -.4},
+                   {"laugh": .82, "aa": .7, "ou": .55, "mood": .6}]
+     if designed(lib, recipe):
+@@ -131,7 +139,7 @@ def verify(rig, lib, recipe, positions):
+             rig[channel(prop)] = values.get(prop, True if prop == "design" else 0.)
+         rig.update_tag()
+         bpy.context.view_layer.update()
+-        weights = mouth_design.weights(values) if designed(lib, recipe) else emotions.controls(values)
++        weights = mouth_design.weights(values) if designed(lib, recipe) else emotions.controls(values, bool(own))
+         expected = {name: positions[lib.by_name[name].sl].astype(float) for name in names}
+         for key, groups in fields.items():
+             w = weights[key]
+diff --git a/tools/ScarletRenderer/avatar/studio.py b/tools/ScarletRenderer/avatar/studio.py
+index 9e3b78b..ca1f55e 100644
+--- a/tools/ScarletRenderer/avatar/studio.py
++++ b/tools/ScarletRenderer/avatar/studio.py
+@@ -260,6 +260,7 @@ def create(
+         pins(k.ANIME_REFS if anime else k.REFS)
+         raw = checked(k.ANIME_GLB if anime else k.TEMPLATE).read_bytes()
+     long_hair = None
++    natural = letizia or meta.get("letiziaFace", 1) >= 2
+     if letizia:
+         import letizia as style
+         require(anime and uniform == 3 and eye_controls and tissue_form, "Use the current anime maker")
+@@ -356,7 +357,8 @@ def create(
+                            drape=drape, uniform_surface=uniform_surface, coat=coat,
+                            ornaments=ornaments, sew_collar=sew_collar, speech=speech,
+                            expressions=expressions, tissue_form=tissue_form, eye_controls=eye_controls,
+-                           mouth_guides=guides, mouth_revision=mouth_revision, long_hair=long_hair, portraits=studies)
++                           mouth_guides=guides, mouth_revision=mouth_revision, long_hair=long_hair, portraits=studies,
++                           natural=natural)
+         if uniform in (2, 3):
+             import fabric
+ 
+@@ -650,6 +652,7 @@ def create(
+         files,
+         kind="kit",
+         **({"letiziaHair": long_hair["revision"]} if long_hair is not None else {}),
++        **({"letiziaFace": 2} if natural else {}),
+         **({"portraits": studies["revision"]} if studies else {}),
+         **({"curlPhysics": 3} if physics and "curlSupport" in data["mesh"]["physics"] else {}),
+         contour=True,
+diff --git a/tools/ScarletRenderer/avatar/test_avatar.py b/tools/ScarletRenderer/avatar/test_avatar.py
+index ae545e3..7f0a9a1 100644
+--- a/tools/ScarletRenderer/avatar/test_avatar.py
++++ b/tools/ScarletRenderer/avatar/test_avatar.py
+@@ -1335,9 +1335,11 @@ class KitTests(unittest.TestCase):
+             self.assertEqual(zlib.decompress(base64.b64decode(packed)), rgb.tobytes())
+         for who in self.records:
+             rgb = lib.fit(who)[1]
++            # The calm portrait paints its own lips. Everyone else keeps the shared ones.
++            own = lib.portrait_colors.get(who.get("portrait"), {})
+             for name, color in lib.mouth_colors.items():
+                 sl = lib.by_name[name].sl
+-                np.testing.assert_array_equal(rgb[sl], color if who["id"] == "Alvina" else lib.rgb[sl])
++                np.testing.assert_array_equal(rgb[sl], color if who["id"] == "Alvina" else own.get(name, lib.rgb[sl]))
+ 
+         head = lib.by_name["Head"]
+         upper, lower = head.lips
+@@ -1861,7 +1863,7 @@ class KitTests(unittest.TestCase):
+             self.assertEqual(now, earlier)
+             self.assertEqual(old["body"], who["body"])
+             self.assertTrue(np.isfinite(self.lib.fit(old)[0]).all())
+-        self.assertEqual(who["portrait"], "letizia_v1")
++        self.assertEqual(who["portrait"], "letizia_v2" if self.kit.verify().get("letiziaFace", 1) >= 2 else "letizia_v1")
+         natural = who.copy()
+         del natural["portrait"]
+         _, default_colors = self.lib.fit(natural)
+@@ -1929,6 +1931,81 @@ class KitTests(unittest.TestCase):
+         self.assertLess(bound["uv"][-1], bound["rows"]-1)
+         self.assertEqual(bound["uv"][-1], bound["uv"][-3-16])
+ 
++    def test_letizia_face(self):
++        """The calm portrait is an addition. No other face and no long curl may move."""
++        info = self.kit.verify()
++        if info.get("letiziaFace", 1) < 2:
++            self.skipTest("Requires the calm portrait")
++        import emotions as e
++        import letizia_face
++
++        lib = self.lib
++        people = k.roster(self.records)
++        who = people.pop("Letizia")
++        first = who | {"portrait": "letizia_v1"}
++        parent = k.Run(info["source"])
++        if parent.verify().get("letiziaFace", 1) < 2:
++            old = k.Library.from_kit(parent)
++            # Compare by name: a finer fringe shifts every later vertex index.
++            same = [o for o in old.items if o.option != "apricot"]
++            for r in (*people.values(), first):
++                now, tint = lib.fit(r)
++                then, paint = old.fit(r)
++                for o in same:
++                    sl = lib.by_name[o.name].sl
++                    np.testing.assert_array_equal(now[sl], then[o.sl], r["id"]+" "+o.name)
++                    np.testing.assert_array_equal(tint[sl], paint[o.sl], r["id"]+" "+o.name)
++            for o in old.items:
++                if o.name.startswith("hair.apricot."):
++                    np.testing.assert_array_equal(lib.by_name[o.name].p, o.p, o.name)
++        for r in (*people.values(), first):
++            self.assertIs(e.drawings(lib, r), lib.expressions)
++        own = e.drawings(lib, who)
++        self.assertIs(own, lib.portrait_expressions)
++        self.assertEqual(set(own), set(e.KEYS) - {"bite"} | set(letizia_face.LABELS))
++        packet = e.packet(lib)
++        self.assertEqual(len(packet["portrait"]["keep"]) + len(packet["portrait"]["fields"]),
++                         sum(map(len, own.values())))
++        calm, posed = lib.fit(who)[0], lib.fit(first)[0]
++        extra = e.deltas(lib, who, calm)
++        for side in "LR":
++            for part in ("sclera", "pupil", "lash_upper", "lash_lower", "lid_crease", "brow"):
++                o = lib.by_name["eye_" + side + "_" + part]
++                self.assertGreater(k.check_faces(posed[o.sl], calm[o.sl], o.tri), 0)
++                for key in (*letizia_face.EYES, "squint"):
++                    k.check_faces(calm[o.sl], calm[o.sl]+extra[key][o.name][1], o.tri)
++            pupil = lib.by_name["eye_" + side + "_pupil"]
++            for spot, (_, _, width) in letizia_face.GLINTS[side].items():
++                o = lib.by_name["eye_" + side + "_highlight_" + spot]
++                # The reflections are fitted once, not scaled again by a mood.
++                for q in (calm[o.sl], calm[o.sl]+extra["joy"][o.name][1]):
++                    self.assertAlmostEqual(np.ptp(q[:, 0])/np.ptp(calm[pupil.sl, 0]), width/np.ptp(pupil.p[:, 0]), delta=.02)
++            tall = [np.ptp(p[lib.by_name["eye_" + side + "_pupil"].sl, 1]) for p in (posed, calm)]
++            self.assertGreater(tall[1]/tall[0], .88)
++            brow = lib.by_name["eye_" + side + "_brow"].sl
++            self.assertLess(calm[brow, 1].mean(), posed[brow, 1].mean()-2)
++        head = lib.by_name["Head"]
++        top, low = head.lips
++        corner, spread = {}, {}
++        for key in letizia_face.EYES:
++            ids, d = extra[key]["Head"]
++            field = np.zeros_like(calm[head.sl])
++            field[ids] = d
++            np.testing.assert_array_equal(field[top], field[low])
++            spread[key], corner[key] = field[top[[0, -1]], :2].T
++        # At rest the corners already turn up, so joy adds little lift and mostly width.
++        self.assertTrue(np.all(corner["grit"] > 1) and np.all(corner["joy"] > .3))
++        self.assertTrue(np.all(spread["joy"]*[-1, 1] > 1))
++        lean = {key: np.diff(v)[0] for key, v in corner.items()}
++        self.assertGreater(lean.pop("grit"), .3)
++        self.assertLess(max(map(abs, lean.values())), .05)
++        self.assertTrue(np.all(corner["sorrow"] < -1) and np.all(corner["anger"] < 0))
++        # Anger and grit keep her lips closed; the shared anger still bares the teeth.
++        self.assertEqual((e.controls({"anger": 1.}, True)["bite"], e.controls({"anger": 1.})["bite"]), (0., 1.))
++        self.assertEqual(e.controls({"grit": 1.}, True)["grit"], 1.)
++        self.assertNotIn("grit", e.controls({"grit": 1.}))
++        self.assertFalse(any(e.controls({}, True).values()))
++
+     def test_letizia_nape(self):
+         if self.kit.verify().get("letiziaHair", 0) < 2:
+             self.skipTest("Requires the seated rear fan")
+@@ -2292,11 +2369,33 @@ class KitTests(unittest.TestCase):
+             np.testing.assert_array_equal(faces, solid[o.tri.ravel()])
+             np.testing.assert_array_equal(original[o.sl][solid], p[o.sl][solid])
+ 
++    def carried(self, src, paint=False):
++        """Ranges of every part shared with the source kit, here and there.
++
++        The calm portrait adds fringe locks, which shifts all later indices. Her
++        fringe and the hair paint are new. Nothing else may differ.
++        """
++        info = self.kit.verify()
++        redrawn = info.get("letiziaFace", 1) > k.Run(info["source"]).verify().get("letiziaFace", 1)
++        for o in src.items:
++            sl = self.lib.by_name[o.name].sl
++            if redrawn and (o.name.startswith("fringe.apricot.") or paint and o.option == "apricot"):
++                continue
++            if redrawn:
++                self.assertEqual(sl.stop-sl.start, len(o.p), o.name)
++            else:
++                self.assertEqual(sl, o.sl, o.name)
++            yield sl, o.sl
++
+     def check_roster(self, source):
+         before = source.json("characters.json")
+         if self.kit.verify().get("coat") and not source.verify().get("coat"):
+             for item in before:
+                 item["parts"]["outer"] = "academic_coat" if item["id"] == "Alvina" else "none"
++        if self.kit.verify().get("letiziaFace", 1) > source.verify().get("letiziaFace", 1):
++            # She alone is dressed again, by exactly the maker's own recipe.
++            import letizia
++            before = [letizia.dress(item) if item["id"] == "Letizia" else item for item in before]
+         self.assertEqual(self.records, before)
+ 
+     def test_academy(self):
+@@ -2814,7 +2913,8 @@ class KitTests(unittest.TestCase):
+                     for axis, field in components.items():
+                         xyz[:, axis] += field.astype("f").astype(float)*values[key]
+                 previous[src.by_name[part.name].sl] = xyz*scale
+-        np.testing.assert_array_equal(loose[:len(previous)], previous)
++        for now, then in self.carried(src):
++            np.testing.assert_array_equal(loose[now], previous[then])
+         np.testing.assert_array_equal(colors, original)
+         np.testing.assert_array_equal(lib.fit(r)[0], worn)
+         self.assertEqual(len(lib.outerwear), 4)
+@@ -3821,6 +3921,12 @@ class KitTests(unittest.TestCase):
+             self.assertEqual(original, self.kit.json("Mouth.json"))
+             probe.mouth_poses = mouth_design.prepare(probe, original, parent["mouthDesign"])
+             self.assertEqual(probe.fingerprint(), parent["geometry"])
++        elif info.get("letiziaFace", 1) > parent.get("letiziaFace", 1):
++            # Loading the source rebuilds it and checks its own fingerprint.
++            src = k.Library.from_kit(k.Run(info["source"]))
++            for now, then in self.carried(src):
++                for field in ("pos", "bones", "weight"):
++                    np.testing.assert_array_equal(getattr(self.lib, field)[now], getattr(src, field)[then])
+         else:
+             self.assertEqual(info["geometry"], parent["geometry"])
+         self.check_roster(k.Run(info["source"]))
+@@ -4041,7 +4147,9 @@ class KitTests(unittest.TestCase):
+                     self.assertEqual(lib.by_name[name].sl, parent.by_name[name].sl)
+                     keep[lib.by_name[name].sl] = False
+             for field in ("pos", "rgb", "weight", "bones", "arm"):
+-                np.testing.assert_array_equal(getattr(lib, field)[:len(keep)][keep], getattr(parent, field)[keep])
++                for now, then in self.carried(parent, paint=field == "rgb"):
++                    same = keep[then]
++                    np.testing.assert_array_equal(getattr(lib, field)[now][same], getattr(parent, field)[then][same])
+             hands = lambda src: [key for key in src.correctives if src.by_name[key["part"]].slot != "outer"]
+             for key, previous in zip(hands(lib), hands(parent), strict=True):
+                 if "web" in previous:
+diff --git a/tools/ScarletRenderer/avatar/viewer.js b/tools/ScarletRenderer/avatar/viewer.js
+index d0fd241..45961ef 100644
+--- a/tools/ScarletRenderer/avatar/viewer.js
++++ b/tools/ScarletRenderer/avatar/viewer.js
+@@ -390,6 +390,8 @@ function speechControls(parent){
+  box.append(buttons);
+  const state=M.speech.preview??={};
+  const designed=!!M.mouthDesign&&r.id==="Alvina";
++ const own=r.portrait==="letizia_v2"&&M.expressions?.portrait;
++ const feelings={...M.expressions?.labels,...(own?own.labels:{})};
+  let mode;
+  const ranges={},choices={};
+  const sync=()=>{
+@@ -422,12 +424,12 @@ function speechControls(parent){
+    const row=document.createElement("div");
+    row.style.cssText=buttons.style.cssText;box.append(row);
+    button(row,"表情を解除",()=>{
+-     for(const k in M.expressions.labels)state[k]=0;
++     for(const k in feelings)state[k]=0;
+      state.mood=0;sync();
+    });
+-   for(const [name,label] of Object.entries(M.expressions.labels)){
++   for(const [name,label] of Object.entries(feelings)){
+      choices[name]=button(row,label,()=>{
+-       for(const k in M.expressions.labels)state[k]=+(k===name);
++       for(const k in feelings)state[k]=+(k===name);
+        sync();
+      });
+    }
+@@ -445,7 +447,7 @@ function speechControls(parent){
+      }
+      range("aa","口の開き（あ）",0);
+    }
+-   for(const [name,label] of Object.entries(M.expressions.labels))range(name,label,0);
++   for(const [name,label] of Object.entries(feelings))range(name,label,0);
+  }
+  for(const [name,label] of Object.entries(M.speech.labels)){
+    choices[name]=button(buttons,label,()=>{
+@@ -458,6 +460,7 @@ function speechControls(parent){
+  const note=document.createElement("small");
+  note.textContent="発音は混ぜられます。試着の値は人物の設定には保存されません。";
+  if(M.expressions)note.textContent="表情と発音を重ねられます。楽・怒で唇を閉じるには M・B・P を選びます。試着の値は人物の設定には保存されません。";
++ if(own)note.textContent="レティシアの怒と負けん気は唇を閉じたまま。楽で唇を閉じるには M・B・P を選びます。試着の値は人物の設定には保存されません。";
+  if(designed)note.textContent="喜怒哀楽を選んで閉口から全開へ。設計図の口では M・B・P が優先して唇を閉じます。「設計図の口」を押すと従来の表情と比較できます。試着値は保存されません。";
+  box.append(note);sync();
+ }
+@@ -542,8 +545,8 @@ function drawPanel(){
+    return;
+  }
+  if(tab==="face"&&M.letiziaColors&&!r.iris){
+-   const key=r.id.toLowerCase()+"_v1",native=M.portraitColors?.[key]?key:"letizia_v1";
+-   const name=({justina_v1:"ユスティナ",eris_v1:"エリス",letizia_v1:"レティシア"})[r.portrait||native];
++   const key=r.id.toLowerCase()+"_v1",native=M.portraitColors?.[key]?key:M.portraitColors?.letizia_v2?"letizia_v2":"letizia_v1";
++   const name=({justina_v1:"ユスティナ",eris_v1:"エリス",letizia_v1:"レティシア",letizia_v2:"レティシア"})[r.portrait||native];
+    const portrait=button(c,name+"の目元と口角を"+(r.portrait?"外す":"適用"),()=>{
+      const next=clone(r);
+      if(next.portrait)delete next.portrait;else next.portrait=native;
+@@ -1037,7 +1040,7 @@ new ResizeObserver(()=>{updateTrace();redraw()}).observe($("art"));
+ 
+ // Deformations and garment bindings are generated once by the same library as Blender.
+ async function start(){
+- const gl=canvas.getContext("webgl2",{antialias:true,alpha:true,powerPreference:"high-performance"});
++ const gl=canvas.getContext("webgl2",{antialias:true,alpha:true,stencil:true,powerPreference:"high-performance"});
+  if(!gl)throw Error("WebGL 2 を利用できるブラウザーで開いてください。");
+  const program=gl.createProgram();
+  function shader(kind,src,target=program){
+@@ -1068,6 +1071,11 @@ async function start(){
+  layout(location=7) in vec3 ground;
+  layout(location=8) in vec4 fabricUV;
+  layout(location=9) in vec3 napUV;
++layout(location=10) in vec4 lockAt;
++layout(location=11) in vec4 lockKind;
++out vec4 strandAt;
++flat out vec2 strandKind;
++out vec3 lightColor;
+  uniform highp sampler2D posedPoints,posedNormals;
+  uniform bool gpuPose;
+  ${GpuPose.address}
+@@ -1089,6 +1097,7 @@ async function start(){
+     direction=texelFetch(posedNormals,cell,0).xyz;
+   }
+   local=view(position+ink*direction-camera);n=view(direction);rgb=pigment*colors[int(tint)];
++ strandAt=lockAt;strandKind=lockKind.xy;lightColor=colors[int(tint)];
+   if(useSculptColor && sculptColor.a>0.)rgb=sculptColor.rgb;
+   #ifndef UNTEXTURED
+   uv=irisUV;
+@@ -1104,6 +1113,9 @@ async function start(){
+  const colorFragment=`#version 300 es
+  precision highp float;
+  in vec3 n,rgb,local;
++in vec4 strandAt;
++flat in vec2 strandKind;
++in vec3 lightColor;
+  in vec2 uv;
+  in vec4 hairCoord;
+  in vec4 fabricCoord;
+@@ -1120,10 +1132,44 @@ async function start(){
+  uniform bool useIris;
+  uniform vec4 baseLight;
+  uniform vec3 inkColor;
+- uniform float ink,surfaceMix;
++ uniform float ink,surfaceMix,veil;
+  uniform int style;
+  out vec4 result;
+- // Dark pressed channel with one raised thread. Fade the stitch pattern
++ // Letizia's locks as drawn: a few flow lines and light cut into points.
++// letizia.shards keeps the same shape for the vertex paint.
++float hashed(float x){return fract(sin(12.9898*x+4.1414)*43.7585+100.);}
++vec3 drawn(vec3 base,vec3 dye){
++  float u=strandAt.x,y=strandAt.y*2.,s=strandAt.z,px=max(fwidth(u),1e-5);
++  int code=int(strandKind.x+.5);
++  if(code==0)return base;
++  float n=float(code%16),seed=float(code/16),fine=.6/(64.*strandAt.w);
++  for(int j=0;j<2;j++){
++    float i=float(j);
++    if(2.*i+1.>=n)break;
++    if(hashed(4.7*seed+3.1*i+5.)<.3)continue;
++    float at=mix(-.74,.74,hashed(3.1*seed+1.9*i+1.))+.07*sin(5.*s+seed+i);
++    float a=.3*hashed(seed+5.3*i)-.05,b=.38+.38*hashed(1.7*seed+2.3*i+3.);
++    float life=smoothstep(a,a+.1,s)*(1.-smoothstep(b-.25,b,s)),w=fine*life;
++    float line=(1.-smoothstep(w,w+1.2*px,abs(u-at)))*min(1.,2.*w/px)*life;
++    base*=1.-line*vec3(.12,.23,.27);
++  }
++  if(strandKind.y<.5)return base;
++  float x=(u*.5+.5)*n+.37*seed,k=floor(x),rim=floor(x+.5),point=1.-abs(2.*(x-k)-1.);
++  float middle=(k+.5-.37*seed)/n*2.-1.;
++  float env=1.-smoothstep(0.,.5,abs(middle-.2*sin(1.3*seed+1.))-.38);
++  float body=env*(.17+.12*hashed(seed+2.));
++  float up=body+env*point*(.1+.75*hashed(k+1.9*seed));
++  float down=body+env*point*(.08+.75*hashed(1.3*k+2.7*seed+2.));
++  float v=y-.3*sin(2.4*seed)*middle-.22*(hashed(2.9*k+seed+6.)-.5);
++  float d=min(v+up,down-v);
++  // Slits part the light along the strands, never across them.
++  d-=.9*step(.45,hashed(4.3*rim+seed+3.))*(1.-smoothstep(.03,.12,abs(x-rim)));
++  if(env<.3)d=-1.;
++  d-=1.2*smoothstep(.78,.94,abs(u));
++  float soft=clamp(.75*fwidth(d),.006,.1);
++  return mix(base,dye,smoothstep(-soft,soft,d));
++}
++// Dark pressed channel with one raised thread. Fade the stitch pattern
+  // below pixel scale to avoid crawling when the coat moves.
+  float stitching(float distanceMM,float along){
+    float aa=max(.08,.55*fwidth(distanceMM));
+@@ -1141,7 +1187,7 @@ async function start(){
+    if(style==1){
+      vec3 normal=normalize(mix(n,surface,surfaceMix));
+      float light=max(0.,dot(normal,normalize(baseLight.xyz)));
+-     vec3 color=rgb*mix(baseLight.w,1.,light);
++     vec3 color=drawn(rgb,lightColor)*mix(baseLight.w,1.,light);
+      #ifndef UNTEXTURED
+      if(paintOn && hairCoord.x>0.){
+        vec2 st=hairCoord.xy;
+@@ -1189,7 +1235,7 @@ async function start(){
+      }
+      if(useIris && uv.x>0.)color=texture(irisMap,uv).rgb;
+      #endif
+-     result=vec4(color,1.);
++     result=vec4(color,veil>0.?veil:1.);
+      return;
+    }
+    vec3 N=normalize(mix(n.z<0.?-n:n,surface,.13));
+@@ -1238,9 +1284,11 @@ async function start(){
+  let normals,upload,positions,normalBuffer;
+  const layers=M.layers.map(([k,axis,offset,i])=>[k,axis,offset,new Float32Array(data[i])]);
+  const speechKeys=[];
+- const expressionFields=[];
+- for(const [key,start,dim,ids,field] of M.expressions?.fields??[]){
+-   expressionFields.push([key,3*start,dim,new Uint32Array(await unpack(ids)),new Float32Array(await unpack(field))]);
++ const expressionFields=new Map();
++ for(const name of [undefined,"letizia_v2"])for(const row of expressionRows(M.expressions,name)){
++   const [key,start,dim,ids,field]=row;
++   if(!expressionFields.has(row))expressionFields.set(row,
++     [key,3*start,dim,new Uint32Array(await unpack(ids)),new Float32Array(await unpack(field))]);
+  }
+  const restingFace=M.expressions?new Float64Array(M.faceEnd*3):null;
+  for(const [key,field] of Object.entries({...M.speech?.keys,...M.mouthDesign}))
+@@ -1267,6 +1315,15 @@ async function start(){
+    mouthColors.push([3*start,tint,pigments.subarray(3*start,3*start+tint.length)]);
+  }
+  attribute(3,1,new Uint8Array(data[M.tint]),gl.UNSIGNED_BYTE);
++ // Position within a drawn lock: across, from its light, along, width. Then its kind.
++ gl.vertexAttrib4f(11,0,0,0,0);
++ if(M.hairLight){
++   const at=new Int8Array(4*arm.length),kind=new Uint8Array(4*arm.length);
++   for(const [start,where,what] of M.hairLight){
++     at.set(new Int8Array(await unpack(where)),4*start);kind.set(new Uint8Array(await unpack(what)),4*start);
++   }
++   attribute(10,4,at,gl.BYTE,true);attribute(11,4,kind,gl.UNSIGNED_BYTE);
++ }
+  const footbeds=new Map(),tightsFit=[];
+  if(M.stockings){
+    const dye=new Uint8Array(4*arm.length);
+@@ -1475,7 +1532,7 @@ async function start(){
+  let indices,scale,offset,gain,lastShape="",lastParts="",restKey="",plan;
+  const fittedRest=new Float64Array(p.length);
+  let actor=null,actorKey="",animated=[],visibleNames=new Set();
+- const surfaces=[],outlines=[],normalRanges=[];
++ const surfaces=[],outlines=[],normalRanges=[],veil={head:[],brows:[]};
+  function geometry(){
+    const alvinaHighlights=M.anime&&r.id==="Alvina"&&r.iris;
+    const onDevice=!!(windSolver&&dynamicsOn&&!baseView&&!cycle);
+@@ -1500,7 +1557,7 @@ async function start(){
+      }
+      visibleNames=plan.names;
+      indices=new Uint32Array(plan.parts.reduce((n,o)=>n+o.tri.length,0));
+-     surfaces.length=outlines.length=normalRanges.length=gazeSurfaces.length=0;
++     surfaces.length=outlines.length=normalRanges.length=gazeSurfaces.length=veil.head.length=veil.brows.length=0;
+      let a=0;
+      for(const o of plan.parts){
+        const head=o.start<M.headEnd,count=o.tri.length;
+@@ -1508,6 +1565,8 @@ async function start(){
+        const lit=!o.slot||o.option===DATA.hairSet.parts.hair||["apricot","indigo","aurora","wire","academy"].includes(o.option)||o.slot==="outer";
+        const style=lit?(plain&&!mapped(o)?3:1):head?2:0;
+        appendRange(surfaces,a,count,style);
++       if(o.name==="Head")veil.head.push({start:a,count});
++       if(o.name.endsWith("_brow"))veil.brows.push({start:a,count});
+        if(!eyeLayout?.replace.has(o.start))appendRange(gazeSurfaces,a,count,style);
+        if(o.outline){
+          const inkFaces=((r.id==="Alvina"||r.portrait)&&o.lipInkFaces)||o.inkFaces;
+@@ -1528,7 +1587,7 @@ async function start(){
+    v.coatCut=!baseView&&r.parts.outer==="academic_coat";
+    v.coatPress=v.coatCut&&r.parts.top==="academy";
+    v.alvinaHighlights=alvinaHighlights;
+-   v.letiziaPortrait=r.portrait==="letizia_v1";
++   v.letiziaPortrait=["letizia_v1","letizia_v2"].includes(r.portrait);v.letiziaNatural=r.portrait==="letizia_v2";
+    v.justinaFace=r.portrait==="justina_v1";v.erisFace=r.portrait==="eris_v1";
+    const expression=before?{}:M.speech?.preview??{};
+    const trialAngle=demo?.probe?Number($("footAngle").value):null;
+@@ -1558,20 +1617,18 @@ async function start(){
+  }
+  function fit(p,v,expression,tuck,blink){
+    p.set(base);
+-   const nextPortrait=(!useIris()&&r.portrait)||null;
+-   if(portraitKey!==nextPortrait){
++   const nextPortrait=(!useIris()&&r.portrait)||null,nextMouth=mouthColors.length>0&&r.id==="Alvina";
++   if(portraitKey!==nextPortrait||alvinaMouth!==nextMouth){
+      gl.bindBuffer(gl.ARRAY_BUFFER,colorBuffer);
+-     for(const [offset,,plain] of profiles.get(portraitKey)??[])gl.bufferSubData(gl.ARRAY_BUFFER,offset,plain);
+-     portraitKey=nextPortrait;
+-     for(const [offset,lit] of profiles.get(portraitKey)??[])gl.bufferSubData(gl.ARRAY_BUFFER,offset,lit);
+-   }
+-   if(mouthColors.length&&alvinaMouth!==(r.id==="Alvina")){
+-     alvinaMouth=r.id==="Alvina";
+-     gl.bindBuffer(gl.ARRAY_BUFFER,colorBuffer);
+-     for(const [offset,lit,plain] of mouthColors)gl.bufferSubData(gl.ARRAY_BUFFER,offset,alvinaMouth?lit:plain);
++     // Both layers may paint the lips. Lift the old ones first; Alvina's own mouth goes on last.
++     const paint=(rows,lit)=>{for(const [offset,tint,plain] of rows??[])gl.bufferSubData(gl.ARRAY_BUFFER,offset,lit?tint:plain)};
++     paint(profiles.get(portraitKey),false);if(alvinaMouth)paint(mouthColors,false);
++     portraitKey=nextPortrait;alvinaMouth=nextMouth;
++     paint(profiles.get(portraitKey),true);if(alvinaMouth)paint(mouthColors,true);
+    }
+    ({offset,gain,scale}=fitShape(p,v,expression,{M,r,tuck,tightsFit,footbeds,layers,meshes,speechKeys,
+-     expressionFields,restingFace,baseView,blink,eyeLayout,eyes}));
++     expressionFields:expressionRows(M.expressions,r.portrait).map(row=>expressionFields.get(row)),
++     restingFace,baseView,blink,eyeLayout,eyes}));
+  }
+  function pose(v,shape,key,trialAngle){
+    if(M.physics&&(actorKey!==shape||attachments!==key)){
+@@ -1832,7 +1889,7 @@ async function start(){
+      if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
+        canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+      }
+-     gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
++     gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
+      const height=r.body.height,aspect=w/h;
+      const hasHairSet=!baseView&&(hairSlots.some(wearingHairPart)||(M.anime&&r.parts.hair!=="none"));
+      const faceSpan=(hasHairSet?(M.anime?398:366):(M.anime?300:258))/Math.min(1,aspect);
+@@ -1877,6 +1934,17 @@ async function start(){
+      gl.uniform1i(loc("paintOn"),paintOn?1:0);
+      gl.uniform1i(loc("fabricOn"),fabricOn?1:0);
+      const liveEyes=looking();
++     // In the drawings her brows read through the fringe. Mark the pixels where
++     // the bare face shows them, then tint only the hair in front of those.
++     const veiled=r.portrait==="letizia_v2"&&veil.head.length&&veil.brows.length;
++     const strokes=list=>{for(const {start,count} of list)gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,start*4)};
++     if(veiled){
++       gl.uniform1i(loc("style"),1);gl.colorMask(false,false,false,false);
++       strokes(veil.head);
++       gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.ALWAYS,1,1);gl.stencilOp(gl.KEEP,gl.KEEP,gl.REPLACE);
++       strokes(veil.brows);
++       gl.disable(gl.STENCIL_TEST);gl.colorMask(true,true,true,true);gl.clear(gl.DEPTH_BUFFER_BIT);
++     }
+      let current=program,plainReady=false;
+      for(const {start,count,kind:style} of liveEyes?gazeSurfaces:surfaces){
+        const target=style===3?plain:program;
+@@ -1888,7 +1956,7 @@ async function start(){
+      if(current!==program)gl.useProgram(program);
+      if(liveEyes){
+        eyes.draw(gaze,camera,framing,angles,poseMatrices,scale*gain,useIris(),
+-         !useIris()||r.id==="Alvina",palette.slice(6,9),portraitKey==="letizia_v1",portraitKey);
++         !useIris()||r.id==="Alvina",palette.slice(6,9),["letizia_v1","letizia_v2"].includes(portraitKey),portraitKey);
+        gl.useProgram(program);
+      }
+      gl.enable(gl.CULL_FACE);gl.cullFace(gl.FRONT);
+@@ -1904,6 +1972,15 @@ async function start(){
+      }
+      if(edgeProgram)gl.useProgram(program);
+      gl.disable(gl.CULL_FACE);gl.uniform1f(loc("ink"),0);
++     if(veiled){
++       gl.uniform1i(loc("style"),1);gl.uniform1f(loc("veil"),.34);
++       gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.EQUAL,1,1);gl.stencilOp(gl.KEEP,gl.KEEP,gl.ZERO);
++       gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);
++       gl.depthFunc(gl.GREATER);gl.depthMask(false);
++       strokes(veil.brows);
++       gl.depthMask(true);gl.depthFunc(gl.LESS);
++       gl.disable(gl.BLEND);gl.disable(gl.STENCIL_TEST);gl.uniform1f(loc("veil"),0);
++     }
+      inspector?.paint(p,{w,h,ratio,center:camera,span,yaw,pitch,pan},
+        demo?.probe?feet.filter(o=>o.option===(baseView?"none":r.parts.shoes)):null);
+      $("shadow").hidden=!!(inspector?.active||pitch||focus||zoom!==1||pan[0]||pan[1]);
+diff --git a/tools/ScarletRenderer/character/actor.js b/tools/ScarletRenderer/character/actor.js
+index 62fc484..535b1c7 100644
+--- a/tools/ScarletRenderer/character/actor.js
++++ b/tools/ScarletRenderer/character/actor.js
+@@ -48,7 +48,8 @@ function asset(data,record,options={}){
+  if(!Object.hasOwn(m.characterControl.footwear.parts,r.parts.shoes))throw Error("Unknown footwear");
+  const v={...r.body,...r.face};
+  v.coatCut=r.parts.outer==="academic_coat";v.coatPress=v.coatCut&&r.parts.top==="academy";
+- v.alvinaHighlights=r.id==="Alvina"&&r.iris;v.letiziaPortrait=r.portrait==="letizia_v1";
++ v.alvinaHighlights=r.id==="Alvina"&&r.iris;v.letiziaPortrait=["letizia_v1","letizia_v2"].includes(r.portrait);
++ v.letiziaNatural=r.portrait==="letizia_v2";
+  v.justinaFace=r.portrait==="justina_v1";v.erisFace=r.portrait==="eris_v1";
+  const rad=v.opening*Math.PI/180;
+  for(const [key,w] of [["turn",1],["rimTurn",v.rim],["lobeTurn",v.lobe]]){
+@@ -69,7 +70,7 @@ function asset(data,record,options={}){
+    layers:m.layers.map(([k,d,b,i])=>[k,d,b,stream(i)]),
+    speechKeys:Object.entries({...m.speech?.keys,...m.mouthDesign}).map(([k,x])=>[k,read(x.ids,Uint32Array),read(x.delta)]),
+    restingFace:new Float64Array(m.faceEnd*3),
+-   expressionFields:(m.expressions?.fields??[]).map(([k,b,d,i,f])=>[k,3*b,d,read(i,Uint32Array),read(f)])
++   expressionFields:Pose.expressionRows(m.expressions,r.portrait).map(([k,b,d,i,f])=>[k,3*b,d,read(i,Uint32Array),read(f)])
+  });
+  const physics=options.physics!==false&&m.physics;
+  const plan=Draw.build(m,base,meshes,!!physics);
+diff --git a/tools/ScarletRenderer/avatar/test_portrait.js b/tools/ScarletRenderer/avatar/test_portrait.js
+new file mode 100644
+index 0000000..cb14f24
+--- /dev/null
++++ b/tools/ScarletRenderer/avatar/test_portrait.js
+@@ -0,0 +1,23 @@
++"use strict";
++const test=require("node:test"),assert=require("node:assert/strict");
++const {expressionRows}=require("./pose.js"),Gaze=require("./gaze.js");
++
++test("only the calm portrait swaps drawings, and it reuses the shared rows it keeps",()=>{
++ const shared=[["joy",0],["laugh",1],["seal",2]],own=[["joy",0,"hers"],["grit",0]];
++ const kit={fields:shared,portrait:{keep:[1,2],fields:own}};
++ for(const id of [undefined,"letizia_v1"])assert.equal(expressionRows(kit,id),shared);
++ const rows=expressionRows(kit,"letizia_v2");
++ assert.deepEqual(rows,[shared[1],shared[2],...own]);
++ assert.equal(rows[0],shared[1]);
++ // Kits made before this portrait, and kits without expressions.
++ assert.equal(expressionRows({fields:shared},"letizia_v2"),shared);
++ assert.deepEqual(expressionRows(null,"letizia_v2"),[]);
++});
++
++test("a blink closes the lids from grit as from any other mood",()=>{
++ const keys={joy:0,anger:0,sorrow:0,laugh:0,squint:0,seal:0,grit:.8};
++ assert.equal(Gaze.lids(keys,0,0).grit,.8);
++ assert.ok(Math.abs(Gaze.lids(keys,0,.5).grit-.4)<1e-9);
++ assert.equal(Gaze.lids(keys,0,1).grit,0);
++ assert.equal(Gaze.lids({...keys,grit:undefined},0,.5).grit,0);
++});

@@ -1,0 +1,6 @@
+*.json -text
+*.prompt.txt text eol=lf
+Attachment.json -diff
+Ridges.json -diff
+Painted.json -diff
+Fabric*.json -diff
