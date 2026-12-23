@@ -1,0 +1,14 @@
+{
+  "run": "avatar_r687",
+  "schema": "scarlet-avatar/1",
+  "outputs": {
+    "recipe.json": "ddf25603e518c42ef240cbe834dd84cdc0d0778ba267dbce435ca26992c27b1b",
+    "avatar.blend": "03f4ea96785f266cca1ce31aa2a86ee5645906c9f799e75fd3a7a99ad7a77e39",
+    "verified.json": "985ed76f53f718328ae821197fb76e82df803a37e2eb29097218e53a514d9f6e"
+  },
+  "kind": "character",
+  "kit": "avatar_r686",
+  "character": "Justina",
+  "iris_from": null,
+  "template": "anime-v002.rig-v009.b9472ac13f1a"
+}

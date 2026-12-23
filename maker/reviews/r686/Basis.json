@@ -1,0 +1,20 @@
+{
+  "equal": [
+    "r681",
+    "r686"
+  ],
+  "xyzAndRgb": {
+    "Alvina_none": "3b68291012c687281bba34694640eb8ea06751477248248f1b616ffab2fdf40b",
+    "Alvina_academic_coat": "3dd24c2ee04aa41e44f18be58a069f89333835b34f0e613e5c226285241abefe",
+    "Letizia_none": "5f6443fd27b93c1c1118ffa3966ee55fa071eb66ab17095f4d6b84d1ece06673",
+    "Letizia_academic_coat": "32adccda0e7ef0cc1ede99d4d4f2a1f1f67b1aa2343fa85cf90f897296f3edc8",
+    "Justina_none": "cf3085da16d7df343e16477d652bc5474ec9825072ad8305fd68417f7542ecaf",
+    "Justina_academic_coat": "67ae08cf3679bf008239c620704239d99c788efb7ab7a2ff7035a598459a2069",
+    "Eris_none": "1c9e585794654a0b0264d2a006f254599704620b9f6bed4539ddb00230417912",
+    "Eris_academic_coat": "a6989066004ffd300e0358136ce670d08a92d974165304c22550115e3385732e",
+    "Resident_none": "5ecaa8911b63da2b273e601582b26da760dc3e58406977a2d32923c78750817c",
+    "Resident_academic_coat": "65bb53a142eb82d111f266f8cfcb919e75333199b4d1613b18b4497f044984ab",
+    "Student01_none": "611b689c13f7a165a77ddb12241bb10cc58bb55a0e9c2e9c77cb47911c9ae01a",
+    "Student01_academic_coat": "7893b99925467e7d156ce90a09e1070bb0eef541bd3ed659d4de8a47823eb8ab"
+  }
+}

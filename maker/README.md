@@ -1,5 +1,9 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+[三人の喜怒哀楽　イラストと3Dの比較](reviews/r686/Review.html) ／ [14秒の開閉試演](reviews/r686/Expressions.mp4) ／ [メーカー r686](build_r686/studio.html) ／ [Blender 3人分と検証](reviews/r686/Review.md)
+
+ユスティナ、レティシア、エリスを選び、「顔」の「表情・口パクの試着」で喜怒哀楽を選択します。「閉口」「半開」「全開」で同じ表情のまま発声の途中を確認できます。原画は [ユスティナ](references/expressions_v01/Justina/Sheet.png) ／ [レティシア](references/expressions_v01/Letizia/Sheet.png) ／ [エリス](references/expressions_v01/Eris/Sheet.png) の各8点です。
+
 [ユスティナの表情　r673 と r681 の比較](reviews/r681/Review.html) ／ [15秒の演技](reviews/r681/Acting.mp4) ／ [試作メーカー r681](build_r681/studio.html) ／ [Blender r682](../justina/face_acting_r682/avatar.blend) ／ [制作記録](reviews/r681/Review.md)　平静、皮肉な笑み、心からの笑顔、ぷんぷんを顔のパネルから試せます。アストラフォラの近景でも比較できます。
 
 [ユスティナの瞳と眼鏡　r670 と r673 の比較](reviews/r673/Review.html) ／ [視線とまばたき](reviews/r673/Gaze.mp4) ／ [試作メーカー r673](build_r673/studio.html) ／ [制作記録](reviews/r673/Review.md)　[設定画の左右の目](references/justina_eyes_v01/README.md)から別々に虹彩を写しました。眼鏡の有無、視線移動、街の近景を見比べられます。

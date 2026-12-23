@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喜怒哀楽の設計と立体表現 ｜ 緋色の魔法遣い</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f2ed;color:#192940;font:16px/1.65 "Yu Gothic UI",Meiryo,sans-serif;margin:0}
+header{background:#192940;color:#fff8ed;padding:22px max(4vw,(100% - 1440px)/2);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1,h2,h3,strong{font-family:"Yu Mincho",serif;margin:0;line-height:1.45}h1{font-size:clamp(22px,3vw,32px)}.kicker{display:block;color:#e2c59a;letter-spacing:.15em;font-weight:500;font-size:14px}
+main{width:min(1440px,92%);margin:auto;padding:24px 0 50px}a{color:inherit;text-underline-offset:4px;text-decoration-color:#baa68b}a:hover{color:#9b5c36}
+header a:hover{color:#e2c59a}.links{display:flex;flex-wrap:wrap;gap:10px 20px}
+.controls{display:flex;gap:10px 22px;flex-wrap:wrap}fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-size:13px;font-weight:700;color:#6e614d;margin-bottom:4px}
+button{border:1px solid #cfcbc3;background:white;color:inherit;cursor:pointer;font:600 15px "Yu Gothic UI",Meiryo,sans-serif;padding:9px 14px}
+button+button{margin-left:-1px}button:first-of-type{border-radius:6px 0 0 6px}button:last-of-type{border-radius:0 6px 6px 0}
+button[aria-pressed=true]{background:#243d56;border-color:#243d56;color:white}button:hover:not([aria-pressed=true]){background:#f7e6ca}
+button:focus-visible{outline:3px solid #c08330;position:relative;z-index:3}#info{font-size:14px;color:#615849;min-height:1.5em}
+#cards,.city{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}article{background:white;border:1px solid #e4ded5;padding:14px;box-shadow:0 3px 10px #2c365304}
+article h2{font-size:22px}article h2 span{font:500 15px "Yu Gothic UI",sans-serif;margin-left:8px;color:#795f41}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}.stack .pair{grid-template-columns:1fr}figure{margin:0}figcaption{font-size:13px;color:#526274;padding:6px 0}
+.tile{display:block;position:relative;aspect-ratio:1;overflow:hidden;background:#eeeae2}
+.tile img{position:absolute;height:400%;max-width:none}article p{font-size:15px;min-height:3.25em;margin:10px 0}
+article .links{font-size:14px;gap:5px 13px}section{margin-top:32px;padding-top:20px;border-top:1px solid #d5cdc0}section h2{margin-bottom:12px}
+video{display:block;width:min(100%,1250px);margin:auto;background:#192940}section p,section figcaption{font-size:15px;margin:5px 0;color:#58606c}.city img{display:block;width:100%}
+@media(max-width:980px){#cards,.city{grid-template-columns:1fr}#cards{max-width:650px;margin:auto}article p{min-height:0}article h2{font-size:20px}button{font-size:14px;padding:8px 12px}header{padding-block:14px}}
+@media(max-width:430px){.links{font-size:14px}main{padding-top:14px}button{padding:8px 10px}article{padding:10px}}
+</style>
+<header><div><span class="kicker">緋色の魔法遣い　／　表情研究　686</span><h1>喜怒哀楽を描いて、動かす</h1></div>
+<nav class="links"><a href="#motion">開閉の動画</a><a href="#street">市街での表情</a><a href="IllustrationToModel.png">一覧画像</a><a href="../../build_r686/studio.html">メーカーを開く</a></nav></header>
+<main>
+<div class="controls">
+<fieldset id="mood"><legend>表情</legend><button>喜</button><button>怒</button><button>哀</button><button>楽</button></fieldset>
+<fieldset id="jaw"><legend>口の開き</legend><button>閉口</button><button>途中</button><button>全開</button></fieldset>
+<fieldset id="view"><legend>モデルの向き</legend><button>右55°</button><button>正面</button><button>左55°</button></fieldset>
+<fieldset id="mode"><legend>比較する資料</legend><button>設計イラスト</button><button>前版 r681</button></fieldset>
+<fieldset id="size"><legend>表示</legend><button>左右</button><button>上下に拡大</button></fieldset>
+</div>
+<p id="info" aria-live="polite"></p>
+<div id="cards"></div>
+<section id="motion"><h2>表情を保って、口を開く</h2>
+<video src="Expressions.mp4" controls playsinline preload="metadata" aria-label="三人の喜怒哀楽と発声時の口の動き"></video>
+<p>14秒の無声試演。左からユスティナ、レティシア、エリス。喜・怒・哀・楽を3.5秒ずつ、口を閉じた表情から「あ」の全開まで順に動かします。</p></section>
+<section id="street"><h2>アストラフォラのパン屋の前で</h2><div class="city"></div>
+<p>独自の人物レンダラーで、コート着用時の表情を確認しました。画像を押すと等倍で開きます。</p></section>
+<section><h2>制作メモ</h2><p>正面設定画に合わせて新たに描いたベクターイラストを、顔の動きの設計に使いました。絵の頬の赤みや涙は作画上の目印です。モデルの比較では眉、まぶた、頬の形、唇と口の中に注目してください。</p>
+<p>メーカーでは「顔」から「表情・口パクの試着」を開いてください。ユスティナには平静と、片方の口角を上げる皮肉な笑みもあります。表示用の静止画は、同じ条件で撮影したモデルを縮小しています。</p>
+<div class="links"><a href="Review.md">検証の記録</a><a href="Expressions.png">3Dの一覧</a><a href="Expressions.mp4">動画ファイル</a></div></section>
+</main>
+<script>
+const names=['Justina','Letizia','Eris'],ja=['ユスティナ','レティシア','エリス'];
+const moods=['喜','怒','哀','楽'],opens=['閉口','途中','全開'],views=['R','Front','L'];
+const notes=[[["心からの笑顔", "不意に気遣われて、両目を開いたまま頬もほころぶ。"], ["ぷんぷん", "またエリスがやらかした。頬を丸く張り、山を二つ作って抗議する。"], ["心配を隠す", "気づいた瞬間だけ眉頭が上がる。唇は細く、声が小さく漏れる。"], ["笑いがこぼれる", "堪えきれず目を閉じる。口角が左右同時に上がる。"]], [["誇らしい微笑み", "仲間の成功を自分のことのように喜ぶ。明るく、まっすぐに。"], ["正面から叱る", "危険を前に一歩出て止める。眉を寄せ、言葉を強く切る。"], ["気丈にこらえる", "人前では泣くまいと、目を伏せても唇を横に結ぶ。"], ["屈託なく笑う", "肩の力が抜けて声が弾む。一番大きく横へ広がる。"]], [["おずおずと笑う", "誰かに好きな研究を認めてもらった。見える目が先に輝く。"], ["小さな抗議", "研究のことだけは譲らない。見えている眉をきっと下げる。"], ["声が震える", "見える右目に力が残る。小さな唇の中央が揺れ、声が細くなる。"], ["夢中で笑う", "魔法器がついに動いた。緊張がほどけて小さな口が縦に開く。"]]];
+const el=id=>document.getElementById(id);
+const ref=id=>'../../references/expressions_v01/'+id+'/';
+const state={mood:0,jaw:0,view:1,mode:0,size:0};
+function tile(url,k,col,count,caption){
+ return '<figure><figcaption>'+caption+'</figcaption><a class="tile" href="'+url+'"><img alt="'+moods[k]+'　'+caption+'" style="width:'+100*count+'%;top:'+(-100*k)+'%;left:'+(-100*col)+'%" src="'+url+'"></a></figure>';
+}
+function update(){
+ const {mood:k,jaw:a,view:v,mode:b,size:s}=state, left=a===0?0:1;
+ for(const id in state)el(id).querySelectorAll("button").forEach((bt,i)=>bt.setAttribute('aria-pressed',i===state[id]));
+ el("info").textContent=(b?'前版は同じ表情に「あ」を0％または100％入力した正面です。前版の「楽」は0％でも口が開きます。':s?'上は正面の設計画、下は3Dです。':'左は正面の設計画、右は3Dです。')+(a===1?'　途中では全開の資料と「あ」を50％にしたモデルを並べます。':'')+'　画像を押すと一覧を開きます。';
+ el('cards').classList.toggle('stack',!!s);
+ el('cards').innerHTML=names.map((id,i)=>{
+  const [title,story]=notes[i][k];
+  const a1=tile(b?id+'Before.webp':ref(id)+'Sheet.svg',k,left,2,b?'r681　あ '+(left*100)+'％':'原画　'+opens[left*2]);
+  const a2=tile(id+views[v]+'.webp',k,a,3,'r686　'+opens[a]);
+  return '<article><h2>'+ja[i]+'<span>'+title+'</span></h2><div class="pair">'+a1+a2+'</div><p>'+story+'</p><div class="links"><a href="'+ref(id)+'Sheet.png">設計画8点</a><a href="'+ref(id)+'Sheet.svg">SVG</a><a href="../../../'+id.toLowerCase()+'/face_acting_r'+(687+i)+'/avatar.blend">Blender</a></div></article>';
+ }).join('');
+}
+for(const id in state)el(id).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{state[id]=i;update()});
+document.querySelector('.city').innerHTML=names.map((id,i)=>'<figure><a href="city/'+id+'.png"><img src="city/'+id+'.png" alt="'+ja[i]+'"></a><figcaption>'+ja[i]+'　'+['怒・抗議する直前','楽・声を上げて笑う','哀・声が漏れる途中'][i]+'</figcaption></figure>').join('');
+update();
+</script>
+</html>
