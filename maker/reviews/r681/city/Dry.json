@@ -1,0 +1,38 @@
+{
+  "schema": "scarlet-shot/1",
+  "shop": "bakery",
+  "width": 1600,
+  "spp": 55,
+  "count": 1,
+  "dusk": 0.16,
+  "time": 0,
+  "camera": {
+    "eye": [
+      1.31,
+      1.435,
+      -3.54
+    ],
+    "look": [
+      1.31,
+      1.425,
+      -0.26
+    ],
+    "fov": 4.9
+  },
+  "actors": [
+    {
+      "id": "Justina",
+      "pose": 1,
+      "coat": true,
+      "offset": [
+        1.283,
+        0,
+        -0.17
+      ],
+      "yaw": 162,
+      "expression": {
+        "wry": 1
+      }
+    }
+  ]
+}

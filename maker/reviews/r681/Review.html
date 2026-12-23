@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ユスティナ　平静と三つの表情</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ee;color:#242e45;font:15px/1.65 "Yu Gothic UI",Meiryo,sans-serif}
+main{max-width:1240px;margin:auto;padding:22px clamp(12px,3vw,42px)}
+header,nav,footer,.choices,.labels{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer,.labels{justify-content:space-between}
+h1{font:600 clamp(21px,3vw,33px)/1.5 "Yu Mincho",serif;margin:3px 0 7px}
+small{font:italic 16px/1.5 Georgia;color:#685539;letter-spacing:.07em}a{color:#2f4a68;text-underline-offset:4px}
+.links{font-size:14px;gap:17px}nav{margin:12px 0}.choices{margin:9px 0 15px}
+button{cursor:pointer;border:1px solid #d7d3cb;background:#fff;color:inherit;font:inherit;border-radius:5px;padding:.4em 1em}
+button[aria-pressed=true]{color:#fff;background:#263756;border-color:#263756}.choices button{font-size:14px;padding:.24em .9em}.choices button[aria-pressed=true]{background:#355550}
+button:focus-visible,a:focus-visible{outline:3px solid #ae7c45}#frames{display:flex;gap:5px;justify-content:center;background:#eae7e4}
+#frames>img{width:calc(50% - 2.5px);max-height:59vh;object-fit:contain;min-width:0}#frames.single>img{width:100%;max-height:68vh}
+.labels{padding:8px 0;font-size:14px}.labels a{text-decoration:none}#caption{margin:2px 0 18px;min-height:3em}
+section{border-top:1px solid #d6d2cb;padding-top:8px;margin-top:14px}
+h2{font-size:19px;font-weight:600;margin:3px 0}p{margin:.3em 0 .8em}
+video{width:100%;aspect-ratio:1;max-height:70vh;background:#eae7e4;display:block}
+footer{border-top:1px solid #d6d2cb;margin-top:18px;padding:1em 0;font-size:14px}
+@media(max-width:700px){main{padding:12px}body{font-size:14px}button{padding:.3em .6em}nav,.choices{gap:5px}.choices button{font-size:13px;padding:.2em .55em}.labels{font-size:12px}.links{font-size:13px}.choices a{font-size:13px}}
+</style>
+<main>
+<header><div><small>Justina　/　r681</small><h1>平静と三つの表情</h1></div>
+<nav class="links"><a href="#play">演技を見る</a><a href="../../build_r681/studio.html">メーカーを開く</a><a href="Review.md">制作記録</a></nav></header>
+<nav id="moods" aria-label="表情"></nav>
+<div class="choices" id="views" role="group" aria-label="角度と場面"></div>
+<div id="frames"><img id="before" alt="調整前"><img id="after" alt="調整後"></div>
+<div class="labels"><a id="prev" target="_blank" rel="noopener"></a><a id="now" target="_blank" rel="noopener"></a></div>
+<p id="caption" aria-live="polite"></p>
+<section id="play"><h2>表情が変わる瞬間</h2>
+<p>皮肉な笑みから、心からの笑顔へ。7.6秒で視線が先に動き、少し遅れて唇が開きます。仲間の異変に気づいた一瞬を経て、最後は頬をふくらませて抗議します。</p>
+<video muted loop controls playsinline preload="metadata" src="Acting.mp4"></video>
+<nav id="seek" aria-label="動画の頭出し"></nav>
+</section>
+<footer><a href="Acting.png">四つの表情を並べる</a><a href="../../../justina/face_acting_r682/avatar.blend">Blender 版</a><a href="Measurements.json">口角と口幅の測定</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const moods=[
+ ["Rest","平静","口角を上げずに唇を合わせます。眉と目はいつものままです。"],
+ ["Dry","皮肉な笑み","本人の左、画面右の口角だけを引きます。笑みを見せる側のまぶたがわずかに下がります。"],
+ ["Joy","心からの笑顔","両側の口角と頬がそろって上がり、下まぶたに笑みが届きます。"],
+ ["Anger","ぷんぷん","両頬に空気をため、唇を寄せます。発音が始まると、頬の張りがゆるみます。"]
+];
+const views=[["","正面"],["Angle","斜め 55°"],["Half","発音の途中"],["Open","あ"],["City","アストラフォラ"]];
+let mood=0,view=0;
+function buttons(el,labels,action){
+ labels.forEach((label,i)=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>action(i);el.append(b)});
+}
+function mark(el,n){Array.from(el.children).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===n)))}
+function show(){
+ const [id,label,note]=moods[mood],suffix=views[view][0],city=suffix==="City",dry=id==="Dry";
+ mark($("moods"),mood);mark($("views"),view);
+ $("frames").classList.toggle("single",city);
+ $("before").hidden=$("prev").hidden=city;
+ if(!city){
+   $("before").src=$("prev").href="r673/"+(dry?"Rest":id)+suffix+".png";
+   $("before").alt=$("prev").textContent="r673　"+(dry?"平常時": "調整前")+" ↗";
+ }
+ $("after").src=$("now").href=(city?"city/":"r681/")+id+(city?"":suffix)+".png";
+ $("after").alt=$("now").textContent="r681　"+label+" ↗";
+ $("caption").textContent=note+(city?"　人物レンダラーで同じカメラと光を使って撮影しました。":dry?"　以前の版にはこの表情がないため、左は平常時の同じ発音です。":"");
+}
+buttons($("moods"),moods.map(m=>m[1]),i=>{mood=i;show()});
+buttons($("views"),views.map(v=>v[1]),i=>{view=i;show()});
+buttons($("seek"),["皮肉な笑み","心からの笑顔","異変に気づく","ぷんぷん"],i=>{
+ const v=document.querySelector("video");v.currentTime=[1.1,4,7.2,10.1][i];v.play()
+});
+show();
+</script>
+</html>

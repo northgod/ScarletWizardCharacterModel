@@ -1,0 +1,115 @@
+{
+  "mm": {
+    "r673": {
+      "right": 2.659082235470123,
+      "left": 2.6912021305297458,
+      "width": 26.55594180581155,
+      "opening": 0.0
+    },
+    "rest": {
+      "right": -0.0021714180656999815,
+      "left": -0.0027122191099806514,
+      "width": 26.577488870037254,
+      "opening": 0.0
+    },
+    "wry": {
+      "right": -0.22058955721104212,
+      "left": 3.933819280133548,
+      "width": 28.259420452077833,
+      "opening": 0.0
+    },
+    "joy": {
+      "right": 3.715497418828136,
+      "left": 3.740617632662861,
+      "width": 30.691816127676603,
+      "opening": 0.0
+    },
+    "anger": {
+      "right": -3.0996174646554664,
+      "left": -3.115240452637181,
+      "width": 21.10685952921084,
+      "opening": 0.0
+    },
+    "sorrow": {
+      "right": -2.0867655988215574,
+      "left": -2.1010800431336065,
+      "width": 29.02706865594961,
+      "opening": 0.0
+    },
+    "laugh": {
+      "right": 0.670131732582604,
+      "left": 0.691912086608454,
+      "width": 34.8075471338485,
+      "opening": 11.227327458118907
+    }
+  },
+  "unchanged": 1556,
+  "rest": {
+    "Alvina.none": {
+      "parts": 64,
+      "changedPosition": []
+    },
+    "Alvina.academic_coat": {
+      "parts": 68,
+      "changedPosition": []
+    },
+    "Letizia.none": {
+      "parts": 164,
+      "changedPosition": []
+    },
+    "Letizia.academic_coat": {
+      "parts": 168,
+      "changedPosition": []
+    },
+    "Justina.none": {
+      "parts": 158,
+      "changedPosition": [
+        "Head",
+        "mouth_line_L",
+        "mouth_line_R",
+        "lip_lower_hint",
+        "Oral.Cavity",
+        "Oral.UpperTeeth",
+        "Oral.LowerTeeth",
+        "Oral.Tongue"
+      ]
+    },
+    "Justina.academic_coat": {
+      "parts": 162,
+      "changedPosition": [
+        "Head",
+        "mouth_line_L",
+        "mouth_line_R",
+        "lip_lower_hint",
+        "Oral.Cavity",
+        "Oral.UpperTeeth",
+        "Oral.LowerTeeth",
+        "Oral.Tongue"
+      ]
+    },
+    "Eris.none": {
+      "parts": 208,
+      "changedPosition": []
+    },
+    "Eris.academic_coat": {
+      "parts": 212,
+      "changedPosition": []
+    },
+    "Resident.none": {
+      "parts": 90,
+      "changedPosition": []
+    },
+    "Resident.academic_coat": {
+      "parts": 94,
+      "changedPosition": []
+    },
+    "Student01.none": {
+      "parts": 90,
+      "changedPosition": []
+    },
+    "Student01.academic_coat": {
+      "parts": 94,
+      "changedPosition": []
+    }
+  }
+}

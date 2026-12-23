@@ -1,5 +1,7 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+[ユスティナの表情　r673 と r681 の比較](reviews/r681/Review.html) ／ [15秒の演技](reviews/r681/Acting.mp4) ／ [試作メーカー r681](build_r681/studio.html) ／ [Blender r682](../justina/face_acting_r682/avatar.blend) ／ [制作記録](reviews/r681/Review.md)　平静、皮肉な笑み、心からの笑顔、ぷんぷんを顔のパネルから試せます。アストラフォラの近景でも比較できます。
+
 [ユスティナの瞳と眼鏡　r670 と r673 の比較](reviews/r673/Review.html) ／ [視線とまばたき](reviews/r673/Gaze.mp4) ／ [試作メーカー r673](build_r673/studio.html) ／ [制作記録](reviews/r673/Review.md)　[設定画の左右の目](references/justina_eyes_v01/README.md)から別々に虹彩を写しました。眼鏡の有無、視線移動、街の近景を見比べられます。
 
 [ユスティナとエリスの頭頂と前髪　r667 と r670 の比較](reviews/r670/Review.html) ／ [360°回転動画](reviews/r670/Compare.mp4) ／ [試作メーカー r670](build_r670/studio.html) ／ [制作記録](reviews/r670/Review.md)　頭頂の丸みと前髪の切り口を正面・左右・背面から確認できます。エリスのアホ毛は元の形と位置を保ちました。
