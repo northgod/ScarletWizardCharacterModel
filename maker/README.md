@@ -1,5 +1,11 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+## レティシアの顔　r724 実証版
+
+[回転資料と新旧の比較](reviews/r724/Face.png) ／ [3項目の効果](reviews/r724/Controls.png) ／ [喜怒哀楽と発声](reviews/r724/Expressions.png) ／ [測定と再現手順](reviews/r724/Review.md) ／ [試着用メーカー](build_r724/studio.html)
+
+共通版 r691 から分けた造形候補です。「目・眉」に虹彩の横幅、「鼻・口」に鼻先と口角の高さが加わりました。前髪ともみあげが隠す範囲は[髪を外した比較](reviews/r724/Contour.png)で確認できます。制作正本と Blender は未更新です。
+
 ## 四人の表情と発声　r691
 
 [原画・開口差分と3Dを比較](reviews/r691/Review.html) ／ [4人同時の開閉試演](reviews/r691/Expressions.mp4) ／ [メーカー r691](build_r691/studio.html) ／ [Blender 4人分と検証](reviews/r691/Review.md)
