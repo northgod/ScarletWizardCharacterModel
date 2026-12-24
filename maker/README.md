@@ -1,5 +1,11 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+## アルヴィナの「喜」　r735 試着版
+
+[平静から笑顔への動画](reviews/r735/Smile.mp4) ／ [原画と新旧](reviews/r735/Smile.png) ／ [試作の比較](reviews/r735/Trials.png) ／ [目と口](reviews/r735/Details.png) ／ [5方向](reviews/r735/Angles.png) ／ [評価と検証](reviews/r735/Review.md) ／ [試着用メーカー](build_r735/studio.html)
+
+起動時はアルヴィナです。「喜」を上げると、下まぶたと頬が持ち上がり、口を閉じたまま微笑みます。そこから「あ」を動かすと、上唇の中央が高い弧に変わり、歯と舌がのぞきます。
+
 ## ユスティナとアルヴィナの喜怒哀楽　r734 試着版
 
 [二人の開閉動画](reviews/r734/Opening.mp4) ／ [全開の一覧](reviews/r734/Duo.png) ／ [ユスティナの笑い方](reviews/r734/JustinaActing.png) ／ [ユスティナの新旧](reviews/r734/JustinaCompare.png) ／ [アルヴィナの新旧](reviews/r734/AlvinaCompare.png) ／ [撮影と検証](reviews/r734/Review.md) ／ [試着用メーカー](build_r734/studio.html)

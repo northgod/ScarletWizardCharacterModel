@@ -1,0 +1,84 @@
+{
+  "Alvina": {
+    "neutralDifference": 0,
+    "speechDifference": 0,
+    "otherExpressionDifference": 0,
+    "maxMbpDifference": 0,
+    "samples": 33,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "closedRimDifference": 5.607054710388184,
+    "poses": {
+      "joy": {
+        "aa0": {
+          "r734": {
+            "height": 0,
+            "width": 19.90264,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          },
+          "r735": {
+            "height": 0,
+            "width": 30.6,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          }
+        },
+        "aa0.5": {
+          "r734": {
+            "height": 10.96786,
+            "width": 21.72058,
+            "contactBelow002": 0,
+            "minInternalGap": 1.4182
+          },
+          "r735": {
+            "height": 10.91725,
+            "width": 30.56794,
+            "contactBelow002": 0,
+            "minInternalGap": 1.37357
+          }
+        },
+        "aa1": {
+          "r734": {
+            "height": 21.25262,
+            "width": 28.64269,
+            "contactBelow002": 0,
+            "minInternalGap": 3.03076
+          },
+          "r735": {
+            "height": 22.85767,
+            "width": 37.1448,
+            "contactBelow002": 0,
+            "minInternalGap": 2.87586
+          }
+        }
+      }
+    }
+  },
+  "Letizia": {
+    "neutralDifference": 0,
+    "speechDifference": 0,
+    "expressionDifference": 0
+  },
+  "Justina": {
+    "neutralDifference": 0,
+    "speechDifference": 0,
+    "wryDifference": 0,
+    "expressionDifference": 0
+  },
+  "Eris": {
+    "neutralDifference": 0,
+    "speechDifference": 0,
+    "expressionDifference": 0
+  },
+  "Resident": {
+    "neutralDifference": 0,
+    "speechDifference": 0,
+    "expressionDifference": 0
+  },
+  "Student01": {
+    "neutralDifference": 0,
+    "speechDifference": 0,
+    "expressionDifference": 0
+  }
+}
