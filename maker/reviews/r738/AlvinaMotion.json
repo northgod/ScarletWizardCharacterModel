@@ -1,0 +1,53 @@
+{
+  "schema": "scarlet-shot/1",
+  "shop": "bakery",
+  "width": 1024,
+  "spp": 14,
+  "count": 33,
+  "dusk": 0.16,
+  "time": 0,
+  "camera": {
+    "eye": [
+      1.283,
+      1.357,
+      -4.48
+    ],
+    "look": [
+      1.283,
+      1.357,
+      -0.17
+    ],
+    "fov": 3.92
+  },
+  "actors": [
+    {
+      "id": "Alvina",
+      "pose": 4,
+      "offset": [
+        1.283,
+        0,
+        -0.17
+      ],
+      "coat": false,
+      "physics": false,
+      "expression": {
+        "laugh": 1
+      },
+      "mouthTrack": [
+        [
+          0,
+          0
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          32,
+          0
+        ]
+      ],
+      "yaw": 180
+    }
+  ]
+}

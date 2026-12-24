@@ -1,5 +1,11 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+## アルヴィナの「楽」　r738 試着版
+
+[笑い始めからの動画](reviews/r738/Laugh.mp4) ／ [原画と新旧](reviews/r738/Laugh.png) ／ [閉じかけのまぶた](reviews/r738/Eyelids.png) ／ [目と口](reviews/r738/Details.png) ／ [試作の比較](reviews/r738/Trials.png) ／ [5方向](reviews/r738/Angles.png) ／ [評価と検証](reviews/r738/Review.md) ／ [試着用メーカー](build_r738/studio.html)
+
+アルヴィナで「楽」を上げると、頬を上げて目を細め、両端が少し上がった笑みになります。そのまま「あ」を上げると、上の歯が薄くのぞき、下唇が丸く開きます。「喜」「怒」「哀」は前版と同じ形です。
+
 ## アルヴィナの「哀」　r737 試着版
 
 [平静から悲しみへの動画](reviews/r737/Sorrow.mp4) ／ [原画と新旧](reviews/r737/Sorrow.png) ／ [試作の比較](reviews/r737/Trials.png) ／ [目と口](reviews/r737/Details.png) ／ [5方向](reviews/r737/Angles.png) ／ [評価と検証](reviews/r737/Review.md) ／ [試着用メーカー](build_r737/studio.html)
