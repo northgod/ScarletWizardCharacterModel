@@ -1,5 +1,11 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+## アルヴィナの「哀」　r737 試着版
+
+[平静から悲しみへの動画](reviews/r737/Sorrow.mp4) ／ [原画と新旧](reviews/r737/Sorrow.png) ／ [試作の比較](reviews/r737/Trials.png) ／ [目と口](reviews/r737/Details.png) ／ [5方向](reviews/r737/Angles.png) ／ [評価と検証](reviews/r737/Review.md) ／ [試着用メーカー](build_r737/studio.html)
+
+アルヴィナで「哀」を上げると眉頭が上がり、下まぶたに光の残る瞳で唇を結びます。「あ」を動かすと、低い口角を保って丸く口が開きます。「喜」と「怒」は前版を維持しています。
+
 ## アルヴィナの「怒」　r736 試着版
 
 [平静から怒りへの動画](reviews/r736/Anger.mp4) ／ [原画と新旧](reviews/r736/Anger.png) ／ [試作の比較](reviews/r736/Trials.png) ／ [目と口](reviews/r736/Details.png) ／ [5方向](reviews/r736/Angles.png) ／ [評価と検証](reviews/r736/Review.md) ／ [試着用メーカー](build_r736/studio.html)
