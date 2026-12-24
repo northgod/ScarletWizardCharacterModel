@@ -1,5 +1,11 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+## レティシアの「喜」　r739 試着版
+
+[笑顔になる動画](reviews/r739/Joy.mp4) ／ [閉口と開口の原画、新旧の顔](reviews/r739/Joy.png) ／ [目元](reviews/r739/Eyelids.png) ／ [瞳と唇](reviews/r739/Details.png) ／ [試作](reviews/r739/Trials.png) ／ [5方向](reviews/r739/Angles.png) ／ [評価と検証](reviews/r739/Review.md) ／ [試着用メーカー](build_r739/studio.html)
+
+レティシアで「喜」を上げると、少し低く構えた眉と横に長い笑みになります。そのまま「あ」を上げると眉頭が上がり、上まぶたが少し開きます。口を開く途中では上の歯、続いて舌が見えます。「怒」「哀」「楽」と他の人物の造形は前版のままです。
+
 ## アルヴィナの「楽」　r738 試着版
 
 [笑い始めからの動画](reviews/r738/Laugh.mp4) ／ [原画と新旧](reviews/r738/Laugh.png) ／ [閉じかけのまぶた](reviews/r738/Eyelids.png) ／ [目と口](reviews/r738/Details.png) ／ [試作の比較](reviews/r738/Trials.png) ／ [5方向](reviews/r738/Angles.png) ／ [評価と検証](reviews/r738/Review.md) ／ [試着用メーカー](build_r738/studio.html)
