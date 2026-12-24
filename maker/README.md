@@ -1,5 +1,11 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+## レティシアの瞳と開いた口　r730 試着版
+
+[設定画と新旧の比較](reviews/r730/Compare.png) ／ [瞳の拡大](reviews/r730/Iris.png) ／ [開閉動画](reviews/r730/Opening.mp4) ／ [左右の斜め](reviews/r730/Angles.png) ／ [計測と検証](reviews/r730/Review.md) ／ [試着用メーカー](build_r730/studio.html)
+
+「顔」で各感情の「口の開き方」を開くと、全開での大きさ、縦の倍率、口角の高さを調節できます。喜・怒・哀は「目元と頬」の「琥珀の瞳と光」で瞳の変化を試せます。レティシアの平常時、各感情の閉じた口、「楽」の閉じた目を保ちました。制作正本と Blender は未更新です。
+
 ## レティシアの喜怒哀楽　r728 試着版
 
 [開閉動画](reviews/r728/Opening.mp4) ／ [全開の比較](reviews/r728/Compare.png) ／ [閉口・半開・全開](reviews/r728/Expressions.png) ／ [左右の斜め](reviews/r728/Angles.png) ／ [検証と設定](reviews/r728/Review.md) ／ [試着用メーカー](build_r728/studio.html)

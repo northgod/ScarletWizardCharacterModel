@@ -1,0 +1,142 @@
+{
+  "joy": {
+    "drawing": {
+      "aperturePx": [
+        125,
+        79.796
+      ],
+      "facePx": 401,
+      "ratioPercent": [
+        31.2,
+        19.9
+      ]
+    },
+    "r728": {
+      "aperturePx": [
+        60,
+        33
+      ],
+      "facePx": 241,
+      "ratioPercent": [
+        24.9,
+        13.7
+      ]
+    },
+    "r730": {
+      "aperturePx": [
+        76,
+        49
+      ],
+      "facePx": 241,
+      "ratioPercent": [
+        31.5,
+        20.3
+      ]
+    }
+  },
+  "anger": {
+    "drawing": {
+      "aperturePx": [
+        118,
+        82.982
+      ],
+      "facePx": 373,
+      "ratioPercent": [
+        31.6,
+        22.2
+      ]
+    },
+    "r728": {
+      "aperturePx": [
+        58,
+        34
+      ],
+      "facePx": 241,
+      "ratioPercent": [
+        24.1,
+        14.1
+      ]
+    },
+    "r730": {
+      "aperturePx": [
+        76,
+        54
+      ],
+      "facePx": 241,
+      "ratioPercent": [
+        31.5,
+        22.4
+      ]
+    }
+  },
+  "sorrow": {
+    "drawing": {
+      "aperturePx": [
+        103,
+        65.994
+      ],
+      "facePx": 400,
+      "ratioPercent": [
+        25.8,
+        16.5
+      ]
+    },
+    "r728": {
+      "aperturePx": [
+        48,
+        29
+      ],
+      "facePx": 241,
+      "ratioPercent": [
+        19.9,
+        12.0
+      ]
+    },
+    "r730": {
+      "aperturePx": [
+        62,
+        40
+      ],
+      "facePx": 241,
+      "ratioPercent": [
+        25.7,
+        16.6
+      ]
+    }
+  },
+  "laugh": {
+    "drawing": {
+      "aperturePx": [
+        165,
+        123.52
+      ],
+      "facePx": 395,
+      "ratioPercent": [
+        41.8,
+        31.3
+      ]
+    },
+    "r728": {
+      "aperturePx": [
+        78,
+        42
+      ],
+      "facePx": 241,
+      "ratioPercent": [
+        32.4,
+        17.4
+      ]
+    },
+    "r730": {
+      "aperturePx": [
+        100,
+        75
+      ],
+      "facePx": 241,
+      "ratioPercent": [
+        41.5,
+        31.1
+      ]
+    }
+  }
+}

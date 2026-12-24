@@ -1,0 +1,183 @@
+{
+  "Alvina": {
+    "samples": 12,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "neutralIdentical": true,
+    "closedMouthIdentical": true,
+    "identicalToPrevious": true
+  },
+  "Letizia": {
+    "samples": 132,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "neutralIdentical": true,
+    "closedMouthIdentical": true,
+    "poses": {
+      "joy": {
+        "closed": {
+          "h": 0,
+          "mid": 1344.8663,
+          "top": 1344.8663,
+          "bottom": 1344.8663,
+          "left": 1346.3914,
+          "right": 1346.7009,
+          "w": 25.887
+        },
+        "half": {
+          "h": 12.0922,
+          "mid": 1344.9262,
+          "top": 1350.9723,
+          "bottom": 1338.8801,
+          "left": 1350.316,
+          "right": 1350.595,
+          "w": 32.9921
+        },
+        "open": {
+          "h": 23.5082,
+          "mid": 1344.9672,
+          "top": 1356.7213,
+          "bottom": 1333.2131,
+          "left": 1353.7003,
+          "right": 1353.886,
+          "w": 36.9817
+        },
+        "monotone": true,
+        "heldMbp": true,
+        "pupilStable": true,
+        "centreShiftMm": 0.1009
+      },
+      "anger": {
+        "closed": {
+          "h": 0,
+          "mid": 1345.438,
+          "top": 1345.438,
+          "bottom": 1345.438,
+          "left": 1344.973,
+          "right": 1344.7181,
+          "w": 19.6808
+        },
+        "half": {
+          "h": 12.7675,
+          "mid": 1345.3664,
+          "top": 1351.7502,
+          "bottom": 1338.9826,
+          "left": 1345.1491,
+          "right": 1343.9904,
+          "w": 25.8426
+        },
+        "open": {
+          "h": 26.0552,
+          "mid": 1345.3118,
+          "top": 1358.3394,
+          "bottom": 1332.2842,
+          "left": 1342.633,
+          "right": 1340.6038,
+          "w": 36.9972
+        },
+        "monotone": true,
+        "heldMbp": true,
+        "pupilStable": true,
+        "centreShiftMm": -0.1262
+      },
+      "sorrow": {
+        "closed": {
+          "h": 0,
+          "mid": 1346.1753,
+          "top": 1346.1753,
+          "bottom": 1346.1753,
+          "left": 1343.5383,
+          "right": 1343.04,
+          "w": 20.68
+        },
+        "half": {
+          "h": 9.1986,
+          "mid": 1345.8406,
+          "top": 1350.4399,
+          "bottom": 1341.2413,
+          "left": 1344.2848,
+          "right": 1343.0114,
+          "w": 23.2819
+        },
+        "open": {
+          "h": 19.3432,
+          "mid": 1345.5579,
+          "top": 1355.2295,
+          "bottom": 1335.8863,
+          "left": 1343.1958,
+          "right": 1341.1672,
+          "w": 30.2349
+        },
+        "monotone": true,
+        "heldMbp": true,
+        "pupilStable": true,
+        "centreShiftMm": -0.6174
+      },
+      "laugh": {
+        "closed": {
+          "h": 0,
+          "mid": 1344.9778,
+          "top": 1344.9778,
+          "bottom": 1344.9778,
+          "left": 1346.0644,
+          "right": 1345.8877,
+          "w": 24.1773
+        },
+        "half": {
+          "h": 19.4722,
+          "mid": 1344.6345,
+          "top": 1354.3707,
+          "bottom": 1334.8984,
+          "left": 1352.4889,
+          "right": 1352.2922,
+          "w": 40.0426
+        },
+        "open": {
+          "h": 36.3559,
+          "mid": 1344.4151,
+          "top": 1362.593,
+          "bottom": 1326.2371,
+          "left": 1357.6761,
+          "right": 1357.5322,
+          "w": 49.4062
+        },
+        "monotone": true,
+        "heldMbp": true,
+        "pupilStable": true,
+        "centreShiftMm": -0.5627
+      }
+    }
+  },
+  "Justina": {
+    "samples": 12,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "neutralIdentical": true,
+    "closedMouthIdentical": true,
+    "identicalToPrevious": true
+  },
+  "Eris": {
+    "samples": 12,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "neutralIdentical": true,
+    "closedMouthIdentical": true,
+    "identicalToPrevious": true
+  },
+  "Resident": {
+    "samples": 12,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "neutralIdentical": true,
+    "closedMouthIdentical": true,
+    "identicalToPrevious": true
+  },
+  "Student01": {
+    "samples": 12,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "neutralIdentical": true,
+    "closedMouthIdentical": true,
+    "identicalToPrevious": true
+  }
+}
