@@ -1,5 +1,11 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+## アルヴィナの「怒」　r736 試着版
+
+[平静から怒りへの動画](reviews/r736/Anger.mp4) ／ [原画と新旧](reviews/r736/Anger.png) ／ [試作の比較](reviews/r736/Trials.png) ／ [目と口](reviews/r736/Details.png) ／ [5方向](reviews/r736/Angles.png) ／ [評価と検証](reviews/r736/Review.md) ／ [試着用メーカー](build_r736/studio.html)
+
+アルヴィナで「怒」を上げると、眉頭を下げて唇を結びます。そこから「あ」を動かすと、歯の見える上側よりも舌のある下側が広く開きます。「喜」はr735の調整を維持しています。
+
 ## アルヴィナの「喜」　r735 試着版
 
 [平静から笑顔への動画](reviews/r735/Smile.mp4) ／ [原画と新旧](reviews/r735/Smile.png) ／ [試作の比較](reviews/r735/Trials.png) ／ [目と口](reviews/r735/Details.png) ／ [5方向](reviews/r735/Angles.png) ／ [評価と検証](reviews/r735/Review.md) ／ [試着用メーカー](build_r735/studio.html)
