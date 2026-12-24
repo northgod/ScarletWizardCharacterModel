@@ -1,0 +1,374 @@
+{
+  "Alvina": {
+    "samples": 12,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "neutralDifference": 0,
+    "endpointDifference": 0
+  },
+  "Letizia": {
+    "samples": 132,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "neutralDifference": 0,
+    "endpointDifference": 0,
+    "poses": {
+      "joy": {
+        "aa0": {
+          "r730": {
+            "centralHeight": 0,
+            "cornersWidth": 25.887,
+            "contactColumnsBelow002": 35,
+            "endThickness": [
+              0.89317,
+              0.89317
+            ]
+          },
+          "r731": {
+            "centralHeight": 0,
+            "cornersWidth": 25.887,
+            "contactColumnsBelow002": 35,
+            "endThickness": [
+              0.89317,
+              0.89317
+            ]
+          }
+        },
+        "aa0.3125": {
+          "r730": {
+            "centralHeight": 7.13708,
+            "cornersWidth": 30.29455,
+            "contactColumnsBelow002": 2,
+            "endThickness": [
+              0.85583,
+              0.88768
+            ]
+          },
+          "r731": {
+            "centralHeight": 7.14043,
+            "cornersWidth": 25.49212,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              0.03649,
+              0.03656
+            ]
+          }
+        },
+        "aa0.5": {
+          "r730": {
+            "centralHeight": 12.09216,
+            "cornersWidth": 32.99208,
+            "contactColumnsBelow002": 2,
+            "endThickness": [
+              0.98485,
+              1.01067
+            ]
+          },
+          "r731": {
+            "centralHeight": 12.09522,
+            "cornersWidth": 29.44699,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              0.04331,
+              0.04331
+            ]
+          }
+        },
+        "aa1": {
+          "r730": {
+            "centralHeight": 23.50821,
+            "cornersWidth": 36.98169,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              0.93548,
+              0.93548
+            ]
+          },
+          "r731": {
+            "centralHeight": 23.50821,
+            "cornersWidth": 36.98169,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              0.93548,
+              0.93548
+            ]
+          }
+        }
+      },
+      "anger": {
+        "aa0": {
+          "r730": {
+            "centralHeight": 0,
+            "cornersWidth": 19.68082,
+            "contactColumnsBelow002": 35,
+            "endThickness": [
+              0.89316,
+              0.89316
+            ]
+          },
+          "r731": {
+            "centralHeight": 0,
+            "cornersWidth": 19.68082,
+            "contactColumnsBelow002": 35,
+            "endThickness": [
+              0.89316,
+              0.89316
+            ]
+          }
+        },
+        "aa0.3125": {
+          "r730": {
+            "centralHeight": 7.34476,
+            "cornersWidth": 22.24079,
+            "contactColumnsBelow002": 2,
+            "endThickness": [
+              1.09948,
+              1.13562
+            ]
+          },
+          "r731": {
+            "centralHeight": 7.34835,
+            "cornersWidth": 20.55157,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              0.1437,
+              0.14347
+            ]
+          }
+        },
+        "aa0.5": {
+          "r730": {
+            "centralHeight": 12.76755,
+            "cornersWidth": 25.84262,
+            "contactColumnsBelow002": 2,
+            "endThickness": [
+              1.23982,
+              1.27596
+            ]
+          },
+          "r731": {
+            "centralHeight": 12.7709,
+            "cornersWidth": 25.46222,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              0.14455,
+              0.14426
+            ]
+          }
+        },
+        "aa1": {
+          "r730": {
+            "centralHeight": 26.05519,
+            "cornersWidth": 36.99721,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              1.21243,
+              1.21474
+            ]
+          },
+          "r731": {
+            "centralHeight": 26.05519,
+            "cornersWidth": 36.99721,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              1.21243,
+              1.21474
+            ]
+          }
+        }
+      },
+      "sorrow": {
+        "aa0": {
+          "r730": {
+            "centralHeight": 0,
+            "cornersWidth": 20.68004,
+            "contactColumnsBelow002": 35,
+            "endThickness": [
+              0.90413,
+              0.90248
+            ]
+          },
+          "r731": {
+            "centralHeight": 0,
+            "cornersWidth": 20.68004,
+            "contactColumnsBelow002": 35,
+            "endThickness": [
+              0.90413,
+              0.90248
+            ]
+          }
+        },
+        "aa0.3125": {
+          "r730": {
+            "centralHeight": 5.31107,
+            "cornersWidth": 21.75338,
+            "contactColumnsBelow002": 2,
+            "endThickness": [
+              0.97237,
+              1.01319
+            ]
+          },
+          "r731": {
+            "centralHeight": 5.31416,
+            "cornersWidth": 19.30422,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              0.14112,
+              0.1409
+            ]
+          }
+        },
+        "aa0.5": {
+          "r730": {
+            "centralHeight": 9.19861,
+            "cornersWidth": 23.28186,
+            "contactColumnsBelow002": 2,
+            "endThickness": [
+              1.10826,
+              1.08949
+            ]
+          },
+          "r731": {
+            "centralHeight": 9.20122,
+            "cornersWidth": 22.58594,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              0.14111,
+              0.14072
+            ]
+          }
+        },
+        "aa1": {
+          "r730": {
+            "centralHeight": 19.34319,
+            "cornersWidth": 30.23494,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              1.05169,
+              1.05888
+            ]
+          },
+          "r731": {
+            "centralHeight": 19.34319,
+            "cornersWidth": 30.23494,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              1.05169,
+              1.05888
+            ]
+          }
+        }
+      },
+      "laugh": {
+        "aa0": {
+          "r730": {
+            "centralHeight": 0,
+            "cornersWidth": 24.17733,
+            "contactColumnsBelow002": 35,
+            "endThickness": [
+              0.89317,
+              0.89317
+            ]
+          },
+          "r731": {
+            "centralHeight": 0,
+            "cornersWidth": 24.17733,
+            "contactColumnsBelow002": 35,
+            "endThickness": [
+              0.89317,
+              0.89317
+            ]
+          }
+        },
+        "aa0.3125": {
+          "r730": {
+            "centralHeight": 10.93202,
+            "cornersWidth": 34.33999,
+            "contactColumnsBelow002": 2,
+            "endThickness": [
+              1.12518,
+              1.11769
+            ]
+          },
+          "r731": {
+            "centralHeight": 10.93672,
+            "cornersWidth": 29.10321,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              0.04802,
+              0.048
+            ]
+          }
+        },
+        "aa0.5": {
+          "r730": {
+            "centralHeight": 19.47224,
+            "cornersWidth": 40.04257,
+            "contactColumnsBelow002": 2,
+            "endThickness": [
+              1.22906,
+              1.22902
+            ]
+          },
+          "r731": {
+            "centralHeight": 19.47677,
+            "cornersWidth": 35.97782,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              0.05275,
+              0.05274
+            ]
+          }
+        },
+        "aa1": {
+          "r730": {
+            "centralHeight": 36.3559,
+            "cornersWidth": 49.40619,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              1.16426,
+              1.16426
+            ]
+          },
+          "r731": {
+            "centralHeight": 36.3559,
+            "cornersWidth": 49.40619,
+            "contactColumnsBelow002": 0,
+            "endThickness": [
+              1.16426,
+              1.16426
+            ]
+          }
+        }
+      }
+    }
+  },
+  "Justina": {
+    "samples": 12,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "neutralDifference": 0,
+    "endpointDifference": 0
+  },
+  "Eris": {
+    "samples": 12,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "neutralDifference": 0,
+    "endpointDifference": 0
+  },
+  "Resident": {
+    "samples": 12,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "neutralDifference": 0,
+    "endpointDifference": 0
+  },
+  "Student01": {
+    "samples": 12,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "neutralDifference": 0,
+    "endpointDifference": 0
+  }
+}
