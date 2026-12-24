@@ -1,0 +1,205 @@
+{
+  "name": "r727",
+  "sets": [
+    {
+      "id": "rest",
+      "views": [
+        0,
+        42
+      ]
+    },
+    {
+      "id": "joy0",
+      "expression": {
+        "joy": 1,
+        "aa": 0
+      },
+      "views": [
+        0
+      ]
+    },
+    {
+      "id": "joy0.5",
+      "expression": {
+        "joy": 1,
+        "aa": 0.5
+      },
+      "views": [
+        0
+      ]
+    },
+    {
+      "id": "joy1",
+      "expression": {
+        "joy": 1,
+        "aa": 1
+      },
+      "views": [
+        0
+      ]
+    },
+    {
+      "id": "anger0",
+      "expression": {
+        "anger": 1,
+        "aa": 0
+      },
+      "views": [
+        0
+      ]
+    },
+    {
+      "id": "anger0.5",
+      "expression": {
+        "anger": 1,
+        "aa": 0.5
+      },
+      "views": [
+        0
+      ]
+    },
+    {
+      "id": "anger1",
+      "expression": {
+        "anger": 1,
+        "aa": 1
+      },
+      "views": [
+        0
+      ]
+    },
+    {
+      "id": "sorrow0",
+      "expression": {
+        "sorrow": 1,
+        "aa": 0
+      },
+      "views": [
+        0
+      ]
+    },
+    {
+      "id": "sorrow0.5",
+      "expression": {
+        "sorrow": 1,
+        "aa": 0.5
+      },
+      "views": [
+        0
+      ]
+    },
+    {
+      "id": "sorrow1",
+      "expression": {
+        "sorrow": 1,
+        "aa": 1
+      },
+      "views": [
+        0
+      ]
+    },
+    {
+      "id": "laugh0",
+      "expression": {
+        "laugh": 1,
+        "aa": 0
+      },
+      "views": [
+        0,
+        42
+      ]
+    },
+    {
+      "id": "laugh0.5",
+      "expression": {
+        "laugh": 1,
+        "aa": 0.5
+      },
+      "views": [
+        0
+      ]
+    },
+    {
+      "id": "laugh1",
+      "expression": {
+        "laugh": 1,
+        "aa": 1
+      },
+      "views": [
+        0,
+        42
+      ]
+    },
+    {
+      "id": "partial",
+      "expression": {
+        "laugh": 0.7,
+        "aa": 0.62
+      },
+      "views": [
+        0,
+        42
+      ]
+    },
+    {
+      "id": "soft",
+      "expression": {
+        "laugh": 0.42,
+        "aa": 0.35
+      },
+      "views": [
+        0
+      ]
+    },
+    {
+      "id": "laughNear",
+      "expression": {
+        "laugh": 0.91,
+        "aa": 0.9
+      },
+      "views": [
+        0
+      ]
+    },
+    {
+      "id": "laughLeft",
+      "expression": {
+        "laugh": 1,
+        "aa": 1
+      },
+      "views": [
+        -42
+      ]
+    },
+    {
+      "id": "sorrowSide",
+      "expression": {
+        "sorrow": 1,
+        "aa": 0.66
+      },
+      "views": [
+        -51
+      ]
+    },
+    {
+      "id": "angerSide",
+      "expression": {
+        "anger": 1,
+        "aa": 1
+      },
+      "views": [
+        51
+      ]
+    },
+    {
+      "id": "joySide",
+      "expression": {
+        "joy": 1,
+        "aa": 1
+      },
+      "views": [
+        -42
+      ]
+    }
+  ]
+}

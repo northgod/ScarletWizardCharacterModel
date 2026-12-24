@@ -1,0 +1,254 @@
+{
+  "Alvina": {
+    "samples": 12,
+    "weld": 0,
+    "closed": 0,
+    "open": {
+      "joy": {
+        "widthMm": 22.35,
+        "heightMm": 13.99
+      },
+      "anger": {
+        "widthMm": 18.85,
+        "heightMm": 12.08
+      },
+      "sorrow": {
+        "widthMm": 17.92,
+        "heightMm": 11.07
+      },
+      "laugh": {
+        "widthMm": 26.47,
+        "heightMm": 17.58
+      }
+    },
+    "matchesPriorSettings": true,
+    "half": {
+      "joy": {
+        "widthMm": 21.12,
+        "heightMm": 6.99
+      },
+      "anger": {
+        "widthMm": 16.92,
+        "heightMm": 6.04
+      },
+      "sorrow": {
+        "widthMm": 16.44,
+        "heightMm": 5.53
+      },
+      "laugh": {
+        "widthMm": 21.75,
+        "heightMm": 8.79
+      }
+    }
+  },
+  "Letizia": {
+    "samples": 68,
+    "weld": 0,
+    "closed": 0,
+    "open": {
+      "joy": {
+        "widthMm": 29.51,
+        "heightMm": 15.51
+      },
+      "anger": {
+        "widthMm": 28.55,
+        "heightMm": 16.1
+      },
+      "sorrow": {
+        "widthMm": 23.08,
+        "heightMm": 12.89
+      },
+      "laugh": {
+        "widthMm": 38,
+        "heightMm": 20.57
+      }
+    },
+    "matchesPriorSettings": false,
+    "half": {
+      "joy": {
+        "widthMm": 28.67,
+        "heightMm": 9.03
+      },
+      "anger": {
+        "widthMm": 24.99,
+        "heightMm": 9.17
+      },
+      "sorrow": {
+        "widthMm": 21.74,
+        "heightMm": 6.99
+      },
+      "laugh": {
+        "widthMm": 33.38,
+        "heightMm": 12.59
+      }
+    }
+  },
+  "Justina": {
+    "samples": 12,
+    "weld": 0,
+    "closed": 0,
+    "open": {
+      "joy": {
+        "widthMm": 28.25,
+        "heightMm": 13.79
+      },
+      "anger": {
+        "widthMm": 22.47,
+        "heightMm": 13.43
+      },
+      "sorrow": {
+        "widthMm": 20.94,
+        "heightMm": 12.02
+      },
+      "laugh": {
+        "widthMm": 31.76,
+        "heightMm": 16.71
+      }
+    },
+    "matchesPriorSettings": true,
+    "half": {
+      "joy": {
+        "widthMm": 27.91,
+        "heightMm": 6.89
+      },
+      "anger": {
+        "widthMm": 20.21,
+        "heightMm": 6.72
+      },
+      "sorrow": {
+        "widthMm": 19.94,
+        "heightMm": 6.01
+      },
+      "laugh": {
+        "widthMm": 27.29,
+        "heightMm": 8.35
+      }
+    }
+  },
+  "Eris": {
+    "samples": 12,
+    "weld": 0,
+    "closed": 0,
+    "open": {
+      "joy": {
+        "widthMm": 18.1,
+        "heightMm": 10.09
+      },
+      "anger": {
+        "widthMm": 16.43,
+        "heightMm": 8.28
+      },
+      "sorrow": {
+        "widthMm": 16.4,
+        "heightMm": 13.02
+      },
+      "laugh": {
+        "widthMm": 23.4,
+        "heightMm": 16.52
+      }
+    },
+    "matchesPriorSettings": true,
+    "half": {
+      "joy": {
+        "widthMm": 16.71,
+        "heightMm": 5.04
+      },
+      "anger": {
+        "widthMm": 15.88,
+        "heightMm": 4.14
+      },
+      "sorrow": {
+        "widthMm": 15.87,
+        "heightMm": 6.51
+      },
+      "laugh": {
+        "widthMm": 20.43,
+        "heightMm": 8.26
+      }
+    }
+  },
+  "Resident": {
+    "samples": 12,
+    "weld": 0,
+    "closed": 0,
+    "open": {
+      "joy": {
+        "widthMm": 34.61,
+        "heightMm": 13.24
+      },
+      "anger": {
+        "widthMm": 31.18,
+        "heightMm": 13.24
+      },
+      "sorrow": {
+        "widthMm": 32.9,
+        "heightMm": 13.24
+      },
+      "laugh": {
+        "widthMm": 36.3,
+        "heightMm": 13.24
+      }
+    },
+    "matchesPriorSettings": true,
+    "half": {
+      "joy": {
+        "widthMm": 33.71,
+        "heightMm": 6.62
+      },
+      "anger": {
+        "widthMm": 31.98,
+        "heightMm": 9.64
+      },
+      "sorrow": {
+        "widthMm": 31.99,
+        "heightMm": 6.62
+      },
+      "laugh": {
+        "widthMm": 36.67,
+        "heightMm": 12.04
+      }
+    }
+  },
+  "Student01": {
+    "samples": 12,
+    "weld": 0,
+    "closed": 0,
+    "open": {
+      "joy": {
+        "widthMm": 30.78,
+        "heightMm": 13.45
+      },
+      "anger": {
+        "widthMm": 27.41,
+        "heightMm": 13.45
+      },
+      "sorrow": {
+        "widthMm": 29.1,
+        "heightMm": 13.45
+      },
+      "laugh": {
+        "widthMm": 32.44,
+        "heightMm": 13.45
+      }
+    },
+    "matchesPriorSettings": true,
+    "half": {
+      "joy": {
+        "widthMm": 29.89,
+        "heightMm": 6.72
+      },
+      "anger": {
+        "widthMm": 28.2,
+        "heightMm": 9.79
+      },
+      "sorrow": {
+        "widthMm": 28.21,
+        "heightMm": 6.72
+      },
+      "laugh": {
+        "widthMm": 32.8,
+        "heightMm": 12.22
+      }
+    }
+  }
+}

@@ -1,5 +1,11 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+## レティシアの笑顔と口元　r727 試着版
+
+[笑顔の新旧比較](reviews/r727/Compare.png) ／ [喜怒哀楽と開口](reviews/r727/Expressions.png) ／ [口元の拡大](reviews/r727/Mouth.png) ／ [検証と設定](reviews/r727/Review.md) ／ [試着用メーカー](build_r727/studio.html)
+
+「顔」で「口元の質感」「笑顔の目元と頬」と各感情の「口の開き方」を編集できます。「楽・半開」などを押すと、表情を試しながら数値を調整できます。色と数値は人物別に保存され、試着中の表情は保存されません。r724 の目元と口元を見直した候補です。制作正本と Blender は未更新です。
+
 ## レティシアの顔　r724 実証版
 
 [回転資料と新旧の比較](reviews/r724/Face.png) ／ [3項目の効果](reviews/r724/Controls.png) ／ [喜怒哀楽と発声](reviews/r724/Expressions.png) ／ [測定と再現手順](reviews/r724/Review.md) ／ [試着用メーカー](build_r724/studio.html)
