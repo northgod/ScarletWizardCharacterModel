@@ -1,5 +1,11 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+## ユスティナとアルヴィナの喜怒哀楽　r734 試着版
+
+[二人の開閉動画](reviews/r734/Opening.mp4) ／ [全開の一覧](reviews/r734/Duo.png) ／ [ユスティナの笑い方](reviews/r734/JustinaActing.png) ／ [ユスティナの新旧](reviews/r734/JustinaCompare.png) ／ [アルヴィナの新旧](reviews/r734/AlvinaCompare.png) ／ [撮影と検証](reviews/r734/Review.md) ／ [試着用メーカー](build_r734/studio.html)
+
+起動時はユスティナです。喜怒哀楽のいずれかを選び、「あ」を動かして口角と口内を確認します。「虹彩の色と光」で元の瞳に重ねる反射の強さを調整できます。ユスティナの皮肉な笑いを単独で試すときは喜怒哀楽をすべて解除してください。制作正本と Blender は更新していません。
+
 ## レティシアとエリスの喜怒哀楽　r733 試着版
 
 [二人の開閉動画](reviews/r733/Opening.mp4) ／ [全開の一覧](reviews/r733/Duo.png) ／ [レティシアの新旧](reviews/r733/LetiziaCompare.png) ／ [エリスの新旧](reviews/r733/ErisCompare.png) ／ [撮影と検証](reviews/r733/Review.md) ／ [試着用メーカー](build_r733/studio.html)

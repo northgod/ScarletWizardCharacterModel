@@ -1,0 +1,395 @@
+{
+  "Alvina": {
+    "neutralDifference": 0,
+    "speechDifference": 0,
+    "samples": 132,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "closedRimDifference": 0,
+    "poses": {
+      "joy": {
+        "aa0": {
+          "r733": {
+            "height": 0,
+            "width": 19.90264,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 0,
+            "width": 19.90264,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          }
+        },
+        "aa0.5": {
+          "r733": {
+            "height": 6.99058,
+            "width": 21.12452,
+            "contactBelow002": 2,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 10.96786,
+            "width": 21.72058,
+            "contactBelow002": 0,
+            "minInternalGap": 1.4182
+          }
+        },
+        "aa1": {
+          "r733": {
+            "height": 13.98567,
+            "width": 22.34641,
+            "contactBelow002": 0,
+            "minInternalGap": 1.99444
+          },
+          "r734": {
+            "height": 21.25262,
+            "width": 28.64269,
+            "contactBelow002": 0,
+            "minInternalGap": 3.03076
+          }
+        }
+      },
+      "anger": {
+        "aa0": {
+          "r733": {
+            "height": 0,
+            "width": 14.98619,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 0,
+            "width": 14.98619,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          }
+        },
+        "aa0.5": {
+          "r733": {
+            "height": 6.03864,
+            "width": 16.91577,
+            "contactBelow002": 2,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 8.55927,
+            "width": 16.83015,
+            "contactBelow002": 0,
+            "minInternalGap": 2.2358
+          }
+        },
+        "aa1": {
+          "r733": {
+            "height": 12.08118,
+            "width": 18.84535,
+            "contactBelow002": 0,
+            "minInternalGap": 4.64833
+          },
+          "r734": {
+            "height": 17.07795,
+            "width": 23.36824,
+            "contactBelow002": 0,
+            "minInternalGap": 6.57088
+          }
+        }
+      },
+      "sorrow": {
+        "aa0": {
+          "r733": {
+            "height": 0,
+            "width": 14.964,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 0,
+            "width": 14.964,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          }
+        },
+        "aa0.5": {
+          "r733": {
+            "height": 5.53254,
+            "width": 16.44079,
+            "contactBelow002": 2,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 7.17341,
+            "width": 15.52455,
+            "contactBelow002": 0,
+            "minInternalGap": 1.85887
+          }
+        },
+        "aa1": {
+          "r733": {
+            "height": 11.06865,
+            "width": 17.91758,
+            "contactBelow002": 0,
+            "minInternalGap": 4.22516
+          },
+          "r734": {
+            "height": 14.75894,
+            "width": 21.14275,
+            "contactBelow002": 0,
+            "minInternalGap": 5.63383
+          }
+        }
+      },
+      "laugh": {
+        "aa0": {
+          "r733": {
+            "height": 0,
+            "width": 17.028,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 0,
+            "width": 17.028,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          }
+        },
+        "aa0.5": {
+          "r733": {
+            "height": 8.7896,
+            "width": 21.75121,
+            "contactBelow002": 2,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 14.80157,
+            "width": 23.8249,
+            "contactBelow002": 0,
+            "minInternalGap": 1.86151
+          }
+        },
+        "aa1": {
+          "r733": {
+            "height": 17.58487,
+            "width": 26.47441,
+            "contactBelow002": 0,
+            "minInternalGap": 2.51069
+          },
+          "r734": {
+            "height": 28.08655,
+            "width": 34.552,
+            "contactBelow002": 0,
+            "minInternalGap": 3.69307
+          }
+        }
+      }
+    }
+  },
+  "Letizia": {
+    "neutralDifference": 0,
+    "speechDifference": 0,
+    "expressionDifference": 0
+  },
+  "Justina": {
+    "neutralDifference": 0,
+    "speechDifference": 0,
+    "wryDifference": 0,
+    "samples": 132,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "closedRimDifference": 0,
+    "poses": {
+      "joy": {
+        "aa0": {
+          "r733": {
+            "height": 0,
+            "width": 27.56312,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 0,
+            "width": 27.56312,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          }
+        },
+        "aa0.5": {
+          "r733": {
+            "height": 6.89137,
+            "width": 27.90623,
+            "contactBelow002": 2,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 10.05931,
+            "width": 27.91419,
+            "contactBelow002": 0,
+            "minInternalGap": 1.39659
+          }
+        },
+        "aa1": {
+          "r733": {
+            "height": 13.78718,
+            "width": 28.24933,
+            "contactBelow002": 0,
+            "minInternalGap": 1.98811
+          },
+          "r734": {
+            "height": 20.34436,
+            "width": 34.66562,
+            "contactBelow002": 0,
+            "minInternalGap": 2.93366
+          }
+        }
+      },
+      "anger": {
+        "aa0": {
+          "r733": {
+            "height": 0,
+            "width": 17.95122,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 0,
+            "width": 17.95122,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          }
+        },
+        "aa0.5": {
+          "r733": {
+            "height": 6.71519,
+            "width": 20.21046,
+            "contactBelow002": 2,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 10.55579,
+            "width": 22.23074,
+            "contactBelow002": 0,
+            "minInternalGap": 2.35655
+          }
+        },
+        "aa1": {
+          "r733": {
+            "height": 13.43471,
+            "width": 22.46969,
+            "contactBelow002": 0,
+            "minInternalGap": 4.89447
+          },
+          "r734": {
+            "height": 21.1328,
+            "width": 30.07612,
+            "contactBelow002": 0,
+            "minInternalGap": 7.699
+          }
+        }
+      },
+      "sorrow": {
+        "aa0": {
+          "r733": {
+            "height": 0,
+            "width": 18.93575,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 0,
+            "width": 18.93575,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          }
+        },
+        "aa0.5": {
+          "r733": {
+            "height": 6.00741,
+            "width": 19.93873,
+            "contactBelow002": 2,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 8.14757,
+            "width": 19.30503,
+            "contactBelow002": 0,
+            "minInternalGap": 1.90499
+          }
+        },
+        "aa1": {
+          "r733": {
+            "height": 12.01869,
+            "width": 20.94171,
+            "contactBelow002": 0,
+            "minInternalGap": 4.25589
+          },
+          "r734": {
+            "height": 16.59059,
+            "width": 24.29238,
+            "contactBelow002": 0,
+            "minInternalGap": 5.87483
+          }
+        }
+      },
+      "laugh": {
+        "aa0": {
+          "r733": {
+            "height": 0,
+            "width": 22.81821,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 0,
+            "width": 22.81821,
+            "contactBelow002": 35,
+            "minInternalGap": 0
+          }
+        },
+        "aa0.5": {
+          "r733": {
+            "height": 8.35373,
+            "width": 27.28942,
+            "contactBelow002": 2,
+            "minInternalGap": 0
+          },
+          "r734": {
+            "height": 13.76483,
+            "width": 28.63194,
+            "contactBelow002": 0,
+            "minInternalGap": 1.97621
+          }
+        },
+        "aa1": {
+          "r733": {
+            "height": 16.71285,
+            "width": 31.76063,
+            "contactBelow002": 0,
+            "minInternalGap": 2.39946
+          },
+          "r734": {
+            "height": 26.73387,
+            "width": 38.99149,
+            "contactBelow002": 0,
+            "minInternalGap": 3.83817
+          }
+        }
+      }
+    }
+  },
+  "Eris": {
+    "neutralDifference": 0,
+    "speechDifference": 0,
+    "expressionDifference": 0
+  },
+  "Resident": {
+    "neutralDifference": 0,
+    "speechDifference": 0,
+    "expressionDifference": 0
+  },
+  "Student01": {
+    "neutralDifference": 0,
+    "speechDifference": 0,
+    "expressionDifference": 0
+  }
+}
