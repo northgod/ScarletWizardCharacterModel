@@ -1,5 +1,11 @@
 # 『緋色の魔法遣い』キャラクターメーカー
 
+## レティシアとエリスの喜怒哀楽　r733 試着版
+
+[二人の開閉動画](reviews/r733/Opening.mp4) ／ [全開の一覧](reviews/r733/Duo.png) ／ [レティシアの新旧](reviews/r733/LetiziaCompare.png) ／ [エリスの新旧](reviews/r733/ErisCompare.png) ／ [撮影と検証](reviews/r733/Review.md) ／ [試着用メーカー](build_r733/studio.html)
+
+起動時はエリスです。人物を選び、喜怒哀楽を一つずつ有効にして「あ」を動かすと、半開の口角、歯、舌の重なりを確認できます。目を開く3表情では「虹彩の色と光」を調整できます。表情を解除すると二人とも通常の顔に戻ります。制作正本と Blender は更新していません。
+
 ## レティシアの口角と瞳の光　r731 試着版
 
 [半開の比較](reviews/r731/Compare.png) ／ [口角の拡大](reviews/r731/Mouth.png) ／ [虹彩の拡大](reviews/r731/Iris.png) ／ [開閉動画](reviews/r731/Opening.mp4) ／ [撮影と検証](reviews/r731/Review.md) ／ [試着用メーカー](build_r731/studio.html)

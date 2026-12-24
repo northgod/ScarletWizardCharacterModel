@@ -1,0 +1,546 @@
+{
+  "Alvina": {
+    "neutralDifference": 0,
+    "samples": 12,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "closedRimDifference": 0
+  },
+  "Letizia": {
+    "neutralDifference": 0,
+    "samples": 132,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "closedRimDifference": 0,
+    "poses": {
+      "joy": {
+        "aa0": {
+          "r731": {
+            "height": 0,
+            "width": 25.887,
+            "contactBelow002": 35,
+            "stroke": [
+              0.8932,
+              0.8932
+            ]
+          },
+          "r733": {
+            "height": 0,
+            "width": 25.887,
+            "contactBelow002": 35,
+            "stroke": [
+              0.8932,
+              0.8932
+            ]
+          }
+        },
+        "aa0.5": {
+          "r731": {
+            "height": 12.0952,
+            "width": 29.447,
+            "contactBelow002": 0,
+            "stroke": [
+              0.0433,
+              0.0433
+            ]
+          },
+          "r733": {
+            "height": 12.0952,
+            "width": 29.447,
+            "contactBelow002": 0,
+            "stroke": [
+              0.0433,
+              0.0433
+            ]
+          }
+        },
+        "aa1": {
+          "r731": {
+            "height": 23.5082,
+            "width": 36.9817,
+            "contactBelow002": 0,
+            "stroke": [
+              0.9355,
+              0.9355
+            ]
+          },
+          "r733": {
+            "height": 23.5082,
+            "width": 36.9817,
+            "contactBelow002": 0,
+            "stroke": [
+              0.9355,
+              0.9355
+            ]
+          }
+        }
+      },
+      "anger": {
+        "aa0": {
+          "r731": {
+            "height": 0,
+            "width": 19.6808,
+            "contactBelow002": 35,
+            "stroke": [
+              0.8932,
+              0.8932
+            ]
+          },
+          "r733": {
+            "height": 0,
+            "width": 19.6808,
+            "contactBelow002": 35,
+            "stroke": [
+              0.8932,
+              0.8932
+            ]
+          }
+        },
+        "aa0.5": {
+          "r731": {
+            "height": 12.7709,
+            "width": 25.4622,
+            "contactBelow002": 0,
+            "stroke": [
+              0.1445,
+              0.1443
+            ]
+          },
+          "r733": {
+            "height": 12.7709,
+            "width": 25.4622,
+            "contactBelow002": 0,
+            "stroke": [
+              0.1447,
+              0.1444
+            ]
+          }
+        },
+        "aa1": {
+          "r731": {
+            "height": 26.0552,
+            "width": 36.9972,
+            "contactBelow002": 0,
+            "stroke": [
+              1.2124,
+              1.2147
+            ]
+          },
+          "r733": {
+            "height": 26.0552,
+            "width": 36.9972,
+            "contactBelow002": 0,
+            "stroke": [
+              1.2124,
+              1.2147
+            ]
+          }
+        }
+      },
+      "sorrow": {
+        "aa0": {
+          "r731": {
+            "height": 0,
+            "width": 20.68,
+            "contactBelow002": 35,
+            "stroke": [
+              0.9041,
+              0.9025
+            ]
+          },
+          "r733": {
+            "height": 0,
+            "width": 20.68,
+            "contactBelow002": 35,
+            "stroke": [
+              0.9041,
+              0.9025
+            ]
+          }
+        },
+        "aa0.5": {
+          "r731": {
+            "height": 9.2012,
+            "width": 22.5859,
+            "contactBelow002": 0,
+            "stroke": [
+              0.1411,
+              0.1407
+            ]
+          },
+          "r733": {
+            "height": 9.2012,
+            "width": 22.5604,
+            "contactBelow002": 0,
+            "stroke": [
+              0.1414,
+              0.141
+            ]
+          }
+        },
+        "aa1": {
+          "r731": {
+            "height": 19.3432,
+            "width": 30.2349,
+            "contactBelow002": 0,
+            "stroke": [
+              1.0517,
+              1.0589
+            ]
+          },
+          "r733": {
+            "height": 19.3432,
+            "width": 30.2349,
+            "contactBelow002": 0,
+            "stroke": [
+              1.0517,
+              1.0589
+            ]
+          }
+        }
+      },
+      "laugh": {
+        "aa0": {
+          "r731": {
+            "height": 0,
+            "width": 24.1773,
+            "contactBelow002": 35,
+            "stroke": [
+              0.8932,
+              0.8932
+            ]
+          },
+          "r733": {
+            "height": 0,
+            "width": 24.1773,
+            "contactBelow002": 35,
+            "stroke": [
+              0.8932,
+              0.8932
+            ]
+          }
+        },
+        "aa0.5": {
+          "r731": {
+            "height": 19.4768,
+            "width": 35.9778,
+            "contactBelow002": 0,
+            "stroke": [
+              0.0527,
+              0.0527
+            ]
+          },
+          "r733": {
+            "height": 19.4768,
+            "width": 35.9778,
+            "contactBelow002": 0,
+            "stroke": [
+              0.0527,
+              0.0527
+            ]
+          }
+        },
+        "aa1": {
+          "r731": {
+            "height": 36.3559,
+            "width": 49.4062,
+            "contactBelow002": 0,
+            "stroke": [
+              1.1643,
+              1.1643
+            ]
+          },
+          "r733": {
+            "height": 36.3559,
+            "width": 49.4062,
+            "contactBelow002": 0,
+            "stroke": [
+              1.1643,
+              1.1643
+            ]
+          }
+        }
+      }
+    },
+    "speechDifference": 0
+  },
+  "Justina": {
+    "neutralDifference": 0,
+    "samples": 12,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "closedRimDifference": 0
+  },
+  "Eris": {
+    "neutralDifference": 0,
+    "samples": 132,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "closedRimDifference": 0,
+    "poses": {
+      "joy": {
+        "aa0": {
+          "r731": {
+            "height": 0,
+            "width": 15.3313,
+            "contactBelow002": 35,
+            "stroke": [
+              1.0256,
+              1.0256
+            ]
+          },
+          "r733": {
+            "height": 0,
+            "width": 15.3313,
+            "contactBelow002": 35,
+            "stroke": [
+              0.9026,
+              0.9026
+            ]
+          }
+        },
+        "aa0.5": {
+          "r731": {
+            "height": 5.0416,
+            "width": 16.7139,
+            "contactBelow002": 2,
+            "stroke": [
+              0.8455,
+              0.8455
+            ]
+          },
+          "r733": {
+            "height": 7.3116,
+            "width": 17.8867,
+            "contactBelow002": 0,
+            "stroke": [
+              0.0256,
+              0.0256
+            ]
+          }
+        },
+        "aa1": {
+          "r731": {
+            "height": 10.0864,
+            "width": 18.0966,
+            "contactBelow002": 0,
+            "stroke": [
+              0.6654,
+              0.6654
+            ]
+          },
+          "r733": {
+            "height": 14.2702,
+            "width": 24.2186,
+            "contactBelow002": 0,
+            "stroke": [
+              0.8295,
+              0.7683
+            ]
+          }
+        }
+      },
+      "anger": {
+        "aa0": {
+          "r731": {
+            "height": 0,
+            "width": 15.3313,
+            "contactBelow002": 35,
+            "stroke": [
+              1.0256,
+              1.0256
+            ]
+          },
+          "r733": {
+            "height": 0,
+            "width": 15.3313,
+            "contactBelow002": 35,
+            "stroke": [
+              0.9026,
+              0.9026
+            ]
+          }
+        },
+        "aa0.5": {
+          "r731": {
+            "height": 4.1397,
+            "width": 15.8796,
+            "contactBelow002": 2,
+            "stroke": [
+              0.9014,
+              0.8877
+            ]
+          },
+          "r733": {
+            "height": 5.8482,
+            "width": 16.0652,
+            "contactBelow002": 0,
+            "stroke": [
+              0.1421,
+              0.1421
+            ]
+          }
+        },
+        "aa1": {
+          "r731": {
+            "height": 8.2821,
+            "width": 16.4279,
+            "contactBelow002": 0,
+            "stroke": [
+              0.9073,
+              0.9068
+            ]
+          },
+          "r733": {
+            "height": 11.5551,
+            "width": 21.125,
+            "contactBelow002": 0,
+            "stroke": [
+              1.0183,
+              1.0186
+            ]
+          }
+        }
+      },
+      "sorrow": {
+        "aa0": {
+          "r731": {
+            "height": 0,
+            "width": 15.3313,
+            "contactBelow002": 35,
+            "stroke": [
+              1.0343,
+              1.0324
+            ]
+          },
+          "r733": {
+            "height": 0,
+            "width": 15.3313,
+            "contactBelow002": 35,
+            "stroke": [
+              0.9102,
+              0.9085
+            ]
+          }
+        },
+        "aa0.5": {
+          "r731": {
+            "height": 6.5054,
+            "width": 15.8655,
+            "contactBelow002": 2,
+            "stroke": [
+              1.0433,
+              1.042
+            ]
+          },
+          "r733": {
+            "height": 8.2972,
+            "width": 14.9232,
+            "contactBelow002": 0,
+            "stroke": [
+              0.1402,
+              0.1401
+            ]
+          }
+        },
+        "aa1": {
+          "r731": {
+            "height": 13.015,
+            "width": 16.3996,
+            "contactBelow002": 0,
+            "stroke": [
+              0.9105,
+              0.9106
+            ]
+          },
+          "r733": {
+            "height": 16.9091,
+            "width": 19.1897,
+            "contactBelow002": 0,
+            "stroke": [
+              0.9598,
+              0.9599
+            ]
+          }
+        }
+      },
+      "laugh": {
+        "aa0": {
+          "r731": {
+            "height": 0,
+            "width": 17.4679,
+            "contactBelow002": 35,
+            "stroke": [
+              1.0256,
+              1.0256
+            ]
+          },
+          "r733": {
+            "height": 0,
+            "width": 17.4679,
+            "contactBelow002": 35,
+            "stroke": [
+              0.9026,
+              0.9026
+            ]
+          }
+        },
+        "aa0.5": {
+          "r731": {
+            "height": 8.2573,
+            "width": 20.4337,
+            "contactBelow002": 2,
+            "stroke": [
+              0.8455,
+              0.8455
+            ]
+          },
+          "r733": {
+            "height": 13.0923,
+            "width": 22.4059,
+            "contactBelow002": 0,
+            "stroke": [
+              0.025,
+              0.025
+            ]
+          }
+        },
+        "aa1": {
+          "r731": {
+            "height": 16.52,
+            "width": 23.3995,
+            "contactBelow002": 0,
+            "stroke": [
+              0.6654,
+              0.6654
+            ]
+          },
+          "r733": {
+            "height": 24.8027,
+            "width": 31.1405,
+            "contactBelow002": 0,
+            "stroke": [
+              0.7722,
+              0.741
+            ]
+          }
+        }
+      }
+    },
+    "speechDifference": 0
+  },
+  "Resident": {
+    "neutralDifference": 0,
+    "samples": 12,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "closedRimDifference": 0
+  },
+  "Student01": {
+    "neutralDifference": 0,
+    "samples": 12,
+    "maxWeldError": 0,
+    "maxSealError": 0,
+    "closedRimDifference": 0
+  }
+}
